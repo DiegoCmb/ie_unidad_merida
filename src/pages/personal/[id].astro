@@ -27,12 +27,18 @@ const divulgacion = (await getCollection('divulgacion')).filter((x) => x.data.ti
 const noticias = (await getCollection('noticias')).filter((x) => x.data.titulo && enLista(x.data.personas));
 const proyectos = (await getCollection('proyectos')).filter((x) => x.data.titulo && (x.data.responsable === persona.id || enLista(x.data.participantes)));
 const proyectosPropios = Array.isArray(d.proyectos) ? d.proyectos : [];
+const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable === persona.id || enLista(x.data.integrantes));
 ---
 <Base titulo={d.nombre} descripcion={resumir(persona.body, 155)}>
   <div class="contenedor">
     <div class="ficha">
       <aside>
         <img class="ficha__foto" src={d.foto} alt={d.foto_alt || d.nombre} width="400" height="500" />
+        {lab?.data.logo && (
+          <a class="ficha__lab" href={lab.data.sitio_web || undefined}>
+            <img src={lab.data.logo} alt={`Logo del ${lab.data.nombre}`} width="288" height="161" loading="lazy" />
+          </a>
+        )}
         <dl class="ficha__datos">
           {!vacio(d.cargo) && <><dt>Cargo</dt><dd>{d.cargo}</dd></>}
           {!vacio(d.nombramiento) && <><dt>Nombramiento</dt><dd>{puesto(d)}</dd></>}
