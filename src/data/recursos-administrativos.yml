@@ -31,6 +31,11 @@ categorias:
         archivo: /docs/administrativos/formatos/hoja-membretada_Unidad-Merida_naranja_propuesta.docx
         vista_previa: /docs/administrativos/formatos/hoja-membretada-naranja-vista.webp
         actualizado: 2026-12-11
+      - titulo: Hoja membretada · naranja con logo naranja (propuesta, no uso oficial)
+        descripcion: Igual que la variante naranja, pero con el logo del IE recoloreado en naranja. Es solo una exploración visual; el manual de identidad pide el logo en sus colores institucionales, así que no debe usarse en documentos oficiales sin autorización.
+        archivo: /docs/administrativos/formatos/hoja-membretada_Unidad-Merida_naranja_logo-naranja_propuesta.docx
+        vista_previa: /docs/administrativos/formatos/hoja-membretada-naranja-logo-naranja-vista.webp
+        actualizado: 2026-12-11
       - titulo: Ejemplo · Solicitud de uso de vehículo
         descripcion: ""
         archivo: /docs/administrativos/formatos/solicitud-vehiculo.docx
