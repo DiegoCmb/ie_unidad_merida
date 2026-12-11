@@ -247,3 +247,5 @@ a:hover { color: var(--color-enlace-hover); }
 @media (max-width: 40rem) { .hitos { grid-template-columns: 1fr; } }
 .historia__mas { margin-top: var(--esp-6); }
 .historia__mas summary { cursor: pointer; font-weight: 600; color: var(--naranja-700); margin-bottom: var(--esp-4); }
+.persona--tecnico { border-top: 5px solid var(--teal-ie); }
+.persona__tipo { align-self: flex-start; font-size: var(--texto-sm); font-weight: 700; color: #fff; background: var(--teal-ie); padding: 0.1rem var(--esp-2); border-radius: 4px; letter-spacing: 0.02em; }
