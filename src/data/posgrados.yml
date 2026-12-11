@@ -1,19 +1,25 @@
 # Posgrados en los que participa el personal de la Unidad · se muestran en /posgrados
 # PROVISIONAL: confirmar programas, tutores acreditados y enlaces.
 intro: >-
-  El personal de la Unidad Mérida es tutor en programas de posgrado de la UNAM. Puedes hacer tu tesis de
+  El personal de la Unidad Mérida participa como tutor en programas de posgrado de la UNAM y de otras universidades. Puedes hacer tu tesis de
   licenciatura, maestría o doctorado con nosotros, o una estancia de investigación.
 programas:
-  - nombre: Posgrado en Ciencias Biológicas
-    niveles: [Maestría, Doctorado]
-    url: https://pcbiol.posgrado.unam.mx/
-    descripcion: Programa de la UNAM con campos en ecología, evolución, sistemática y biología ambiental.
-    tutores: [diego-carmona, luisa-falcon]        # confirmar
-  - nombre: Posgrado en Ciencias de la Sostenibilidad
+  - nombre: Posgrado en Ciencias de la Sostenibilidad (UNAM)
     niveles: [Maestría, Doctorado]
     url: https://sostenibilidad.posgrado.unam.mx/
     descripcion: Programa interdisciplinario de la UNAM sobre sistemas socioecológicos y sostenibilidad.
-    tutores: [malena-oliva]                        # confirmar
+    tutores: [malena-oliva]          # Malena: tutora acreditada (según su ficha)
+    comites: [diego-carmona]         # Diego: puede formar parte de comités tutorales (confirmado por él)
+  - nombre: Posgrado en Ciencias Biológicas (UNAM)
+    niveles: [Maestría, Doctorado]
+    url: https://pcbiol.posgrado.unam.mx/
+    descripcion: Programa de la UNAM con campos en ecología, evolución, sistemática y biología ambiental.
+    tutores: []                      # por confirmar: agregar solo tutores acreditados
+  - nombre: Posgrado de la Universidad Autónoma de Yucatán (UADY)
+    niveles: []
+    url: https://www.uady.mx/
+    descripcion: Programa de posgrado de la UADY (nombre del programa por confirmar).
+    tutores: [diego-carmona]         # Diego: tutor (confirmado por él)
 pasos:
   - titulo: Explora los temas
     texto: Revisa las fichas del personal y sus líneas de investigación.

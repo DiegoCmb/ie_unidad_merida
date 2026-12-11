@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Cabecera from '../../components/Cabecera.astro';
 import { leerYaml, autores } from '../../lib/util';
 const p = leerYaml('posgrados.yml');
-const tutores = await Promise.all(p.programas.map((x: any) => autores(x.tutores)));
+const tutores = await Promise.all(p.programas.map((x: any) => autores(x.tutores ?? [])));
+const comites = await Promise.all(p.programas.map((x: any) => autores(x.comites ?? [])));
 ---
 <Base titulo="Posgrados" descripcion="Haz tu tesis o posgrado con el Instituto de Ecología, Unidad Mérida, UNAM.">
   <Cabecera titulo="Posgrados"><p>{p.intro}</p></Cabecera>
@@ -12,10 +13,12 @@ const tutores = await Promise.all(p.programas.map((x: any) => autores(x.tutores)
     <div class="rejilla">
       {p.programas.map((x: any, i: number) => (
         <article class="tarjeta">
-          <span class="etiqueta">{x.niveles.join(' · ')}</span>
+          {x.niveles?.length > 0 && <span class="etiqueta">{x.niveles.join(' · ')}</span>}
           <h3><a href={x.url}>{x.nombre}</a></h3>
           <p>{x.descripcion}</p>
           {tutores[i].length > 0 && <p class="suave pequeno">Tutores en la Unidad: {tutores[i].map((t, j) => <>{j > 0 && ', '}{t.href ? <a href={t.href} style="position: relative; z-index: 1">{t.nombre}</a> : t.nombre}</>)}</p>}
+          {comites[i].length > 0 && <p class="suave pequeno">Pueden integrar comités tutorales: {comites[i].map((t, j) => <>{j > 0 && ', '}{t.href ? <a href={t.href} style="position: relative; z-index: 1">{t.nombre}</a> : t.nombre}</>)}</p>}
+          {tutores[i].length === 0 && comites[i].length === 0 && <p class="suave pequeno">Tutores en la Unidad: por confirmar</p>}
         </article>
       ))}
     </div>
