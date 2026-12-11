@@ -1,0 +1,34 @@
+---
+// Cifras de la comunidad con desglose mujeres / hombres. Datos en src/data/la-unidad.yml
+import { leerYaml } from '../lib/util';
+interface Props { titulo?: string; nivel?: 'h2' | 'h3' }
+const { titulo = 'Quiénes formamos la Unidad', nivel = 'h2' } = Astro.props;
+const lu = leerYaml('la-unidad.yml');
+const filas = (lu.cifras ?? []).map((c: any) => {
+  const h = Number(c.hombres ?? 0), m = Number(c.mujeres ?? 0);
+  return { ...c, h, m, total: h + m, pm: h + m ? Math.round((m / (h + m)) * 100) : 0 };
+});
+const tot = filas.reduce((a: any, f: any) => ({ h: a.h + f.h, m: a.m + f.m }), { h: 0, m: 0 });
+const otras = lu.cifras_otras ?? [];
+const Nivel = nivel;
+---
+<div class="comunidad">
+  <div class="comunidad__cabeza">
+    <Nivel id="comunidad-t">{titulo}</Nivel>
+    <p class="suave">Personal académico y estudiantes, en mujeres y hombres. En total somos {tot.m + tot.h}: <strong>{tot.m} mujeres</strong> y <strong>{tot.h} hombres</strong>.</p>
+    <p class="comunidad__leyenda" aria-hidden="true"><span class="punto punto--m"></span>Mujeres <span class="punto punto--h"></span>Hombres</p>
+  </div>
+  <ul class="comunidad__lista">
+    {filas.map((f: any) => (
+      <li class="comunidad__fila">
+        <p class="comunidad__titulo"><strong>{f.total}</strong> {f.etiqueta}</p>
+        <div class="barra" aria-hidden="true">
+          {f.m > 0 && <span class="barra__m" style={`flex:${f.m}`}></span>}
+          {f.h > 0 && <span class="barra__h" style={`flex:${f.h}`}></span>}
+        </div>
+        <p class="comunidad__dato">Mujeres: <strong>{f.m}</strong> · Hombres: <strong>{f.h}</strong></p>
+      </li>
+    ))}
+  </ul>
+  {otras.length > 0 && <p class="comunidad__otras">{otras.map((o: any, i: number) => <>{i > 0 && ' · '}<strong>{o.valor}</strong> {o.etiqueta}</>)}</p>}
+</div>

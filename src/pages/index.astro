@@ -21,6 +21,7 @@ const autoresDiv = await Promise.all(divulgacion.map((d) => autores(d.data.autor
 // Temas: líneas de investigación más representativas del personal
 const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?? []).slice(0, 1)))];
 import Destacados from '../components/Destacados.astro';
+import Cifras from '../components/Cifras.astro';
 ---
 <Base>
   <section class="hero">
@@ -43,12 +44,6 @@ import Destacados from '../components/Destacados.astro';
 
   <Destacados />
 
-  <section class="seccion seccion--cifras" aria-labelledby="cifras-t">
-    <div class="contenedor">
-      <h2 id="cifras-t" class="sr-only">La Unidad en cifras</h2>
-      <ul class="cifras">{lu.cifras.map((c: any) => <li><strong>{c.valor}</strong><span>{c.etiqueta}</span></li>)}</ul>
-    </div>
-  </section>
 
   <section class="seccion seccion--fotos" aria-label="Nuestro territorio">
     <div class="contenedor fotos">
@@ -70,6 +65,10 @@ import Destacados from '../components/Destacados.astro';
       </div>
       <ol class="vision__ejes">{lu.vision.ejes.map((e: any) => <li><strong>{e.titulo}.</strong> {e.texto.split(', con')[0].split(', que')[0]}.</li>)}</ol>
     </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="comunidad-t">
+    <div class="contenedor"><Cifras /></div>
   </section>
 
   <section class="seccion" id="personal" aria-labelledby="personal-titulo">

@@ -3,16 +3,27 @@
 fecha_corte: 2026-12-11          # fecha de los datos de comunidad
 sede: Campus Ucú de la ENES Mérida, edificio compartido con el IIMAS (instalaciones propias desde 2023)
 instalaciones: Tres laboratorios, un anfiteatro de decisiones, dos salas para estudiantes y cinco cubículos para personal académico.
-# Cifras destacadas (Cédula, 2026)
+# Cifras destacadas. Personal: según el directorio del sitio. Estudiantes: matrícula de la Cédula 2026
+# (licenciatura 5 H / 13 M; posgrado 4 H / 13 M). El total se calcula sumando hombres + mujeres.
+# Nota: la Cédula reporta 9 académicos (1 H, 8 M) sin desglosar por categoría; aquí se usa el directorio.
 cifras:
-  - valor: "5"
-    etiqueta: investigadoras e investigadores
-  - valor: "2"
-    etiqueta: técnicas y técnicos académicos
-  - valor: "2"
-    etiqueta: investigadoras posdoctorales
-  - valor: "35"
-    etiqueta: estudiantes de licenciatura y posgrado
+  - etiqueta: Investigadoras e investigadores
+    hombres: 1
+    mujeres: 4
+  - etiqueta: Técnicas y técnicos académicos
+    hombres: 1
+    mujeres: 1
+  - etiqueta: Investigadoras posdoctorales
+    hombres: 0
+    mujeres: 2
+  - etiqueta: Estudiantes de licenciatura
+    hombres: 5
+    mujeres: 13
+  - etiqueta: Estudiantes de posgrado
+    hombres: 4
+    mujeres: 13
+# Otras cifras (sin desglose por sexo)
+cifras_otras:
   - valor: "9"
     etiqueta: proyectos de investigación vigentes
   - valor: "3"

@@ -1,4 +1,5 @@
 ---
+import Cifras from '../../components/Cifras.astro';
 import Base from '../../layouts/Base.astro';
 import Cabecera from '../../components/Cabecera.astro';
 import Pastel from '../../components/Pastel.astro';
@@ -14,9 +15,8 @@ const tel = `tel:${u.telefono.replace(/[^+\d]/g, '')},${u.extension}`;
 <Base titulo="La Unidad" descripcion="Historia, datos de contacto, comunidad y documentos del Instituto de Ecología, Unidad Mérida, UNAM.">
   <Cabecera titulo="La Unidad"><p>Quiénes somos, hacia dónde vamos, cómo llegamos aquí y quiénes formamos la comunidad de la Unidad Mérida.</p></Cabecera>
 
-  <section class="seccion" aria-labelledby="cifras"><div class="contenedor">
-    <h2 id="cifras" class="sr-only">La Unidad en cifras</h2>
-    <ul class="cifras">{l.cifras.map((c: any) => <li><strong>{c.valor}</strong><span>{c.etiqueta}</span></li>)}</ul>
+  <section class="seccion" aria-labelledby="comunidad-t"><div class="contenedor">
+    <Cifras />
   </div></section>
 
   <section class="seccion seccion--blanca" id="vision" aria-labelledby="vision-t"><div class="contenedor">
