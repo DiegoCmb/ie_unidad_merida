@@ -24,7 +24,7 @@ for (const d of todos) {
 }
 const src = (d: any) => (d.imagen && existeEnPublic(d.imagen) ? d.imagen : d.imagen_remota || '');
 const [principal, ...resto] = todos;
-const laterales = resto.slice(0, 3);
+const laterales = resto.slice(0, 12); // la pasarela muestra hasta 12
 const corto = (t: string, n = 130) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
 const externo = (u: string) => /^https?:/.test(u ?? '');
 ---
@@ -45,7 +45,12 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
           </div>
         </article>
         {laterales.length > 0 && (
-          <div class="destacados__lado">
+          <div class="pasarela">
+          <div class="pasarela__controles" hidden>
+            <button type="button" class="pasarela__btn" data-dir="-1" aria-label="Ver notas anteriores">←</button>
+            <button type="button" class="pasarela__btn" data-dir="1" aria-label="Ver más notas">→</button>
+          </div>
+          <div class="destacados__lado" tabindex="0" role="region" aria-label="Más destacados (desliza para ver todos)">
             {laterales.map((d: any) => (
               <article class="destacado destacado--con-img">
                 {src(d) ? <img class="destacado__banda" src={src(d)} alt={d.imagen_alt ?? ''} width="400" height="210" loading="lazy" /> : <div class="destacado__banda destacado__hoja"><Nervadura color="#fff" grosor={1.4} /></div>}
@@ -58,6 +63,7 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
               </article>
             ))}
           </div>
+          </div>
         )}
       </div>
     </div>
@@ -65,9 +71,17 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
 )}
 <style>
   .destacados { padding-top: var(--esp-7); padding-bottom: var(--esp-6); }
-  .destacados__rejilla { display: grid; gap: var(--esp-5); grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .destacados__lado { grid-template-columns: repeat(3, 1fr); } .destacado--portada .destacado__img { width: 28% !important; } .destacado--principal:not(.destacado--portada) { flex-direction: row; } .destacado--principal:not(.destacado--portada) .destacado__img, .destacado--principal:not(.destacado--portada) .destacado__hoja { width: 50%; } }
-  .destacados__lado { display: grid; gap: var(--esp-5); align-items: stretch; }
+  .destacados__rejilla { display: grid; gap: var(--esp-5); grid-template-columns: minmax(0, 1fr); }
+  .pasarela { min-width: 0; }
+  @media (min-width: 900px) { .destacado--portada .destacado__img { width: 28% !important; } .destacado--principal:not(.destacado--portada) { flex-direction: row; } .destacado--principal:not(.destacado--portada) .destacado__img, .destacado--principal:not(.destacado--portada) .destacado__hoja { width: 50%; } }
+  .destacados__lado { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, calc((100% - 2 * var(--esp-5)) / 3)); gap: var(--esp-5); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--esp-3); scrollbar-width: thin; }
+  .destacados__lado > .destacado { scroll-snap-align: start; }
+  .destacados__lado:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 4px; }
+  .pasarela { position: relative; }
+  .pasarela__controles { display: flex; justify-content: flex-end; gap: var(--esp-2); margin-bottom: var(--esp-3); }
+  .pasarela__btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--naranja-700); background: var(--blanco); color: var(--naranja-900); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+  .pasarela__btn:hover { background: var(--naranja-100); }
+  .pasarela__btn:disabled { opacity: .35; cursor: default; }
   .destacado { position: relative; display: flex; gap: 0; background: var(--blanco); border: var(--borde); border-radius: 16px; overflow: hidden; }
   .destacado:hover { border-color: var(--naranja-300); }
   .destacado:focus-within { outline: 3px solid var(--color-foco); outline-offset: 2px; }
@@ -92,3 +106,27 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
   .destacado__meta { display: flex; gap: var(--esp-3); align-items: center; font-size: var(--texto-sm); color: var(--tinta-suave); }
   .destacado__mas { margin-top: auto !important; font-weight: 600; font-size: var(--texto-sm); color: var(--naranja-700); }
 </style>
+
+<script>
+  // Flechas de la pasarela: solo desplazan la banda cuando la persona las pulsa (sin movimiento automático).
+  document.querySelectorAll<HTMLElement>('.pasarela').forEach((p) => {
+    const banda = p.querySelector<HTMLElement>('.destacados__lado');
+    const ctl = p.querySelector<HTMLElement>('.pasarela__controles');
+    if (!banda || !ctl) return;
+    const btns = ctl.querySelectorAll<HTMLButtonElement>('button');
+    const actualizar = () => {
+      const hay = banda.scrollWidth > banda.clientWidth + 4;
+      ctl.hidden = !hay;
+      btns[0].disabled = banda.scrollLeft <= 2;
+      btns[1].disabled = banda.scrollLeft + banda.clientWidth >= banda.scrollWidth - 2;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const tarjeta = banda.querySelector<HTMLElement>('.destacado');
+      const paso = (tarjeta?.offsetWidth ?? 300) + 24;
+      banda.scrollBy({ left: Number(b.dataset.dir) * paso, behavior: 'auto' });
+    }));
+    banda.addEventListener('scroll', actualizar, { passive: true });
+    window.addEventListener('resize', actualizar);
+    actualizar();
+  });
+</script>
