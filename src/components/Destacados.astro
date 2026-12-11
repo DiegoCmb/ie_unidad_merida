@@ -5,6 +5,7 @@ const hoy = new Date();
 const todos: any[] = (leerYaml('destacados.yml') ?? []).filter((d: any) => d?.titulo && (!d.hasta || new Date(d.hasta) >= hoy));
 const [principal, ...resto] = todos;
 const laterales = resto.slice(0, 3);
+const corto = (t: string, n = 130) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
 const externo = (u: string) => /^https?:/.test(u ?? '');
 ---
 {principal && (
@@ -12,7 +13,7 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
     <div class="contenedor">
       <div class="seccion__cabeza"><h2 id="destacados-t">Destacados</h2><a href="/novedades/">Todas las novedades</a></div>
       <div class="destacados__rejilla">
-        <article class="destacado destacado--principal">
+        <article class={`destacado destacado--principal ${principal.portada ? 'destacado--portada' : ''}`}>
           {principal.imagen && existeEnPublic(principal.imagen)
             ? <img class="destacado__img" src={principal.imagen} alt={principal.imagen_alt ?? ''} width="800" height="450" />
             : <div class="destacado__hoja"><Nervadura color="#fff" grosor={1.4} /></div>}
@@ -31,7 +32,7 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
                 <div class="destacado__cuerpo">
                   <p class="destacado__meta"><span class="etiqueta">{d.tipo}</span></p>
                   <h3>{d.enlace ? <a href={d.enlace} rel={externo(d.enlace) ? 'noopener' : undefined}>{d.titulo}</a> : d.titulo}</h3>
-                  {d.texto && <p>{d.texto}</p>}
+                  {d.texto && <p>{corto(d.texto)}</p>}
                   {d.enlace && <p class="destacado__mas" aria-hidden="true">{d.enlace_texto ?? 'Leer más'} →</p>}
                 </div>
               </article>
@@ -52,6 +53,9 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
   .destacado:focus-within { outline: 3px solid var(--color-foco); outline-offset: 2px; }
   .destacado--principal { flex-direction: column; gap: 0; align-self: start; }
   .destacado__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .destacado--portada { flex-direction: row; }
+  .destacado--portada .destacado__img { width: 42%; aspect-ratio: 4 / 5; object-fit: cover; align-self: flex-start; }
+  @media (max-width: 600px) { .destacado--portada { flex-direction: column; } .destacado--portada .destacado__img { width: 100%; max-height: 420px; } }
   .destacado__mini { width: 96px; height: 96px; object-fit: cover; flex: none; align-self: center; margin-left: var(--esp-4); border-radius: 12px; }
   .destacado__hoja { aspect-ratio: 16 / 7; background: var(--naranja-500); overflow: hidden; display: grid; place-items: center; }
   .destacado__hoja :global(svg) { width: 70%; height: auto; opacity: .85; }
