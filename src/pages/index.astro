@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TarjetaPersona from '../components/TarjetaPersona.astro';
+import FiguraRelleno from '../components/FiguraRelleno.astro';
 import Nervadura from '../components/Nervadura.astro';
 import { getCollection } from 'astro:content';
 import { leerYaml, personalActivo, noticiasOrdenadas, eventosSeparados, convocatoriasSeparadas, divulgacionOrdenada, fecha, resumir, TIPOS_DIVULGACION, autores } from '../lib/util';
@@ -78,7 +79,7 @@ import Destacados from '../components/Destacados.astro';
         <a class="ver-todo" href="/personal/">Ver directorio</a>
       </div>
       <div class="rejilla rejilla--3">
-        {personal.map((p) => <TarjetaPersona persona={p} />)}
+        {personal.map((p) => <TarjetaPersona persona={p} />)}<FiguraRelleno total={personal.length} />
       </div>
     </div>
   </section>

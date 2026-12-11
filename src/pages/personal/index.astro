@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Cabecera from '../../components/Cabecera.astro';
 import TarjetaPersona from '../../components/TarjetaPersona.astro';
+import FiguraRelleno from '../../components/FiguraRelleno.astro';
 import { personalActivo } from '../../lib/util';
 
 const personal = await personalActivo();
@@ -12,7 +13,7 @@ const personal = await personalActivo();
   </Cabecera>
   <section class="seccion" aria-label="Personal académico">
     <div class="contenedor">
-      <div class="rejilla rejilla--3">{personal.map((p) => <TarjetaPersona persona={p} />)}</div>
+      <div class="rejilla rejilla--3">{personal.map((p) => <TarjetaPersona persona={p} />)}<FiguraRelleno total={personal.length} /></div>
     </div>
   </section>
 </Base>
