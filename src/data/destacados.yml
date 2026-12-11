@@ -1,0 +1,33 @@
+# Destacados de la portada: noticias cortas, fotos de eventos, avisos, opiniones o enlaces.
+# - El PRIMERO de la lista sale grande (ideal con foto). Los siguientes 3 salen en la columna lateral.
+# - imagen: ruta en public/ (opcional). enlace: interno (/…) o externo (https://…), opcional.
+# - hasta: fecha en que deja de mostrarse (opcional). Así no hay que acordarse de borrarlo.
+# - tipo: Noticia | Evento | Aviso | Opinión | Convocatoria | Recurso (texto libre)
+# Para publicar algo nuevo basta con agregarlo ARRIBA de la lista.
+- tipo: Noticia
+  fecha: 2026-12-11
+  titulo: Estrenamos el sitio de la Unidad Mérida
+  texto: Una casa en línea para conocer quiénes somos, qué investigamos en la península de Yucatán y cómo colaborar con nosotros. Está en versión de propuesta y lo seguimos mejorando.
+  imagen: /img/fotos/selva-maya.webp
+  imagen_alt: Vista aérea de la selva maya
+  enlace: /la-unidad/
+  enlace_texto: Conoce la Unidad
+  hasta: 2027-03-31
+- tipo: Convocatoria
+  fecha: 2026-12-11
+  titulo: Buscamos estudiantes
+  texto: Tesis de licenciatura, maestría y doctorado, servicio social y estancias. Mira quién busca estudiantes y escríbele.
+  enlace: /personal/
+  enlace_texto: Ver al personal
+- tipo: Recurso
+  fecha: 2026-12-11
+  titulo: Hoja de ruta para estudiantes
+  texto: Del primer correo al SNII, quién hace qué en tu posgrado y guías breves.
+  enlace: /recursos/mentoria/
+  enlace_texto: Ver la guía
+- tipo: Aviso
+  fecha: 2026-12-11
+  titulo: Apoyo psicológico gratuito
+  texto: La comunidad del IE tiene acceso a ESPORA Psicológica de la UNAM.
+  enlace: /ayuda/
+  enlace_texto: Emergencias y apoyo emocional

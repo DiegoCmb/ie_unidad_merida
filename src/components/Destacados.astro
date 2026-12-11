@@ -1,0 +1,63 @@
+---
+import { leerYaml, existeEnPublic, fecha } from '../lib/util';
+const hoy = new Date();
+const todos: any[] = (leerYaml('destacados.yml') ?? []).filter((d: any) => d?.titulo && (!d.hasta || new Date(d.hasta) >= hoy));
+const [principal, ...resto] = todos;
+const laterales = resto.slice(0, 3);
+const externo = (u: string) => /^https?:/.test(u ?? '');
+---
+{principal && (
+  <section class="seccion destacados" aria-labelledby="destacados-t">
+    <div class="contenedor">
+      <div class="seccion__cabeza"><h2 id="destacados-t">Destacados</h2><a href="/novedades/">Todas las novedades</a></div>
+      <div class="destacados__rejilla">
+        <article class="destacado destacado--principal">
+          {principal.imagen && existeEnPublic(principal.imagen) && <img class="destacado__img" src={principal.imagen} alt={principal.imagen_alt ?? ''} width="800" height="450" />}
+          <div class="destacado__cuerpo">
+            <p class="destacado__meta"><span class="etiqueta">{principal.tipo}</span>{principal.fecha && <time>{fecha(principal.fecha)}</time>}</p>
+            <h3>{principal.enlace ? <a href={principal.enlace} rel={externo(principal.enlace) ? 'noopener' : undefined}>{principal.titulo}</a> : principal.titulo}</h3>
+            {principal.texto && <p>{principal.texto}</p>}
+            {principal.enlace && <p class="destacado__mas" aria-hidden="true">{principal.enlace_texto ?? 'Leer más'} →</p>}
+          </div>
+        </article>
+        {laterales.length > 0 && (
+          <div class="destacados__lado">
+            {laterales.map((d: any) => (
+              <article class="destacado">
+                {d.imagen && existeEnPublic(d.imagen) && <img class="destacado__mini" src={d.imagen} alt={d.imagen_alt ?? ''} width="96" height="96" loading="lazy" />}
+                <div class="destacado__cuerpo">
+                  <p class="destacado__meta"><span class="etiqueta">{d.tipo}</span></p>
+                  <h3>{d.enlace ? <a href={d.enlace} rel={externo(d.enlace) ? 'noopener' : undefined}>{d.titulo}</a> : d.titulo}</h3>
+                  {d.texto && <p>{d.texto}</p>}
+                  {d.enlace && <p class="destacado__mas" aria-hidden="true">{d.enlace_texto ?? 'Leer más'} →</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .destacados { padding-top: var(--esp-7); padding-bottom: var(--esp-6); }
+  .destacados__rejilla { display: grid; gap: var(--esp-5); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .destacados__rejilla { grid-template-columns: 1.6fr 1fr; } }
+  .destacados__lado { display: grid; gap: var(--esp-4); align-content: start; }
+  .destacado { position: relative; display: flex; gap: var(--esp-4); background: var(--blanco); border: var(--borde); border-radius: 16px; overflow: hidden; }
+  .destacado:hover { border-color: var(--naranja-300); }
+  .destacado:focus-within { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+  .destacado--principal { flex-direction: column; gap: 0; }
+  .destacado__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .destacado__mini { width: 96px; height: auto; object-fit: cover; flex: none; }
+  .destacado__cuerpo { padding: var(--esp-4) var(--esp-5); display: flex; flex-direction: column; gap: var(--esp-2); }
+  .destacado--principal .destacado__cuerpo { padding: var(--esp-5); }
+  .destacado h3 { margin: 0; font-size: var(--texto-base); }
+  .destacado--principal h3 { font-size: var(--texto-xl); }
+  .destacado h3 a { color: var(--tinta); text-decoration: none; }
+  .destacado h3 a::after { content: ""; position: absolute; inset: 0; }
+  .destacado:hover h3 a { color: var(--naranja-900); text-decoration: underline; }
+  .destacado p { margin: 0; }
+  .destacado__meta { display: flex; gap: var(--esp-3); align-items: center; font-size: var(--texto-sm); color: var(--tinta-suave); }
+  .destacado__mas { font-weight: 600; font-size: var(--texto-sm); color: var(--naranja-700); }
+</style>

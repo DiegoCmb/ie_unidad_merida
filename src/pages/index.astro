@@ -19,6 +19,7 @@ const autoresDiv = await Promise.all(divulgacion.map((d) => autores(d.data.autor
 
 // Temas: líneas de investigación más representativas del personal
 const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?? []).slice(0, 1)))];
+import Destacados from '../components/Destacados.astro';
 ---
 <Base>
   <section class="hero">
@@ -38,6 +39,8 @@ const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?
       </aside>
     </div>
   </section>
+
+  <Destacados />
 
   <section class="seccion seccion--cifras" aria-labelledby="cifras-t">
     <div class="contenedor">
