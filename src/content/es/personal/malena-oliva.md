@@ -13,7 +13,7 @@ lineas_investigacion:
   - Territorios de Vida
 adscripciones:
   - Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS), Instituto de Ecología, UNAM
-email: ""                 # pendiente
+email: malenaoliva [at] iecologia [dot] unam [dot] mx
 orcid: 0000-0003-2221-1928
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
