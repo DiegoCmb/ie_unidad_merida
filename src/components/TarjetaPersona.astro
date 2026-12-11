@@ -28,7 +28,7 @@ const ficha = `/personal/${persona.id}/`;
     <p class="persona__puesto">{puesto(d)}</p>
     {d.laboratorio && <p class="persona__lab">{d.laboratorio}</p>}
     {d.departamento && d.departamento !== 'Por definir' && <p class="persona__depto">{d.departamento}</p>}
-    {palabras.length > 0 && <ul class="persona__claves" aria-label="Temas de investigación">{palabras.map((p: string) => <li>{p}</li>)}</ul>}
+    {palabras.length > 0 && <><p class="persona__rotulo" id={`temas-${persona.id}`}>Temas de interés</p><ul class="persona__claves" aria-labelledby={`temas-${persona.id}`}>{palabras.map((p: string) => <li>{p}</li>)}</ul></>}
     {enlaces.length > 0 && <ul class="persona__enlaces" aria-label="Perfiles">{enlaces.map((e) => <li><a href={e.href} rel="noopener">{e.texto}</a></li>)}</ul>}
     <p class="persona__mas"><a href={ficha} aria-label={`Ver semblanza de ${d.nombre}`}>Ver semblanza →</a></p>
   </div>

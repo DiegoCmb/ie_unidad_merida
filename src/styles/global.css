@@ -283,3 +283,4 @@ a:hover { color: var(--color-enlace-hover); }
 .persona__enlaces a, .persona__mas a { position: relative; z-index: 1; }
 .persona__mas { margin-top: auto !important; padding-top: var(--esp-2); font-weight: 600; font-size: var(--texto-sm); }
 .ficha .persona__cinta, aside .persona__cinta { border-radius: var(--radio) var(--radio) 0 0; }
+.persona__rotulo { margin: var(--esp-2) 0 0 !important; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
