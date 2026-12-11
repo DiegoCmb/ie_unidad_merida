@@ -308,3 +308,8 @@ a:hover { color: var(--color-enlace-hover); }
 .comunidad__dato strong { color: var(--tinta); }
 .comunidad__otras { margin: 0; color: var(--tinta-suave); }
 .comunidad__otras strong { color: var(--naranja-900); }
+
+/* Laboratorio arriba del nombre (tarjetas y ficha) */
+.persona__sobre { margin: 0 0 -.15rem; font-size: var(--texto-sm); font-weight: 700; color: var(--naranja-900); line-height: 1.35; letter-spacing: .01em; }
+.persona__sobre--pendiente { font-weight: 600; color: var(--tinta-suave); font-style: italic; }
+.ficha__sobre { font-size: 1.05rem; margin-bottom: var(--esp-1); }

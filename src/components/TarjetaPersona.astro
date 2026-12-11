@@ -23,12 +23,12 @@ const ficha = `/personal/${persona.id}/`;
     {d.cargo && <p class="persona__cinta">{d.cargo}</p>}
   </div>
   <div class="persona__cuerpo">
+    <p class={d.laboratorio ? 'persona__sobre' : 'persona__sobre persona__sobre--pendiente'}>{d.laboratorio || 'Laboratorio: por confirmar'}</p>
     <h3><a href={ficha}>{d.grado ? `${d.grado} ` : ''}{d.nombre}</a></h3>
     <p class="persona__correo"><Correo email={d.email} /></p>
     <Semaforo estado={d.estudiantes} compacto />
     {d.categoria === 'tecnico-academico' && <p class="persona__tipo">Técnico académico</p>}
     <p class="persona__puesto">{puesto(d)}</p>
-    {d.laboratorio && <p class="persona__lab">{d.laboratorio}</p>}
     {d.departamento && d.departamento !== 'Por definir' && <p class="persona__depto">{d.departamento}</p>}
     {palabras.length > 0 && <><p class="persona__rotulo" id={`temas-${persona.id}`}>Temas de interés</p><ul class="persona__claves" aria-labelledby={`temas-${persona.id}`}>{palabras.map((p: string) => <li>{p}</li>)}</ul></>}
     {enlaces.length > 0 && <ul class="persona__enlaces" aria-label="Perfiles">{enlaces.map((e) => <li><a href={e.href} rel="noopener">{e.texto}</a></li>)}</ul>}

@@ -57,11 +57,11 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
       </aside>
       <div>
         <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/personal/">Personal</a></nav>
+        <p class={d.laboratorio ? 'persona__sobre ficha__sobre' : 'persona__sobre ficha__sobre persona__sobre--pendiente'}>{d.laboratorio || 'Laboratorio: por confirmar'}</p>
         <h1>{d.grado ? `${d.grado} ` : ''}{d.nombre}</h1>
         <p class="persona__correo ficha__correo"><Correo email={d.email} /></p>
         <div style="margin: 0 0 var(--esp-4)"><Semaforo estado={d.estudiantes} /></div>
         <p class="suave">{puesto(d)}</p>
-        {d.laboratorio && <p class="persona__lab" style="font-size: 1rem; margin-top: calc(-1 * var(--esp-3))">{d.laboratorio}</p>}
 
         <ul class="ficha__enlaces" aria-label="Perfiles y enlaces">
           {enlaces.map((e) => <li>{e.href ? <a href={e.href} rel="noopener">{e.texto}</a> : <span class="enlace--pendiente">{e.texto}: pendiente</span>}</li>)}
