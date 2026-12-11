@@ -4,7 +4,7 @@ titulo: "Retos de la gobernanza de un sistema sociohidrológico vulnerable: el c
 estado: en-curso
 fecha_fin: 2026
 financiamiento: "PAPIIT IA301525"
-responsable: ""
+responsable: "bertha-hernandez"
 participantes: []
 resumen: ""
 ---
