@@ -1,0 +1,10 @@
+---
+/* Correo visible y clicable. En la ficha se guarda ofuscado ("usuario [at] dominio [dot] mx");
+   aquí se reconstruye y se escribe con entidades HTML para dificultar a los robots que recolectan correos. */
+const { email, clase = '' } = Astro.props;
+const real = (email ?? '').replace(/\s*\[at\]\s*/gi, '@').replace(/\s*\[dot\]\s*/gi, '.').replace(/\s+/g, '').trim();
+const ent = (s: string) => [...s].map((c) => `&#${c.charCodeAt(0)};`).join('');
+const valido = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(real);
+const html = `<a class="correo ${clase}" href="${ent('mailto:' + real)}"><span aria-hidden="true">✉ </span>${ent(real)}</a>`;
+---
+{valido ? <Fragment set:html={html} /> : <span class={`correo correo--pendiente ${clase}`}>Correo: pendiente</span>}

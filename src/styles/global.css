@@ -284,3 +284,7 @@ a:hover { color: var(--color-enlace-hover); }
 .persona__mas { margin-top: auto !important; padding-top: var(--esp-2); font-weight: 600; font-size: var(--texto-sm); }
 .ficha .persona__cinta, aside .persona__cinta { border-radius: var(--radio) var(--radio) 0 0; }
 .persona__rotulo { margin: var(--esp-2) 0 0 !important; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
+.persona__correo { margin: 0 !important; font-size: var(--texto-sm); word-break: break-all; }
+.persona__correo a { position: relative; z-index: 1; }
+.ficha__correo { font-size: 1.05rem; margin: calc(-1 * var(--esp-2)) 0 var(--esp-3) !important; }
+.correo--pendiente { color: var(--tinta-suave); font-style: italic; }

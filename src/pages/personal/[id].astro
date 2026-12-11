@@ -1,5 +1,6 @@
 ---
 import Semaforo from '../../components/Semaforo.astro';
+import Correo from '../../components/Correo.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { personalActivo, puesto, resumir, fecha, vacio } from '../../lib/util';
@@ -50,13 +51,14 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
           {!vacio(d.laboratorio) && <><dt>Laboratorio</dt><dd>{d.laboratorio}</dd></>}
           {!vacio(d.sni) && <><dt>SNII</dt><dd>Nivel {d.sni}</dd></>}
           {!vacio(d.departamento) && d.departamento !== 'Por definir' && <><dt>Departamento</dt><dd>{d.departamento}</dd></>}
-          {!vacio(d.email) && <><dt>Correo</dt><dd>{d.email}</dd></>}
+          
           {!vacio(d.adscripciones) && <><dt>Adscripciones</dt>{d.adscripciones.map((a: string) => <dd>{a}</dd>)}</>}
         </dl>
       </aside>
       <div>
         <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/personal/">Personal</a></nav>
         <h1>{d.grado ? `${d.grado} ` : ''}{d.nombre}</h1>
+        <p class="persona__correo ficha__correo"><Correo email={d.email} /></p>
         <div style="margin: 0 0 var(--esp-4)"><Semaforo estado={d.estudiantes} /></div>
         <p class="suave">{puesto(d)}</p>
         {d.laboratorio && <p class="persona__lab" style="font-size: 1rem; margin-top: calc(-1 * var(--esp-3))">{d.laboratorio}</p>}

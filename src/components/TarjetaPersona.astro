@@ -1,6 +1,7 @@
 ---
 import { puesto } from '../lib/util';
 import Semaforo from './Semaforo.astro';
+import Correo from './Correo.astro';
 const { persona } = Astro.props;
 const d = persona.data;
 const pa = d.perfiles_academicos ?? {};
@@ -23,6 +24,7 @@ const ficha = `/personal/${persona.id}/`;
   </div>
   <div class="persona__cuerpo">
     <h3><a href={ficha}>{d.grado ? `${d.grado} ` : ''}{d.nombre}</a></h3>
+    <p class="persona__correo"><Correo email={d.email} /></p>
     <Semaforo estado={d.estudiantes} compacto />
     {d.categoria === 'tecnico-academico' && <p class="persona__tipo">Técnico académico</p>}
     <p class="persona__puesto">{puesto(d)}</p>
