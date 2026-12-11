@@ -1,0 +1,26 @@
+# Materiales y apoyos para quien hace ciencia: se muestran en /recursos-ciencia
+# Cada recurso: titulo, descripcion, url o archivo, y etiquetas para filtrar
+categorias:
+  - id: convocatorias-financiamiento
+    titulo: Convocatorias y financiamiento
+    items: []
+  - id: escritura-publicacion
+    titulo: Escritura y publicación
+    items: []
+  - id: datos-y-analisis
+    titulo: Datos, estadística y programación
+    items: []
+  - id: permisos-y-campo
+    titulo: Permisos y trabajo de campo
+    items: []
+  - id: divulgacion
+    titulo: Divulgación y comunicación
+    items: []
+  - id: plantillas
+    titulo: Plantillas (carteles, presentaciones, logos)
+    items: []
+# Ejemplo de item:
+#   - titulo: Guía para tramitar permisos de colecta (SEMARNAT)
+#     descripcion: Pasos y tiempos aproximados.
+#     url: https://...
+#     etiquetas: [campo, permisos]

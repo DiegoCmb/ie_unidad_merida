@@ -1,0 +1,34 @@
+# Recursos administrativos: se muestran en /recursos-administrativos
+# archivo: ruta dentro de 03_sitio/public/  ·  url: enlace externo (usar uno u otro)
+calendario:
+  titulo: Calendario compartido de la Unidad
+  url: ""                 # enlace público de Google Calendar u otro
+categorias:
+  - id: organigrama
+    titulo: Organigrama
+    items:
+      - titulo: Organigrama de la Unidad Mérida
+        descripcion: Quién es responsable de cada área y a quién dirigirse.
+        archivo: /docs/administrativos/organigrama/organigrama.pdf
+        actualizado: ""
+  - id: infografias
+    titulo: ¿Cómo se hace…? (infografías)
+    items:
+      - titulo: Ejemplo · Cómo solicitar viáticos
+        descripcion: Pasos, plazos y a quién entregar.
+        archivo: /docs/administrativos/infografias/viaticos.pdf
+        actualizado: ""
+  - id: formatos
+    titulo: Formatos de uso frecuente
+    items:
+      - titulo: Ejemplo · Solicitud de uso de vehículo
+        descripcion: ""
+        archivo: /docs/administrativos/formatos/solicitud-vehiculo.docx
+        actualizado: ""
+  - id: documentos
+    titulo: Documentos y normativa
+    items:
+      - titulo: Ejemplo · Reglamento interno
+        descripcion: ""
+        archivo: /docs/administrativos/documentos/reglamento-interno.pdf
+        actualizado: ""

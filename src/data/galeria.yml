@@ -1,0 +1,12 @@
+# Galería: cada álbum es una carpeta en 03_sitio/public/img/galeria/<id>/
+# Fotos en JPG/WebP de máx. 1600 px y ≤300 KB
+albumes:
+  - id: AAAA-MM-nombre-del-album
+    titulo: ""
+    fecha: 2026-01-01
+    descripcion: ""
+    portada: portada.jpg
+    credito: ""            # autor de las fotos
+    fotos:
+      - archivo: foto-01.jpg
+        pie: ""
