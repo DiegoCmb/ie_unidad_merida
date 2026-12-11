@@ -35,7 +35,10 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
   <div class="contenedor">
     <div class="ficha">
       <aside>
-        <img class="ficha__foto" src={d.foto} alt={d.foto_alt || d.nombre} width="400" height="500" />
+        <div class="persona__marco">
+          <img class="ficha__foto" src={d.foto} alt={d.foto_alt || d.nombre} width="400" height="500" />
+          {d.cargo && <p class="persona__cinta">{d.cargo}</p>}
+        </div>
         {lab?.data.logo && (
           <a class="ficha__lab" href={lab.data.sitio_web || undefined}>
             <img src={lab.data.logo} alt={`Logo del ${lab.data.nombre}`} width="288" height="161" loading="lazy" />
@@ -55,7 +58,6 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
         <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/personal/">Personal</a></nav>
         <h1>{d.grado ? `${d.grado} ` : ''}{d.nombre}</h1>
         <div style="margin: 0 0 var(--esp-4)"><Semaforo estado={d.estudiantes} /></div>
-        {d.cargo && <p class="persona__cargo" style="font-size: 1rem">{d.cargo}</p>}
         <p class="suave">{puesto(d)}</p>
         {d.laboratorio && <p class="persona__lab" style="font-size: 1rem; margin-top: calc(-1 * var(--esp-3))">{d.laboratorio}</p>}
 

@@ -272,3 +272,13 @@ a:hover { color: var(--color-enlace-hover); }
 .semaforo__op--sin-lugar.es-activa .semaforo__luz { background: #DADADA; }
 .semaforo--compacto .semaforo__op { font-size: .78rem; padding: .12rem .55rem .12rem .4rem; }
 .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tarjeta de persona: cargo como cinta sobre la foto; temas y perfiles en lugar del resumen */
+.persona__marco { position: relative; }
+.persona__cinta { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: var(--esp-2) var(--esp-4); background: var(--naranja-700); color: #fff; font-weight: 700; font-size: var(--texto-sm); text-align: center; letter-spacing: .01em; }
+.persona__claves { list-style: none; margin: var(--esp-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.persona__claves li { font-size: .8rem; background: var(--naranja-100); color: var(--naranja-900); padding: .1rem .5rem; border-radius: 999px; line-height: 1.4; }
+.persona__enlaces { list-style: none; margin: var(--esp-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: var(--texto-sm); }
+.persona__enlaces a, .persona__mas a { position: relative; z-index: 1; }
+.persona__mas { margin-top: auto !important; padding-top: var(--esp-2); font-weight: 600; font-size: var(--texto-sm); }
+.ficha .persona__cinta, aside .persona__cinta { border-radius: var(--radio) var(--radio) 0 0; }
