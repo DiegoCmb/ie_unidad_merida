@@ -12,14 +12,15 @@ const d = persona.data;
 const { Content } = await render(persona);
 
 const pa = d.perfiles_academicos ?? {};
+const url = (v: string, base: string) => (v ? (/^https?:/.test(v) ? v : base + v) : '');
 const enlaces = [
-  d.sitio_web && { texto: 'Página personal o del laboratorio', href: d.sitio_web },
-  d.orcid && { texto: 'ORCID', href: `https://orcid.org/${d.orcid}` },
-  pa.google_scholar && { texto: 'Google Scholar', href: pa.google_scholar },
-  pa.researchgate && { texto: 'ResearchGate', href: pa.researchgate },
-  pa.scopus_author_id && { texto: 'Scopus', href: /^https?:/.test(pa.scopus_author_id) ? pa.scopus_author_id : `https://www.scopus.com/authid/detail.uri?authorId=${pa.scopus_author_id}` },
-  pa.web_of_science_researcherid && { texto: 'Web of Science', href: /^https?:/.test(pa.web_of_science_researcherid) ? pa.web_of_science_researcherid : `https://www.webofscience.com/wos/author/record/${pa.web_of_science_researcherid}` },
-].filter(Boolean) as { texto: string; href: string }[];
+  { texto: 'Sitio web', href: d.sitio_web || '' },
+  { texto: 'ORCID', href: url(d.orcid, 'https://orcid.org/') },
+  { texto: 'Google Scholar', href: pa.google_scholar || '' },
+  { texto: 'ResearchGate', href: pa.researchgate || '' },
+  { texto: 'Scopus', href: url(pa.scopus_author_id, 'https://www.scopus.com/authid/detail.uri?authorId=') },
+  { texto: 'Web of Science', href: url(pa.web_of_science_researcherid, 'https://www.webofscience.com/wos/author/record/') },
+];
 
 // Material de divulgación, noticias y proyectos donde aparece
 const enLista = (l: unknown) => Array.isArray(l) && l.includes(persona.id);
@@ -56,11 +57,9 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
         <p class="suave">{puesto(d)}</p>
         {d.laboratorio && <p class="persona__lab" style="font-size: 1rem; margin-top: calc(-1 * var(--esp-3))">{d.laboratorio}</p>}
 
-        {enlaces.length > 0 && (
-          <ul class="ficha__enlaces" aria-label="Enlaces">
-            {enlaces.map((e) => <li><a href={e.href} rel="noopener">{e.texto}</a></li>)}
-          </ul>
-        )}
+        <ul class="ficha__enlaces" aria-label="Perfiles y enlaces">
+          {enlaces.map((e) => <li>{e.href ? <a href={e.href} rel="noopener">{e.texto}</a> : <span class="enlace--pendiente">{e.texto}: pendiente</span>}</li>)}
+        </ul>
 
         {!vacio(d.lineas_investigacion) && (
           <>

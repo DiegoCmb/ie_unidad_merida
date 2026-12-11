@@ -18,8 +18,8 @@ adscripciones:
 email: gabriela.mendoza [at] iecologia [dot] unam [dot] mx
 orcid: 0000-0003-0500-3035
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
-  google_scholar: ""
-  researchgate: ""
+  google_scholar: "https://scholar.google.com/citations?user=Fh8q4AsAAAAJ"
+  researchgate: "https://www.researchgate.net/profile/Gabriela-Mendoza-Gonzalez"
   scopus_author_id: ""
   web_of_science_researcherid: ""
 sitio_web: ""

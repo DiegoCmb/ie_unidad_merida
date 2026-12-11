@@ -18,7 +18,7 @@ email: pepopoca [at] iecologia [dot] unam [dot] mx
 orcid: ""                 # pendiente
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
-  researchgate: ""
+  researchgate: "https://www.researchgate.net/profile/Pavel-Popoca-Cruz"
   scopus_author_id: ""
   web_of_science_researcherid: ""
 sitio_web: ""

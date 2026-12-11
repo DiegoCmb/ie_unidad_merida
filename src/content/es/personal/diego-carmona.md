@@ -17,7 +17,7 @@ adscripciones:
 email: diego.carmona [at] iecologia [dot] unam [dot] mx
 orcid: 0000-0002-4289-8125
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
-  google_scholar: ""
+  google_scholar: "https://scholar.google.com/citations?user=HP7nCU0AAAAJ"
   researchgate: ""
   scopus_author_id: ""
   web_of_science_researcherid: ""

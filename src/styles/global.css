@@ -226,3 +226,4 @@ a:hover { color: var(--color-enlace-hover); }
 .ficha__lab { display: block; margin-top: var(--esp-5); padding: var(--esp-4); background: var(--blanco); border: var(--borde); border-radius: var(--radio); text-decoration: none; color: var(--tinta); font-size: var(--texto-sm); font-weight: 600; text-align: center; }
 .ficha__lab img { width: 100%; height: auto; margin-bottom: var(--esp-2); }
 .ficha__lab:hover { border-color: var(--naranja-300); color: var(--naranja-900); }
+.ficha__enlaces .enlace--pendiente { display: inline-block; padding: var(--esp-1) var(--esp-3); border: 1px dashed var(--linea); border-radius: 999px; font-size: 1rem; color: var(--tinta-suave); }

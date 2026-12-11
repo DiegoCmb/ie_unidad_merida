@@ -17,7 +17,7 @@ email: ""                 # pendiente
 orcid: 0000-0003-2221-1928
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
-  researchgate: ""
+  researchgate: "https://www.researchgate.net/profile/Malena-Oliva"
   scopus_author_id: ""
   web_of_science_researcherid: ""
 sitio_web: ""

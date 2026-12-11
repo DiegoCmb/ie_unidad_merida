@@ -17,8 +17,8 @@ adscripciones:
 email: falcon [at] ecologia [dot] unam [dot] mx
 orcid: 0000-0002-7210-6483
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
-  google_scholar: ""
-  researchgate: ""
+  google_scholar: "https://scholar.google.com/citations?user=eMXLlsAAAAAJ"
+  researchgate: "https://www.researchgate.net/profile/Luisa-Falcon-2"
   scopus_author_id: "7003347996"
   web_of_science_researcherid: ""
 sitio_web: https://sites.google.com/a/ciencias.unam.mx/laboratorio-de-ecologia-bacteriana-instituto-de-ecologia-unam/
