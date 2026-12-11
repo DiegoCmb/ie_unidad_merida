@@ -1,0 +1,23 @@
+---
+/* Semáforo de disponibilidad para estudiantes: muestra las tres opciones;
+   la activa va encendida en su color y con ✓, las otras atenuadas pero legibles.
+   Campo `estudiantes` en la ficha: buscando | aceptando | sin-lugar (vacío = no se muestra). */
+const { estado, compacto = false } = Astro.props;
+const opciones = [
+  { id: 'buscando', texto: 'Buscando estudiantes' },
+  { id: 'aceptando', texto: 'Aceptando estudiantes' },
+  { id: 'sin-lugar', texto: 'Sin lugar para estudiantes' },
+];
+const valido = opciones.some((o) => o.id === estado);
+---
+{valido && (
+  <ul class={`semaforo ${compacto ? 'semaforo--compacto' : ''}`} aria-label="Disponibilidad para estudiantes">
+    {opciones.map((o) => (
+      <li class={`semaforo__op semaforo__op--${o.id} ${o.id === estado ? 'es-activa' : ''}`} aria-current={o.id === estado ? 'true' : undefined}>
+        <span class="semaforo__luz" aria-hidden="true"></span>
+        {o.texto}
+        {o.id === estado ? <span class="visualmente-oculto"> (estado actual)</span> : null}
+      </li>
+    ))}
+  </ul>
+)}

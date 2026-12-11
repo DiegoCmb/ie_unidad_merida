@@ -25,6 +25,7 @@ sitio_web: ""
 foto: /img/personal/bertha-hernandez.jpg
 foto_alt: Bertha Hernández Aguilar
 orden: 20
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

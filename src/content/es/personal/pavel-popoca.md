@@ -25,6 +25,7 @@ sitio_web: ""
 foto: /img/personal/pavel-popoca.jpg
 foto_alt: Pavel Popoca
 orden: 30
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

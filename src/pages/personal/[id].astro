@@ -1,4 +1,5 @@
 ---
+import Semaforo from '../../components/Semaforo.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { personalActivo, puesto, resumir, fecha, vacio } from '../../lib/util';
@@ -53,6 +54,7 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
       <div>
         <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/personal/">Personal</a></nav>
         <h1>{d.grado ? `${d.grado} ` : ''}{d.nombre}</h1>
+        <div style="margin: 0 0 var(--esp-4)"><Semaforo estado={d.estudiantes} /></div>
         {d.cargo && <p class="persona__cargo" style="font-size: 1rem">{d.cargo}</p>}
         <p class="suave">{puesto(d)}</p>
         {d.laboratorio && <p class="persona__lab" style="font-size: 1rem; margin-top: calc(-1 * var(--esp-3))">{d.laboratorio}</p>}

@@ -32,6 +32,7 @@ cargos:
 foto: /img/personal/diego-carmona.jpg
 foto_alt: Diego Carmona
 orden: 22
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

@@ -24,6 +24,7 @@ sitio_web: ""
 foto: /img/personal/malena-oliva.jpg
 foto_alt: Malena Oliva
 orden: 10
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

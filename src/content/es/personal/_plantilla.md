@@ -22,6 +22,7 @@ redes: {}
 foto: /img/personal/nombre-apellido.jpg
 foto_alt: ""
 orden: 99
+estudiantes: aceptando        # semáforo: buscando | aceptando | sin-lugar (vacío = no mostrar)
 activo: true
 ---
 

@@ -25,6 +25,7 @@ sitio_web: https://sites.google.com/a/ciencias.unam.mx/laboratorio-de-ecologia-b
 foto: /img/personal/luisa-falcon.jpg
 foto_alt: Luisa I. Falcón
 orden: 15
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

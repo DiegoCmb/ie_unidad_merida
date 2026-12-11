@@ -1,5 +1,6 @@
 ---
 import { puesto, resumir } from '../lib/util';
+import Semaforo from './Semaforo.astro';
 const { persona } = Astro.props;
 const d = persona.data;
 const resumen = d.resumen || resumir(persona.body, 160);
@@ -9,6 +10,7 @@ const resumen = d.resumen || resumir(persona.body, 160);
   <div class="persona__cuerpo">
     <h3><a href={`/personal/${persona.id}/`}>{d.grado ? `${d.grado} ` : ''}{d.nombre}</a></h3>
     {d.categoria === 'tecnico-academico' && <p class="persona__tipo">Técnico académico</p>}
+    <Semaforo estado={d.estudiantes} compacto />
     {d.cargo && <p class="persona__cargo">{d.cargo}</p>}
     <p class="persona__puesto">{puesto(d)}</p>
     {d.laboratorio && <p class="persona__lab">{d.laboratorio}</p>}

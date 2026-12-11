@@ -26,6 +26,7 @@ sitio_web: ""
 foto: /img/personal/gabriela-mendoza.jpg
 foto_alt: Gabriela Mendoza González
 orden: 5
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

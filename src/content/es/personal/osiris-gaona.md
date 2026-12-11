@@ -28,6 +28,7 @@ redes:
 foto: /img/personal/osiris-gaona.jpg
 foto_alt: Osiris Gaona
 orden: 25
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 
