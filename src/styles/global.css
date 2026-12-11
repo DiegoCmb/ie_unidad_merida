@@ -251,9 +251,10 @@ a:hover { color: var(--color-enlace-hover); }
 .persona__tipo { align-self: flex-start; font-size: var(--texto-sm); font-weight: 700; color: #fff; background: var(--teal-ie); padding: 0.1rem var(--esp-2); border-radius: 4px; letter-spacing: 0.02em; }
 
 /* Botón de ayuda («botón de pánico»): siempre visible, sin animación */
-.boton-ayuda { position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 50; display: inline-flex; align-items: center; gap: var(--esp-2); padding: var(--esp-3) var(--esp-5); border-radius: 999px; background: var(--teal-ie); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.18); border: 2px solid #fff; }
-.boton-ayuda:hover { background: #004a50; color: #fff; text-decoration: underline; }
-.boton-ayuda:focus-visible { outline: 3px solid var(--naranja-500); outline-offset: 2px; }
+.boton-ayuda { position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 50; display: inline-flex; align-items: center; gap: var(--esp-2); padding: .55rem 1.1rem .55rem .8rem; border-radius: 999px; background: #FFD95A; color: #3A2A00; font-weight: 700; font-size: var(--texto-sm); text-decoration: none; box-shadow: 0 3px 10px rgba(0,0,0,.15); border: 2px solid #E8B923; }
+.boton-ayuda__icono { color: #B4490A; flex: none; }
+.boton-ayuda:hover { background: #FFE58A; color: #3A2A00; text-decoration: underline; }
+.boton-ayuda:focus-visible { outline: 3px solid var(--teal-ie); outline-offset: 2px; }
 @media print { .boton-ayuda { display: none; } }
 .pie { padding-bottom: 5rem; }
 

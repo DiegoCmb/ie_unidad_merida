@@ -34,4 +34,4 @@ grupos:
   - titulo: Bienestar
     enlaces:
       - { nombre: "ESPORA Psicológica UNAM", url: "https://www.espora.unam.mx/" }
-      - { nombre: "¿Necesitas ayuda? (emergencias y apoyo)", url: "/ayuda/" }
+      - { nombre: "Emergencias y apoyo emocional", url: "/ayuda/" }
