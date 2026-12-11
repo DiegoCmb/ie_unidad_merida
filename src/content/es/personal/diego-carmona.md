@@ -31,7 +31,7 @@ cargos:
   - Socio fundador y tesorero, Asociación Mexicana de Arboricultura, Delegación Yucatán (AMA)
 foto: /img/personal/diego-carmona.jpg
 foto_alt: Diego Carmona
-orden: 40
+orden: 22
 activo: true
 ---
 
