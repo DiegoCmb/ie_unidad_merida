@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cabecera from '../../components/Cabecera.astro';
-import { leerYaml, existeEnPublic } from '../../lib/util';
+import { leerYaml, existeEnPublic, fecha } from '../../lib/util';
 const r = leerYaml('recursos-administrativos.yml');
 const enlace = (i: any) => i.url || (existeEnPublic(i.archivo) ? i.archivo : '');
 ---
@@ -16,11 +16,15 @@ const enlace = (i: any) => i.url || (existeEnPublic(i.archivo) ? i.archivo : '')
       <div class="seccion__cabeza"><h2 id={c.id}>{c.titulo}</h2></div>
       <ul class="recursos">
         {(c.items ?? []).map((i: any) => (
-          <li>
+          <li class={i.vista_previa ? 'recurso--con-vista' : undefined}>
+            {i.vista_previa && enlace(i) && <a href={enlace(i)} class="recurso__vista"><img src={i.vista_previa} alt={`Vista previa: ${i.titulo}`} width="105" height="140" loading="lazy" /></a>}
+            <div>
             <strong>{enlace(i) ? <a href={enlace(i)}>{i.titulo}</a> : i.titulo}</strong>
             {!enlace(i) && <span class="etiqueta etiqueta--gris" style="margin-left: var(--esp-2)">Pendiente</span>}
             {i.descripcion && <p>{i.descripcion}</p>}
-            {i.actualizado && <p class="suave pequeno">Actualizado: {i.actualizado}</p>}
+            {i.actualizado && <p class="suave pequeno">Actualizado: {fecha(i.actualizado) || i.actualizado}</p>}
+            {enlace(i) && <p class="pequeno"><a href={enlace(i)} download>Descargar ({enlace(i).split('.').pop()?.toUpperCase()})</a></p>}
+            </div>
           </li>
         ))}
       </ul>

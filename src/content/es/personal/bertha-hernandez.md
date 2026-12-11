@@ -6,7 +6,7 @@ categoria: investigacion
 nombramiento: Investigadora Asociada "C"
 sni: ""                   # pendiente
 departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
-laboratorio: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
+laboratorio: ""                # pertenece al LANCIS (departamento); sin laboratorio propio
 lineas_investigacion:
   - Gobernanza ambiental y del agua
   - Riesgo, vulnerabilidad y adaptación
@@ -24,7 +24,7 @@ perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
 sitio_web: ""
 foto: /img/personal/bertha-hernandez.jpg
 foto_alt: Bertha Hernández Aguilar
-orden: 35
+orden: 20
 activo: true
 ---
 

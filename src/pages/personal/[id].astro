@@ -34,7 +34,9 @@ const proyectosPropios = Array.isArray(d.proyectos) ? d.proyectos : [];
       <aside>
         <img class="ficha__foto" src={d.foto} alt={d.foto_alt || d.nombre} width="400" height="500" />
         <dl class="ficha__datos">
+          {!vacio(d.cargo) && <><dt>Cargo</dt><dd>{d.cargo}</dd></>}
           {!vacio(d.nombramiento) && <><dt>Nombramiento</dt><dd>{puesto(d)}</dd></>}
+          {!vacio(d.laboratorio) && <><dt>Laboratorio</dt><dd>{d.laboratorio}</dd></>}
           {!vacio(d.sni) && <><dt>SNII</dt><dd>Nivel {d.sni}</dd></>}
           {!vacio(d.departamento) && d.departamento !== 'Por definir' && <><dt>Departamento</dt><dd>{d.departamento}</dd></>}
           {!vacio(d.email) && <><dt>Correo</dt><dd>{d.email}</dd></>}
@@ -44,7 +46,9 @@ const proyectosPropios = Array.isArray(d.proyectos) ? d.proyectos : [];
       <div>
         <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/personal/">Personal</a></nav>
         <h1>{d.grado ? `${d.grado} ` : ''}{d.nombre}</h1>
-        <p class="suave">{puesto(d)}{d.laboratorio && ` · ${d.laboratorio}`}</p>
+        {d.cargo && <p class="persona__cargo" style="font-size: 1rem">{d.cargo}</p>}
+        <p class="suave">{puesto(d)}</p>
+        {d.laboratorio && <p class="persona__lab" style="font-size: 1rem; margin-top: calc(-1 * var(--esp-3))">{d.laboratorio}</p>}
 
         {enlaces.length > 0 && (
           <ul class="ficha__enlaces" aria-label="Enlaces">

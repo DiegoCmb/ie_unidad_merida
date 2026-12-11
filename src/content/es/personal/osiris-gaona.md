@@ -27,7 +27,7 @@ redes:
   instagram: osirisgaona
 foto: /img/personal/osiris-gaona.jpg
 foto_alt: Osiris Gaona
-orden: 30
+orden: 25
 activo: true
 ---
 

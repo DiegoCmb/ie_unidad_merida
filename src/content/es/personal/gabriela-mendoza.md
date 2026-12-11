@@ -3,10 +3,11 @@
 nombre: Gabriela Mendoza González
 grado: Dra.
 categoria: investigacion
+cargo: Coordinadora de la Unidad Mérida
 nombramiento: Investigadora Asociada "C" de Tiempo Completo
 sni: ""                   # pendiente
 departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
-laboratorio: LANCIS-Mérida
+laboratorio: ""                # pertenece al LANCIS (departamento); sin laboratorio propio
 lineas_investigacion:
   - Ecología de dunas costeras
   - Factores antrópicos, climáticos y ambientales en la zona costera
@@ -24,7 +25,7 @@ perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
 sitio_web: ""
 foto: /img/personal/gabriela-mendoza.jpg
 foto_alt: Gabriela Mendoza González
-orden: 25
+orden: 5
 activo: true
 ---
 

@@ -21,6 +21,16 @@ categorias:
   - id: formatos
     titulo: Formatos de uso frecuente
     items:
+      - titulo: Hoja membretada · IE UNAM, Unidad Mérida
+        descripcion: Plantilla de Word con el membrete oficial del IE y los datos de la Unidad Mérida.
+        archivo: /docs/administrativos/formatos/hoja-membretada_IE-UNAM_Unidad-Merida.docx
+        vista_previa: /docs/administrativos/formatos/hoja-membretada-vista.webp
+        actualizado: 2026-11-19
+      - titulo: Hoja membretada · variante naranja (propuesta)
+        descripcion: Misma plantilla con la franja y el motivo en el naranja de la Unidad y el texto «Unidad Mérida» junto al logo del IE (el logo no cambia de color). Solo para valorar cómo se ve; no es un formato oficial.
+        archivo: /docs/administrativos/formatos/hoja-membretada_Unidad-Merida_naranja_propuesta.docx
+        vista_previa: /docs/administrativos/formatos/hoja-membretada-naranja-vista.webp
+        actualizado: 2026-12-11
       - titulo: Ejemplo · Solicitud de uso de vehículo
         descripcion: ""
         archivo: /docs/administrativos/formatos/solicitud-vehiculo.docx

@@ -203,3 +203,8 @@ a:hover { color: var(--color-enlace-hover); }
 .foto { margin: 0; }
 .foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radio); }
 .foto figcaption { font-size: var(--texto-sm); margin-top: var(--esp-2); }
+.recurso--con-vista { display: flex; gap: var(--esp-5); align-items: flex-start; }
+.recurso__vista { flex-shrink: 0; }
+.recurso__vista img { width: 105px; height: auto; border: var(--borde); border-radius: 4px; background: #fff; }
+.persona__cargo { align-self: flex-start; font-size: var(--texto-sm); font-weight: 700; color: var(--tinta); background: var(--naranja-500); padding: 0.1rem var(--esp-2); border-radius: 4px; }
+.persona__depto { font-size: var(--texto-sm); color: var(--tinta-suave); line-height: 1.4; }

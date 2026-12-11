@@ -5,7 +5,7 @@ categoria: tecnico-academico
 nombramiento: Técnico Académico Titular de Tiempo Completo
 sni: ""                   # pendiente
 departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
-laboratorio: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
+laboratorio: ""                # pertenece al LANCIS (departamento); sin laboratorio propio
 lineas_investigacion:
   - Geomática y Sistemas de Información Geográfica
   - Modelado del territorio para el desarrollo sostenible
@@ -24,7 +24,7 @@ perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
 sitio_web: ""
 foto: /img/personal/pavel-popoca.jpg
 foto_alt: Pavel Popoca
-orden: 40
+orden: 30
 activo: true
 ---
 

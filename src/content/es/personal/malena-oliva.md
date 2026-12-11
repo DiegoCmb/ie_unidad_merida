@@ -23,7 +23,7 @@ perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
 sitio_web: ""
 foto: /img/personal/malena-oliva.jpg
 foto_alt: Malena Oliva
-orden: 20
+orden: 10
 activo: true
 ---
 

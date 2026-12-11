@@ -15,9 +15,13 @@ export function existeEnPublic(ruta?: string): boolean {
 }
 
 const fmt = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Merida' });
+const fmtUTC = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export function fecha(d: unknown): string {
   const f = aFecha(d);
-  return f ? fmt.format(f) : '';
+  if (!f) return '';
+  // Fechas sin hora (AAAA-MM-DD) llegan como medianoche UTC: no las corras de día
+  const soloFecha = f.getUTCHours() === 0 && f.getUTCMinutes() === 0 && f.getUTCSeconds() === 0;
+  return (soloFecha ? fmtUTC : fmt).format(f);
 }
 export function aFecha(d: unknown): Date | null {
   if (!d) return null;
