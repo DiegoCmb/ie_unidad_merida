@@ -102,3 +102,56 @@ proveedores:
 mapa_aires:
   imagen: ""                      # p. ej. /img/unidad/mapa-aires.png (pendiente)
   nota: Plano del edificio con la ubicación y número de inventario de cada equipo de aire acondicionado.
+
+# Protocolos de la Unidad. archivo: PDF oficial en public/docs/unidad/protocolos/ (vacío = pendiente).
+# pasos: guía rápida PROVISIONAL mientras llega el documento oficial; borrar cuando exista el PDF si se prefiere.
+protocolos:
+  - id: sismo
+    titulo: Sismo
+    archivo: /docs/unidad/protocolos/protocolo-sismo.pdf
+    pasos:
+      - "Mantén la calma y aléjate de ventanas y anaqueles."
+      - "Si puedes salir con seguridad, usa la ruta de evacuación; si no, repliégate en una zona de menor riesgo."
+      - "Reúnete en el punto de encuentro y repórtate con la brigada."
+  - id: huracan
+    titulo: Huracán y tormenta tropical
+    archivo: /docs/unidad/protocolos/protocolo-huracan.pdf
+    pasos:
+      - "Atiende los avisos oficiales de Protección Civil de Yucatán y de la UNAM."
+      - "Antes del cierre: respalda datos, desconecta equipos y asegura muestras y material de campo."
+      - "No acudas a la Unidad hasta que se anuncie la reapertura."
+  - id: incendio
+    titulo: Incendio y evacuación
+    archivo: /docs/unidad/protocolos/protocolo-incendio-evacuacion.pdf
+    pasos:
+      - "Da aviso de inmediato y activa la alarma si la hay."
+      - "Usa el extintor solo si sabes hacerlo y el fuego es pequeño."
+      - "Evacúa sin correr por la ruta señalada y no regreses por tus cosas."
+  - id: laboratorio
+    titulo: Seguridad en laboratorio
+    archivo: /docs/unidad/protocolos/protocolo-laboratorio.pdf
+    pasos:
+      - "Usa bata, lentes y guantes según la actividad."
+      - "Consulta la hoja de seguridad de cada sustancia antes de usarla."
+      - "Reporta derrames, accidentes y fallas de equipo al responsable del laboratorio."
+  - id: campo
+    titulo: Salidas de campo
+    archivo: /docs/unidad/protocolos/protocolo-campo.pdf
+    pasos:
+      - "Registra tu salida: quién va, a dónde, cuándo regresas y un contacto."
+      - "Lleva botiquín, agua, protección solar y un medio de comunicación."
+      - "Tramita a tiempo el seguro y los permisos que correspondan."
+  - id: primeros-auxilios
+    titulo: Primeros auxilios y emergencia médica
+    archivo: /docs/unidad/protocolos/protocolo-primeros-auxilios.pdf
+    pasos:
+      - "Llama al 911 si hay riesgo para la vida."
+      - "Avisa a la brigada interna y localiza el botiquín."
+      - "No muevas a la persona lesionada salvo que haya peligro inmediato."
+  - id: violencia-genero
+    titulo: Atención a la violencia de género
+    archivo: ""
+    enlace: https://www.abogadogeneral.unam.mx/
+    pasos:
+      - "La UNAM tiene un protocolo para la atención de casos de violencia por razones de género."
+      - "Puedes acudir a la Defensoría de los Derechos Universitarios, Igualdad y Atención de la Violencia de Género, o a la persona orientadora de tu entidad."

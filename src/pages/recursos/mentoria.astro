@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Semilla from '../../components/Semilla.astro';
+import { leerYaml } from '../../lib/util';
+
+const m: any = leerYaml('mentoria.yml');
+const colores = ['#F9B26B', '#FDE3C4', '#F9B26B', '#FBC88F'];
+const fuente = (id: string) => m.fuentes?.[id];
+---
+<Base titulo="Mentoría: hoja de ruta para estudiantes">
+  <Cabecera titulo="Mentoría">
+    <p>Una hoja de ruta amable para estudiantes: del primer correo al SNII.</p>
+  </Cabecera>
+
+  <section class="seccion"><div class="contenedor">
+    <p class="aviso"><strong>Borrador para revisión.</strong> Los datos sobre becas, posgrado y SNII se tomaron de las fuentes oficiales citadas al pie de cada etapa (consultadas en diciembre de 2026). Las reglas cambian cada año: confirma siempre con tu programa y con la convocatoria vigente.</p>
+
+    <div class="m-intro">
+      <Semilla accesorio="mapa" gesto="feliz" tam={140} />
+      <p class="m-intro__texto">{m.intro}</p>
+    </div>
+
+    <h2 class="m-titulo">La ruta, paso a paso</h2>
+    <ol class="ruta">
+      {m.ruta.map((e: any, i: number) => (
+        <li class={`ruta__parada ${i % 2 ? 'ruta__parada--der' : ''}`} id={e.id}>
+          <div class="ruta__dibujo"><Semilla accesorio={e.accesorio} brote={e.brote} gesto={e.gesto} color={colores[i % colores.length]} tam={110} /></div>
+          <div class="ruta__tarjeta">
+            <span class="etiqueta">{i + 1}. {e.etapa}</span>
+            <h3>{e.titulo}</h3>
+            <p>{e.texto}</p>
+            {e.chiste && <p class="ruta__chiste">{e.chiste}</p>}
+            {e.enlace && <p class="pequeno"><a href={e.enlace}>Ver más abajo</a></p>}
+            {e.fuentes && (
+              <p class="ruta__fuente">Fuente: {e.fuentes.map((f: string, k: number) => (
+                <>{k > 0 && '; '}<a href={fuente(f)?.url}>{fuente(f)?.nombre}</a></>
+              ))}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+
+  <section class="seccion seccion--blanca" id="roles"><div class="contenedor">
+    <div class="seccion__cabeza"><h2>¿Quién hace qué en tu posgrado?</h2></div>
+    <div class="roles">
+      {m.roles.map((r: any) => (
+        <article class="rol" style={`--rol: ${r.color}`}>
+          <div class="rol__cabeza"><Semilla accesorio={r.accesorio} color={r.color} tam={72} /><h3>{r.quien}</h3></div>
+          <ul>{r.puntos.map((p: string) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="ruta__fuente">Fuente: <a href={fuente('lgfp').url}>{fuente('lgfp').nombre}</a>, artículos 51, 58 a 61. Cada programa tiene además sus normas operativas.</p>
+  </div></section>
+
+  <section class="seccion"><div class="contenedor">
+    <div class="seccion__cabeza"><h2>Guías breves</h2></div>
+    <div class="guias">
+      {m.guias.map((g: any) => (
+        <details class="guia" id={g.id}>
+          <summary><Semilla accesorio={g.accesorio} tam={48} /><span>{g.titulo}</span></summary>
+          <ol>{g.pasos.map((p: string) => <li>{p}</li>)}</ol>
+          {g.plantilla && (<><p><strong>Plantilla para copiar</strong></p><pre class="plantilla">{g.plantilla}</pre></>)}
+          {g.fuentes && <p class="ruta__fuente">Fuente: {g.fuentes.map((f: string) => <a href={fuente(f)?.url}>{fuente(f)?.nombre}</a>)}</p>}
+        </details>
+      ))}
+    </div>
+    <div class="aviso" style="margin-top: var(--esp-6)"><p><strong>Cuida tu bienestar.</strong> Si en algún momento el posgrado se vuelve demasiado, hay apoyo psicológico gratuito en la UNAM. <a href="/ayuda/">Ver opciones de ayuda</a>.</p></div>
+    <p class="suave pequeno">¿Se te ocurre otra guía? Escríbenos y la agregamos.</p>
+  </div></section>
+</Base>
+
+<style>
+  .m-intro { display: flex; align-items: center; gap: var(--esp-5); margin: var(--esp-6) 0; flex-wrap: wrap; }
+  .m-intro__texto { font-size: var(--texto-lg); max-width: 50ch; margin: 0; }
+  .m-titulo { margin-top: var(--esp-7); }
+
+  .ruta { list-style: none; padding: 0; margin: var(--esp-6) 0 0; position: relative; }
+  .ruta::before { content: ""; position: absolute; left: 54px; top: 0; bottom: 0; border-left: 4px dashed var(--naranja-300); }
+  .ruta__parada { position: relative; display: grid; grid-template-columns: 110px 1fr; gap: var(--esp-4); align-items: start; margin-bottom: var(--esp-6); }
+  .ruta__dibujo { background: var(--crema); border-radius: 50%; }
+  .ruta__tarjeta { background: var(--blanco); border: var(--borde); border-radius: 16px; padding: var(--esp-5); display: flex; flex-direction: column; gap: var(--esp-2); }
+  .ruta__tarjeta h3, .ruta__tarjeta p { margin: 0; }
+  .ruta__chiste { font-style: italic; color: var(--naranja-900); background: var(--naranja-100); border-radius: 12px; padding: var(--esp-2) var(--esp-3); align-self: flex-start; }
+  .ruta__fuente { font-size: var(--texto-sm); color: var(--tinta-suave); margin: var(--esp-2) 0 0; }
+
+  @media (min-width: 900px) {
+    .ruta::before { left: 50%; }
+    .ruta__parada { grid-template-columns: 1fr 110px 1fr; gap: var(--esp-5); }
+    .ruta__parada .ruta__dibujo { grid-column: 2; grid-row: 1; justify-self: center; margin-left: 0; }
+    .ruta__parada .ruta__tarjeta { grid-column: 1; grid-row: 1; }
+    .ruta__parada--der .ruta__tarjeta { grid-column: 3; }
+    .ruta__dibujo { margin-left: -1px; }
+  }
+
+  .roles { display: grid; gap: var(--esp-5); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .rol { border-radius: 16px; padding: var(--esp-5); background: color-mix(in srgb, var(--rol) 30%, white); border: 2px solid var(--rol); }
+  .rol__cabeza { display: flex; align-items: center; gap: var(--esp-3); }
+  .rol__cabeza h3 { margin: 0; font-size: var(--texto-base); }
+  .rol ul { margin: var(--esp-3) 0 0; padding-left: 1.2rem; }
+  .rol li { margin-bottom: var(--esp-2); }
+
+  .guias { display: grid; gap: var(--esp-4); }
+  .guia { background: var(--blanco); border: var(--borde); border-radius: 16px; padding: var(--esp-3) var(--esp-5); }
+  .guia summary { display: flex; align-items: center; gap: var(--esp-3); cursor: pointer; font-weight: 600; font-size: var(--texto-lg); list-style: none; }
+  .guia summary::-webkit-details-marker { display: none; }
+  .guia summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; color: var(--naranja-700); }
+  .guia[open] summary::after { content: "–"; }
+  .guia ol { padding-left: 1.4rem; }
+  .guia li { margin-bottom: var(--esp-2); }
+  .plantilla { white-space: pre-wrap; background: var(--crema); border: var(--borde); border-radius: var(--radio); padding: var(--esp-4); font-family: inherit; font-size: var(--texto-sm); }
+</style>

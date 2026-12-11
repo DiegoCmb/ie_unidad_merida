@@ -65,6 +65,8 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
               <li><a href="/recursos-ciencia/">Para la ciencia</a></li>
               <li><a href="/recursos/financiamiento/">Financiamiento</a></li>
               <li><a href="/recursos/mapa-administrativo/">Mapa administrativo</a></li>
+              <li><a href="/recursos/mentoria/">Mentoría para estudiantes</a></li>
+              <li><a href="/recursos/enlaces/">Links de interés</a></li>
             </ul>
           </li>
         </ul>
@@ -75,6 +77,8 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
   <main id="contenido">
     <slot />
   </main>
+
+  <a class="boton-ayuda" href="/ayuda/"><span aria-hidden="true">♥</span> ¿Necesitas ayuda?</a>
 
   <footer class="pie">
     <div class="contenedor pie__rejilla">
@@ -95,6 +99,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
         <li><a href="https://www.ecologia.unam.mx/">Instituto de Ecología</a></li>
         <li><a href="/recursos/">Recursos</a></li>
         <li><a href="/divulgacion/">Divulgación</a></li>
+        <li><a href="/ayuda/"><strong>¿Necesitas ayuda? Apoyo psicológico y emergencias</strong></a></li>
       </ul>
     </div>
     <div class="contenedor pie__legal">

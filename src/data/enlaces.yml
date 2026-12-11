@@ -1,0 +1,37 @@
+# Links de interés. Agrega, quita o reordena libremente: cada grupo es una tarjeta.
+grupos:
+  - titulo: UNAM e Instituto de Ecología
+    enlaces:
+      - { nombre: "UNAM", url: "https://www.unam.mx/" }
+      - { nombre: "Instituto de Ecología, UNAM", url: "https://www.ecologia.unam.mx/" }
+      - { nombre: "ENES Mérida", url: "https://www.enesmerida.unam.mx/" }
+      - { nombre: "Gaceta UNAM", url: "https://www.gaceta.unam.mx/" }
+      - { nombre: "Coordinación de la Investigación Científica", url: "https://www.cic.unam.mx/" }
+  - titulo: Posgrado y becas
+    enlaces:
+      - { nombre: "Coordinación General de Estudios de Posgrado", url: "https://www.posgrado.unam.mx/" }
+      - { nombre: "Posgrado en Ciencias Biológicas", url: "https://pcbiol.posgrado.unam.mx/" }
+      - { nombre: "Posgrado en Ciencias de la Sostenibilidad", url: "https://sostenibilidad.posgrado.unam.mx/" }
+      - { nombre: "DGAPA (PAPIIT, PAPIME, becas posdoctorales)", url: "https://dgapa.unam.mx/" }
+      - { nombre: "Becas UNAM", url: "https://www.becas.unam.mx/" }
+  - titulo: SECIHTI y SNII
+    enlaces:
+      - { nombre: "SECIHTI", url: "https://secihti.mx/" }
+      - { nombre: "Rizoma (Perfil Único, antes CVU)", url: "https://rizoma.secihti.mx/" }
+      - { nombre: "Sistema Nacional de Investigadoras e Investigadores", url: "https://secihti.mx/sistema-nacional-de-investigadores/" }
+  - titulo: Bibliotecas y bases de datos
+    enlaces:
+      - { nombre: "Biblioteca Digital UNAM (BiDi)", url: "https://www.bidi.unam.mx/" }
+      - { nombre: "Repositorio Institucional UNAM", url: "https://repositorio.unam.mx/" }
+      - { nombre: "Google Scholar", url: "https://scholar.google.com/" }
+      - { nombre: "ORCID", url: "https://orcid.org/" }
+  - titulo: Biodiversidad y datos
+    enlaces:
+      - { nombre: "CONABIO", url: "https://www.gob.mx/conabio" }
+      - { nombre: "Naturalista", url: "https://www.naturalista.mx/" }
+      - { nombre: "GBIF", url: "https://www.gbif.org/" }
+      - { nombre: "INEGI", url: "https://www.inegi.org.mx/" }
+  - titulo: Bienestar
+    enlaces:
+      - { nombre: "ESPORA Psicológica UNAM", url: "https://www.espora.unam.mx/" }
+      - { nombre: "¿Necesitas ayuda? (emergencias y apoyo)", url: "/ayuda/" }

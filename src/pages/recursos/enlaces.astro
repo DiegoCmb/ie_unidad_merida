@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { leerYaml } from '../../lib/util';
+const e: any = leerYaml('enlaces.yml');
+---
+<Base titulo="Links de interés">
+  <Cabecera titulo="Links de interés"><p>Los sitios que más usamos en la Unidad, en un solo lugar.</p></Cabecera>
+  <section class="seccion"><div class="contenedor"><div class="rejilla rejilla--3">
+    {e.grupos.map((g: any) => (
+      <section class="tarjeta">
+        <h2 style="font-size: var(--texto-lg); margin: 0">{g.titulo}</h2>
+        <ul class="lista-simple">{g.enlaces.map((x: any) => <li><a href={x.url}>{x.nombre}</a></li>)}</ul>
+      </section>
+    ))}
+  </div></div></section>
+</Base>

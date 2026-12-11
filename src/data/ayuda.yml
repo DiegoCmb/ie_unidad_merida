@@ -1,0 +1,21 @@
+# Página «¿Necesitas ayuda?» (botón de pánico). Verificar cada número en fuente oficial antes de cambiarlo.
+ahora:
+  - titulo: "Si tu vida o la de alguien más está en riesgo"
+    telefono: "911"
+    texto: "Emergencias en todo México. Llama o pide a alguien cerca que llame por ti."
+  - titulo: "Si estás en crisis emocional y necesitas hablar ya"
+    telefono: "800 911 2000"
+    texto: "Línea de la Vida: atención telefónica gratuita las 24 horas, los 365 días del año."
+    fuente: "https://politica.expansion.mx/mexico/2025/09/10/prevencion-del-suicidio-servicios-y-numeros-de-ayuda-mexico"
+    fuente_horario: "https://www.paho.org/es/noticias/18-6-2024-celebran-25-anos-linea-vida"
+espora:
+  titulo: "Apoyo psicológico de la UNAM: ESPORA Psicológica"
+  url: "https://www.espora.unam.mx/"
+  correo: "espora_psicologica@unam.mx"
+  puntos:
+    - "Programa gratuito de la Facultad de Psicología de la UNAM, desde 2011."
+    - "Psicoterapia breve: hasta 14 sesiones; las dos primeras son de evaluación."
+    - "Pensado sobre todo para estudiantes; el personal académico y administrativo también puede pedir ayuda."
+    - "Se solicita por correo electrónico, desde su sitio. Si hay riesgo, el equipo de supervisión lo detecta y te entrevista de inmediato."
+  nota: "El Instituto de Ecología tiene acceso a ESPORA para sus estudiantes y su comunidad."
+  fuente: "https://www.gaceta.unam.mx/espora-psicologica-ayuda-emocional-para-los-universitarios/"

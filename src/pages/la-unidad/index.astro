@@ -99,6 +99,23 @@ const tel = `tel:${u.telefono.replace(/[^+\d]/g, '')},${u.extension}`;
     </ul>
   </div></section>
 
+  <section class="seccion" aria-labelledby="protocolos"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="protocolos">Protocolos de seguridad</h2><a href="/ayuda/">¿Necesitas ayuda ahora?</a></div>
+    <p class="aviso">Guías rápidas <strong>provisionales</strong>: cada protocolo tendrá su documento oficial descargable. Mientras tanto, sigue siempre las indicaciones de la brigada interna y de Protección Civil.</p>
+    <div class="rejilla rejilla--3" style="margin-top: var(--esp-5)">
+      {(l.protocolos ?? []).map((x: any) => (
+        <section class="tarjeta" id={`protocolo-${x.id}`}>
+          <h3>{x.titulo}</h3>
+          <ol class="pequeno" style="padding-left: 1.2rem; margin: 0">{x.pasos.map((p: string) => <li>{p}</li>)}</ol>
+          {x.archivo && existeEnPublic(x.archivo)
+            ? <p class="pequeno"><a href={x.archivo} download>Descargar protocolo (PDF)</a></p>
+            : x.enlace ? <p class="pequeno"><a href={x.enlace}>Más información</a></p>
+            : <span class="etiqueta etiqueta--gris">Documento oficial pendiente</span>}
+        </section>
+      ))}
+    </div>
+  </div></section>
+
   <section class="seccion seccion--blanca" aria-labelledby="personal-interno"><div class="contenedor">
     <div class="seccion__cabeza"><h2 id="personal-interno">Para el personal de la Unidad</h2></div>
     <div class="rejilla rejilla--3">
