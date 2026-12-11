@@ -288,3 +288,4 @@ a:hover { color: var(--color-enlace-hover); }
 .persona__correo a { position: relative; z-index: 1; }
 .ficha__correo { font-size: 1.05rem; margin: calc(-1 * var(--esp-2)) 0 var(--esp-3) !important; }
 .correo--pendiente { color: var(--tinta-suave); font-style: italic; }
+.proyectos-fin li { margin-bottom: var(--esp-3); } .proyectos-fin__datos { display: block; font-size: var(--texto-sm); color: var(--tinta-suave); }

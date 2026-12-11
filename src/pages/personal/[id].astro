@@ -78,11 +78,27 @@ const lab = (await getCollection('laboratorios')).find((x) => x.data.responsable
           <h2 style="font-size: var(--texto-lg)">Semblanza</h2>
           <Content />
 
-          {(proyectosPropios.length > 0 || proyectos.length > 0) && (
+          {proyectos.length > 0 && (
             <>
-              <h2>Proyectos</h2>
+              <h2>Proyectos con financiamiento</h2>
+              <ul class="proyectos-fin">
+                {proyectos.map((p) => (
+                  <li>
+                    <a href={`/proyectos/#${p.id}`}>{p.data.titulo}</a>
+                    <span class="proyectos-fin__datos">
+                      {p.data.responsable === persona.id ? 'Responsable' : 'Participante'}
+                      {p.data.financiamiento && <> · {p.data.financiamiento}</>}
+                      {p.data.fecha_fin && <> · termina en {p.data.fecha_fin}</>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {proyectosPropios.length > 0 && (
+            <>
+              <h2>{proyectos.length > 0 ? 'Otros proyectos' : 'Proyectos'}</h2>
               <ul>
-                {proyectos.map((p) => <li><a href={`/proyectos/#${p.id}`}>{p.data.titulo}</a></li>)}
                 {proyectosPropios.map((p: any) => <li>{p.url ? <a href={p.url}>{p.nombre}</a> : p.nombre}{p.rol && ` · ${p.rol}`}</li>)}
               </ul>
             </>
