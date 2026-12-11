@@ -3,6 +3,48 @@
 fecha_corte: 2026-12-11          # fecha de los datos de comunidad
 sede: Campus Ucú de la ENES Mérida, edificio compartido con el IIMAS (instalaciones propias desde 2023)
 instalaciones: Tres laboratorios, un anfiteatro de decisiones, dos salas para estudiantes y cinco cubículos para personal académico.
+# Cifras destacadas (Cédula, 2026)
+cifras:
+  - valor: "5"
+    etiqueta: investigadoras e investigadores
+  - valor: "2"
+    etiqueta: técnicas y técnicos académicos
+  - valor: "2"
+    etiqueta: investigadoras posdoctorales
+  - valor: "35"
+    etiqueta: estudiantes de licenciatura y posgrado
+  - valor: "9"
+    etiqueta: proyectos de investigación vigentes
+  - valor: "3"
+    etiqueta: laboratorios en el campus Ucú
+# Línea de tiempo (Cédula, antecedentes)
+hitos:
+  - anio: "2016"
+    texto: Inicia el proyecto de un nodo regional del LANCIS en Yucatán.
+  - anio: "2017"
+    texto: Primera infraestructura del LANCIS en el Parque Científico y Tecnológico de Yucatán.
+  - anio: "2018"
+    texto: Llegan el equipamiento del laboratorio nacional y el Laboratorio de Ecología Bacteriana.
+  - anio: "2019"
+    texto: Se incorpora la Dra. Osiris Gaona.
+  - anio: "2022"
+    texto: Se incorporan la Dra. Gabriela Mendoza y el Mtro. Pavel Popoca.
+  - anio: "2023"
+    texto: El CTIC formaliza la Unidad y se inauguran sus instalaciones propias en el campus Ucú.
+  - anio: "2024"
+    texto: Se incorporan las Dras. Malena Oliva y Bertha Hernández.
+  - anio: "2026"
+    texto: Se incorpora el Dr. Diego Carmona.
+# Visión a 15 años (Cédula)
+vision:
+  lema: Ser un referente regional, nacional e internacional en el estudio de los sistemas biológicos, ecológicos y socioambientales tropicales, con énfasis en la península de Yucatán.
+  ejes:
+    - titulo: Referente en el trópico
+      texto: Consolidarnos como referente regional, nacional e internacional en el estudio de los sistemas biológicos, ecológicos y socioambientales tropicales, con especial énfasis en la península de Yucatán.
+    - titulo: Nodo del Instituto de Ecología
+      texto: Ser un nodo estratégico que integre las capacidades científicas, metodológicas y tecnológicas de las sedes del Instituto, con investigación de frontera en biodiversidad, ecología, evolución, conservación, restauración y sistemas socioecológicos.
+    - titulo: Masa crítica y vínculo con la sociedad
+      texto: Crecer en personal académico, técnico y estudiantes, con infraestructura de vanguardia para investigar, formar especialistas y ofrecer servicios científicos, y ser un interlocutor estratégico con comunidades, pueblos indígenas, organizaciones y tomadores de decisiones.
 historia:
   - El Instituto de Ecología (IE), Unidad Mérida, surgió de un proceso de descentralización y colaboración institucional iniciado en 2016, con la intención de crear un nodo regional del Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS). Después se amplió el alcance a una Unidad del Instituto que incluyera, sin restringirse, al LANCIS.
   - En 2017 se instaló por primera vez infraestructura del LANCIS en el Parque Científico y Tecnológico de Yucatán (PCTY), y en 2018 llegaron el equipamiento del laboratorio nacional y el Laboratorio de Ecología Bacteriana de la Dra. Luisa Falcón. En 2019 se incorporó la Dra. Osiris Gaona.

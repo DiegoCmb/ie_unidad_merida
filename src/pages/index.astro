@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import TarjetaPersona from '../components/TarjetaPersona.astro';
 import Nervadura from '../components/Nervadura.astro';
+import { getCollection } from 'astro:content';
 import { leerYaml, personalActivo, noticiasOrdenadas, eventosSeparados, convocatoriasSeparadas, divulgacionOrdenada, fecha, resumir, TIPOS_DIVULGACION, autores } from '../lib/util';
 
 const personal = await personalActivo();
 const fotos = leerYaml('fotos.yml') ?? [];
+const lu = leerYaml('la-unidad.yml');
+const proyectos = (await getCollection('proyectos')).filter((p) => p.data.titulo).sort((a, b) => (b.data.fecha_fin ?? 0) - (a.data.fecha_fin ?? 0)).slice(0, 3);
 const noticias = await noticiasOrdenadas();
 const destacadas = [...noticias.filter((n) => n.data.destacada), ...noticias.filter((n) => !n.data.destacada)].slice(0, 3);
 const { proximos } = await eventosSeparados();
@@ -36,6 +39,13 @@ const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?
     </div>
   </section>
 
+  <section class="seccion seccion--cifras" aria-labelledby="cifras-t">
+    <div class="contenedor">
+      <h2 id="cifras-t" class="sr-only">La Unidad en cifras</h2>
+      <ul class="cifras">{lu.cifras.map((c: any) => <li><strong>{c.valor}</strong><span>{c.etiqueta}</span></li>)}</ul>
+    </div>
+  </section>
+
   <section class="seccion seccion--fotos" aria-label="Nuestro territorio">
     <div class="contenedor fotos">
       {fotos.map((f: any) => (
@@ -55,6 +65,35 @@ const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?
       </div>
       <div class="rejilla rejilla--3">
         {personal.map((p) => <TarjetaPersona persona={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="vision-t">
+    <div class="contenedor vision-portada">
+      <div>
+        <h2 id="vision-t">Hacia dónde vamos</h2>
+        <p class="vision__lema">{lu.vision.lema}</p>
+        <a class="ver-todo" href="/la-unidad/#vision">Nuestra visión a 15 años</a>
+      </div>
+      <ol class="vision__ejes">{lu.vision.ejes.map((e: any) => <li><strong>{e.titulo}.</strong> {e.texto.split(', con')[0].split(', que')[0]}.</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="proyectos-t">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="proyectos-t">Proyectos vigentes</h2>
+        <a class="ver-todo" href="/proyectos/">Ver todos los proyectos</a>
+      </div>
+      <div class="rejilla rejilla--3">
+        {proyectos.map((p) => (
+          <article class="tarjeta">
+            <span class="etiqueta">Hasta {p.data.fecha_fin}</span>
+            <h3><a href={`/proyectos/#${p.id}`}>{p.data.titulo}</a></h3>
+            {p.data.financiamiento && <p class="suave pequeno">{p.data.financiamiento}</p>}
+          </article>
+        ))}
       </div>
     </div>
   </section>

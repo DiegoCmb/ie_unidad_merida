@@ -12,7 +12,26 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
 const tel = `tel:${u.telefono.replace(/[^+\d]/g, '')},${u.extension}`;
 ---
 <Base titulo="La Unidad" descripcion="Historia, datos de contacto, comunidad y documentos del Instituto de Ecología, Unidad Mérida, UNAM.">
-  <Cabecera titulo="La Unidad"><p>Quiénes somos como Unidad: historia, dirección y teléfono oficiales, comunidad, servicios y documentos.</p></Cabecera>
+  <Cabecera titulo="La Unidad"><p>Quiénes somos, hacia dónde vamos, cómo llegamos aquí y quiénes formamos la comunidad de la Unidad Mérida.</p></Cabecera>
+
+  <section class="seccion" aria-labelledby="cifras"><div class="contenedor">
+    <h2 id="cifras" class="sr-only">La Unidad en cifras</h2>
+    <ul class="cifras">{l.cifras.map((c: any) => <li><strong>{c.valor}</strong><span>{c.etiqueta}</span></li>)}</ul>
+  </div></section>
+
+  <section class="seccion seccion--blanca" id="vision" aria-labelledby="vision-t"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="vision-t">Hacia dónde vamos</h2><span class="suave pequeno">Visión a 15 años</span></div>
+    <p class="vision__lema">{l.vision.lema}</p>
+    <div class="rejilla rejilla--3">
+      {l.vision.ejes.map((e: any, i: number) => (
+        <section class="tarjeta eje" aria-labelledby={`eje-${i}`}>
+          <span class="eje__num" aria-hidden="true">{i + 1}</span>
+          <h3 id={`eje-${i}`}>{e.titulo}</h3>
+          <p>{e.texto}</p>
+        </section>
+      ))}
+    </div>
+  </div></section>
 
   <section class="seccion" aria-labelledby="contacto"><div class="contenedor">
     <div class="rejilla">
@@ -34,7 +53,13 @@ const tel = `tel:${u.telefono.replace(/[^+\d]/g, '')},${u.extension}`;
 
   <section class="seccion seccion--blanca" aria-labelledby="historia"><div class="contenedor">
     <div class="seccion__cabeza"><h2 id="historia">Historia</h2></div>
-    <div class="prosa">{l.historia.map((p: string) => <p>{p}</p>)}</div>
+    <ol class="linea-tiempo hitos">
+      {l.hitos.map((h: any) => <li class="area--academica"><span class="lt__plazo">{h.anio}</span><span class="lt__accion">{h.texto}</span></li>)}
+    </ol>
+    <details class="historia__mas">
+      <summary>Leer la historia completa</summary>
+      <div class="prosa">{l.historia.map((p: string) => <p>{p}</p>)}</div>
+    </details>
   </div></section>
 
   <section class="seccion" aria-labelledby="comunidad"><div class="contenedor">

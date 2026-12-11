@@ -227,3 +227,23 @@ a:hover { color: var(--color-enlace-hover); }
 .ficha__lab img { width: 100%; height: auto; margin-bottom: var(--esp-2); }
 .ficha__lab:hover { border-color: var(--naranja-300); color: var(--naranja-900); }
 .ficha__enlaces .enlace--pendiente { display: inline-block; padding: var(--esp-1) var(--esp-3); border: 1px dashed var(--linea); border-radius: 999px; font-size: 1rem; color: var(--tinta-suave); }
+
+/* Cifras y visión */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.seccion--cifras { padding: var(--esp-6) 0 0; }
+.cifras { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-3); grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 44rem) { .cifras { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 64rem) { .cifras { grid-template-columns: repeat(6, 1fr); } }
+.cifras li { background: var(--blanco); border: var(--borde); border-top: 4px solid var(--naranja-500); border-radius: var(--radio); padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-1); }
+.cifras strong { font-size: 2.25rem; line-height: 1; color: var(--naranja-900); font-weight: 700; }
+.cifras span { font-size: var(--texto-sm); line-height: 1.35; color: var(--tinta-suave); }
+.vision__lema { font-size: 1.3rem; line-height: 1.45; max-width: 40ch; color: var(--tinta); }
+.vision-portada { display: grid; gap: var(--esp-6); grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .vision-portada { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+.vision__ejes { margin: 0; padding-left: 1.4em; display: grid; gap: var(--esp-4); }
+.vision__ejes li::marker { color: var(--naranja-700); font-weight: 700; }
+.eje__num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--naranja-500); color: var(--tinta); font-weight: 700; }
+.hitos { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); row-gap: var(--esp-6); overflow: visible; }
+@media (max-width: 40rem) { .hitos { grid-template-columns: 1fr; } }
+.historia__mas { margin-top: var(--esp-6); }
+.historia__mas summary { cursor: pointer; font-weight: 600; color: var(--naranja-700); margin-bottom: var(--esp-4); }
