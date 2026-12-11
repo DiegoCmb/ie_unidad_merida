@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import TarjetaPersona from '../../components/TarjetaPersona.astro';
+import { personalActivo } from '../../lib/util';
+
+const personal = await personalActivo();
+const grupos = [
+  { id: 'investigacion', titulo: 'Investigación' },
+  { id: 'tecnico-academico', titulo: 'Técnicos académicos' },
+  { id: 'posdoc', titulo: 'Posdoctorado' },
+  { id: 'administrativo', titulo: 'Administración' },
+].map((g) => ({ ...g, personas: personal.filter((p) => p.data.categoria === g.id) })).filter((g) => g.personas.length);
+const otros = personal.filter((p) => !grupos.some((g) => g.personas.includes(p)));
+if (otros.length) grupos.push({ id: 'otros', titulo: 'Otros', personas: otros });
+---
+<Base titulo="Personal" descripcion="Personal académico del Instituto de Ecología, Unidad Mérida, UNAM.">
+  <Cabecera titulo="Personal" migas={[]}>
+    <p>Quiénes somos y qué temas trabajamos. Cada ficha lleva a la página personal o del laboratorio.</p>
+  </Cabecera>
+  {grupos.map((g) => (
+    <section class="seccion" aria-labelledby={`g-${g.id}`}>
+      <div class="contenedor">
+        <div class="seccion__cabeza"><h2 id={`g-${g.id}`}>{g.titulo}</h2></div>
+        <div class="rejilla rejilla--3">{g.personas.map((p) => <TarjetaPersona persona={p} />)}</div>
+      </div>
+    </section>
+  ))}
+</Base>

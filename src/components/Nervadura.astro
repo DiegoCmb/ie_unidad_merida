@@ -1,0 +1,56 @@
+---
+/* Nervadura de hoja dibujada con código (SVG, sin imágenes ni animación).
+   Decorativa: aria-hidden. Variante "hoja" (completa) o "banda" (fragmento). */
+interface Props { clase?: string; color?: string; grosor?: number }
+const { clase = '', color = 'var(--naranja-300)', grosor = 1 } = Astro.props;
+
+// Nervio central: curva cuadrática de la base (60,560) al ápice (560,40)
+const P0 = [60, 560], P1 = [230, 230], P2 = [560, 40];
+const bez = (t: number) => [
+  (1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * P1[0] + t ** 2 * P2[0],
+  (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * P1[1] + t ** 2 * P2[1],
+];
+const tang = (t: number) => {
+  const dx = 2 * (1 - t) * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]);
+  const dy = 2 * (1 - t) * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]);
+  const l = Math.hypot(dx, dy); return [dx / l, dy / l];
+};
+const f = (n: number) => n.toFixed(1);
+const nervios: string[] = [];
+const puntas: number[][][] = [[], []];
+const N = 11;
+for (let i = 1; i <= N; i++) {
+  for (const lado of [1, -1]) {
+    const t = (i + (lado === 1 ? 0 : 0.45)) / (N + 1.2);
+    const [x, y] = bez(t);
+    const [tx, ty] = tang(t);
+    const nx = -ty * lado, ny = tx * lado;                 // normal
+    const largo = 230 * Math.sin(Math.PI * Math.min(t * 1.08, 1)) + 20;
+    // va hacia afuera y se curva hacia el ápice
+    const c = [x + nx * largo * 0.55 + tx * largo * 0.15, y + ny * largo * 0.55 + ty * largo * 0.15];
+    const e = [x + nx * largo * 0.85 + tx * largo * 0.6, y + ny * largo * 0.85 + ty * largo * 0.6];
+    nervios.push(`M${f(x)} ${f(y)} Q${f(c[0])} ${f(c[1])} ${f(e[0])} ${f(e[1])}`);
+    puntas[lado === 1 ? 0 : 1].push([x, y, c[0], c[1], e[0], e[1]]);
+  }
+}
+// Nervios terciarios: escalones entre secundarios vecinos
+const terciarios: string[] = [];
+for (const lado of puntas) {
+  for (let i = 0; i < lado.length - 1; i++) {
+    const a = lado[i], b = lado[i + 1];
+    for (const s of [0.4, 0.65, 0.85]) {
+      const pa = [(1 - s) ** 2 * a[0] + 2 * (1 - s) * s * a[2] + s * s * a[4], (1 - s) ** 2 * a[1] + 2 * (1 - s) * s * a[3] + s * s * a[5]];
+      const pb = [(1 - s) ** 2 * b[0] + 2 * (1 - s) * s * b[2] + s * s * b[4], (1 - s) ** 2 * b[1] + 2 * (1 - s) * s * b[3] + s * s * b[5]];
+      const m = [(pa[0] + pb[0]) / 2 + 6, (pa[1] + pb[1]) / 2 - 6];
+      terciarios.push(`M${f(pa[0])} ${f(pa[1])} Q${f(m[0])} ${f(m[1])} ${f(pb[0])} ${f(pb[1])}`);
+    }
+  }
+}
+const contorno = `M60 560 C 0 330, 220 60, 560 40 C 545 360, 300 600, 60 560 Z`;
+const central = `M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}`;
+---
+<svg class={`nervadura ${clase}`} viewBox="0 0 600 600" aria-hidden="true" focusable="false" fill="none" stroke={color} stroke-linecap="round">
+  <path d={terciarios.join(' ')} stroke-width={grosor * 0.8} opacity="0.7" />
+  <path d={nervios.join(' ')} stroke-width={grosor * 1.6} />
+  <path d={central} stroke-width={grosor * 3.2} />
+</svg>

@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { personalActivo, puesto, resumir, fecha, vacio } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const personal = await personalActivo();
+  return personal.map((p) => ({ params: { id: p.id }, props: { persona: p } }));
+}
+const { persona } = Astro.props;
+const d = persona.data;
+const { Content } = await render(persona);
+
+const pa = d.perfiles_academicos ?? {};
+const enlaces = [
+  d.sitio_web && { texto: 'Página personal o del laboratorio', href: d.sitio_web },
+  d.orcid && { texto: 'ORCID', href: `https://orcid.org/${d.orcid}` },
+  pa.google_scholar && { texto: 'Google Scholar', href: pa.google_scholar },
+  pa.researchgate && { texto: 'ResearchGate', href: pa.researchgate },
+  pa.scopus_author_id && { texto: 'Scopus', href: /^https?:/.test(pa.scopus_author_id) ? pa.scopus_author_id : `https://www.scopus.com/authid/detail.uri?authorId=${pa.scopus_author_id}` },
+  pa.web_of_science_researcherid && { texto: 'Web of Science', href: /^https?:/.test(pa.web_of_science_researcherid) ? pa.web_of_science_researcherid : `https://www.webofscience.com/wos/author/record/${pa.web_of_science_researcherid}` },
+].filter(Boolean) as { texto: string; href: string }[];
+
+// Material de divulgación, noticias y proyectos donde aparece
+const enLista = (l: unknown) => Array.isArray(l) && l.includes(persona.id);
+const divulgacion = (await getCollection('divulgacion')).filter((x) => x.data.titulo && enLista(x.data.autores));
+const noticias = (await getCollection('noticias')).filter((x) => x.data.titulo && enLista(x.data.personas));
+const proyectos = (await getCollection('proyectos')).filter((x) => x.data.titulo && (x.data.responsable === persona.id || enLista(x.data.participantes)));
+const proyectosPropios = Array.isArray(d.proyectos) ? d.proyectos : [];
+---
+<Base titulo={d.nombre} descripcion={resumir(persona.body, 155)}>
+  <div class="contenedor">
+    <div class="ficha">
+      <aside>
+        <img class="ficha__foto" src={d.foto} alt={d.foto_alt || d.nombre} width="400" height="500" />
+        <dl class="ficha__datos">
+          {!vacio(d.nombramiento) && <><dt>Nombramiento</dt><dd>{puesto(d)}</dd></>}
+          {!vacio(d.sni) && <><dt>SNII</dt><dd>Nivel {d.sni}</dd></>}
+          {!vacio(d.departamento) && d.departamento !== 'Por definir' && <><dt>Departamento</dt><dd>{d.departamento}</dd></>}
+          {!vacio(d.email) && <><dt>Correo</dt><dd>{d.email}</dd></>}
+          {!vacio(d.adscripciones) && <><dt>Adscripciones</dt>{d.adscripciones.map((a: string) => <dd>{a}</dd>)}</>}
+        </dl>
+      </aside>
+      <div>
+        <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/personal/">Personal</a></nav>
+        <h1>{d.grado ? `${d.grado} ` : ''}{d.nombre}</h1>
+        <p class="suave">{puesto(d)}{d.laboratorio && ` · ${d.laboratorio}`}</p>
+
+        {enlaces.length > 0 && (
+          <ul class="ficha__enlaces" aria-label="Enlaces">
+            {enlaces.map((e) => <li><a href={e.href} rel="noopener">{e.texto}</a></li>)}
+          </ul>
+        )}
+
+        {!vacio(d.lineas_investigacion) && (
+          <>
+            <h2 style="font-size: var(--texto-lg)">Líneas de investigación</h2>
+            <ul class="lista-lineas">{d.lineas_investigacion.map((l: string) => <li>{l}</li>)}</ul>
+          </>
+        )}
+
+        <div class="prosa">
+          <h2 style="font-size: var(--texto-lg)">Semblanza</h2>
+          <Content />
+
+          {(proyectosPropios.length > 0 || proyectos.length > 0) && (
+            <>
+              <h2>Proyectos</h2>
+              <ul>
+                {proyectos.map((p) => <li><a href={`/proyectos/#${p.id}`}>{p.data.titulo}</a></li>)}
+                {proyectosPropios.map((p: any) => <li>{p.url ? <a href={p.url}>{p.nombre}</a> : p.nombre}{p.rol && ` · ${p.rol}`}</li>)}
+              </ul>
+            </>
+          )}
+          {!vacio(d.cargos) && (
+            <>
+              <h2>Cargos y membresías</h2>
+              <ul>{d.cargos.map((c: string) => <li>{c}</li>)}</ul>
+            </>
+          )}
+          {divulgacion.length > 0 && (
+            <>
+              <h2>Divulgación</h2>
+              <ul>{divulgacion.map((x) => <li><a href={x.data.enlace || `/divulgacion/#${x.id}`}>{x.data.titulo}</a></li>)}</ul>
+            </>
+          )}
+          {noticias.length > 0 && (
+            <>
+              <h2>En las noticias</h2>
+              <ul>{noticias.map((x) => <li><a href={`/noticias/${x.id}/`}>{x.data.titulo}</a> <span class="suave pequeno">· {fecha(x.data.fecha)}</span></li>)}</ul>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

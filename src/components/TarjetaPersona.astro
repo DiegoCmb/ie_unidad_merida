@@ -1,0 +1,15 @@
+---
+import { puesto, resumir } from '../lib/util';
+const { persona } = Astro.props;
+const d = persona.data;
+const resumen = d.resumen || resumir(persona.body, 160);
+---
+<article class="tarjeta persona">
+  <img class="persona__foto" src={d.foto} alt={d.foto_alt || d.nombre} width="400" height="400" loading="lazy" decoding="async" />
+  <div class="persona__cuerpo">
+    <h3><a href={`/personal/${persona.id}/`}>{d.grado ? `${d.grado} ` : ''}{d.nombre}</a></h3>
+    <p class="persona__puesto">{puesto(d)}</p>
+    {d.laboratorio && d.laboratorio !== 'Por definir' && <p class="persona__lab">{d.laboratorio}</p>}
+    {resumen && <p class="persona__resumen">{resumen}</p>}
+  </div>
+</article>

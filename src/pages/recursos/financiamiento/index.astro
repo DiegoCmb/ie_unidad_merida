@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cabecera from '../../../components/Cabecera.astro';
+import { leerYaml } from '../../../lib/util';
+const f = leerYaml('financiamiento.yml');
+---
+<Base titulo="Financiamiento">
+  <Cabecera titulo="Financiamiento" migas={[{ href: '/recursos/', texto: 'Recursos' }]}><p>Fuentes de apoyo para proyectos, becas y estancias. Revisa siempre la convocatoria vigente en el sitio de cada programa.</p></Cabecera>
+  {f.grupos.map((g: any) => (
+    <section class="seccion" style="padding-bottom: 0" aria-labelledby={g.id}><div class="contenedor">
+      <div class="seccion__cabeza"><h2 id={g.id}>{g.titulo}</h2></div>
+      <div class="rejilla rejilla--3">
+        {g.items.map((i: any) => (
+          <article class="tarjeta">
+            <h3><a href={i.url}>{i.titulo}</a></h3>
+            <p>{i.descripcion}</p>
+            {i.para && <p class="suave pequeno">Para: {i.para}</p>}
+          </article>
+        ))}
+      </div>
+    </div></section>
+  ))}
+  <section class="seccion"><div class="contenedor"><div class="aviso"><p>Lista provisional de ejemplo. Se edita en <code>src/data/financiamiento.yml</code>.</p></div></div></section>
+</Base>

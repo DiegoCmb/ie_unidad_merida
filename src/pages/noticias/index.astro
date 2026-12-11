@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { noticiasOrdenadas, fecha, resumir } from '../../lib/util';
+const noticias = await noticiasOrdenadas();
+---
+<Base titulo="Noticias">
+  <Cabecera titulo="Noticias" migas={[{ href: '/novedades/', texto: 'Novedades' }]}><p>De la más reciente a la más antigua.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    {noticias.length === 0 ? <Vacio texto="Todavía no hay noticias publicadas." /> : (
+      <div class="rejilla rejilla--3">
+        {noticias.map((n) => (
+          <article class="tarjeta">
+            {n.data.imagen && <img src={n.data.imagen} alt={n.data.imagen_alt ?? ''} loading="lazy" style="border-radius: 4px; aspect-ratio: 3/2; object-fit: cover; width: 100%;" />}
+            <h3><a href={`/noticias/${n.id}/`}>{n.data.titulo}</a></h3>
+            <p class="suave pequeno">{fecha(n.data.fecha)}</p>
+            <p>{n.data.resumen || resumir(n.body)}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </div></section>
+</Base>

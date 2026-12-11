@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { render } from 'astro:content';
+import { noticiasOrdenadas, fecha, autores } from '../../lib/util';
+export async function getStaticPaths() {
+  return (await noticiasOrdenadas()).map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+const personas = await autores(n.data.personas);
+---
+<Base titulo={n.data.titulo} descripcion={n.data.resumen}>
+  <Cabecera titulo={n.data.titulo} migas={[{ href: '/novedades/', texto: 'Novedades' }, { href: '/noticias/', texto: 'Noticias' }]}><p>{fecha(n.data.fecha)}</p></Cabecera>
+  <section class="seccion"><div class="contenedor prosa">
+    {n.data.imagen && <img src={n.data.imagen} alt={n.data.imagen_alt ?? ''} style="border-radius: var(--radio); margin-bottom: var(--esp-5);" />}
+    <Content />
+    {personas.length > 0 && <p class="suave">Personas: {personas.map((p, i) => <>{i > 0 && ', '}{p.href ? <a href={p.href}>{p.nombre}</a> : p.nombre}</>)}</p>}
+  </div></section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { leerYaml, existeEnPublic } from '../../lib/util';
+const r = leerYaml('recursos-administrativos.yml');
+const enlace = (i: any) => i.url || (existeEnPublic(i.archivo) ? i.archivo : '');
+---
+<Base titulo="Recursos administrativos">
+  <Cabecera titulo="Recursos administrativos" migas={[{ href: '/recursos/', texto: 'Recursos' }]}><p>Para entender rápido cómo funcionan las cosas en la Unidad y a quién dirigirse.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    <div class="seccion__cabeza"><h2>{r.calendario?.titulo ?? 'Calendario'}</h2></div>
+    {r.calendario?.url ? <p><a class="boton" href={r.calendario.url}>Abrir el calendario</a></p> : <p class="suave">Enlace pendiente.</p>}
+  </div></section>
+  {(r.categorias ?? []).map((c: any) => (
+    <section class="seccion" style="padding-top: 0" aria-labelledby={c.id}><div class="contenedor">
+      <div class="seccion__cabeza"><h2 id={c.id}>{c.titulo}</h2></div>
+      <ul class="recursos">
+        {(c.items ?? []).map((i: any) => (
+          <li>
+            <strong>{enlace(i) ? <a href={enlace(i)}>{i.titulo}</a> : i.titulo}</strong>
+            {!enlace(i) && <span class="etiqueta etiqueta--gris" style="margin-left: var(--esp-2)">Pendiente</span>}
+            {i.descripcion && <p>{i.descripcion}</p>}
+            {i.actualizado && <p class="suave pequeno">Actualizado: {i.actualizado}</p>}
+          </li>
+        ))}
+      </ul>
+    </div></section>
+  ))}
+</Base>

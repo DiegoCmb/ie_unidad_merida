@@ -1,0 +1,36 @@
+# Fuentes de financiamiento · se muestran en /recursos/financiamiento
+# PROVISIONAL: lista de ejemplo, confirmar vigencia y fechas cada año.
+grupos:
+  - id: unam
+    titulo: UNAM
+    items:
+      - titulo: PAPIIT (DGAPA)
+        descripcion: Programa de Apoyo a Proyectos de Investigación e Innovación Tecnológica.
+        url: https://dgapa.unam.mx/
+        para: Personal académico
+      - titulo: PAPIME (DGAPA)
+        descripcion: Proyectos para innovar y mejorar la docencia.
+        url: https://dgapa.unam.mx/
+        para: Personal académico
+      - titulo: Becas de posgrado y movilidad
+        descripcion: Apoyos para estudiantes de posgrado de la UNAM (consultar cada programa).
+        url: https://www.posgrado.unam.mx/
+        para: Estudiantes
+  - id: nacional
+    titulo: Nacional
+    items:
+      - titulo: SECIHTI · convocatorias
+        descripcion: Convocatorias federales de ciencia, becas de posgrado y estancias posdoctorales.
+        url: https://secihti.mx/
+        para: Personal académico y estudiantes
+  - id: internacional
+    titulo: Internacional (ejemplos)
+    items:
+      - titulo: National Geographic Society · Grants
+        descripcion: Apoyos para exploración, conservación y divulgación.
+        url: https://www.nationalgeographic.org/society/grants-and-investments/
+        para: Investigadores y estudiantes
+      - titulo: The Rufford Foundation
+        descripcion: Pequeños apoyos para proyectos de conservación en etapas tempranas.
+        url: https://www.rufford.org/
+        para: Estudiantes y jóvenes investigadores

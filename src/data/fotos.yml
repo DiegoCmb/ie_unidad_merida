@@ -1,0 +1,20 @@
+# Fotos PROVISIONALES de Wikimedia Commons (licencia libre) mientras llegan fotos propias de la Unidad.
+# Al reemplazarlas, cambia archivo/pie/credito o borra la entrada.
+- archivo: /img/fotos/selva-maya.webp
+  alt: Vista aérea de la selva maya, un dosel continuo de árboles cruzado por un camino
+  pie: Selva maya, península de Yucatán
+  autor: Joe Riis
+  licencia: CC BY-SA 4.0
+  licencia_url: https://creativecommons.org/licenses/by-sa/4.0/
+  fuente: https://commons.wikimedia.org/wiki/File:Selva_Maya.jpg
+  ancho: 800
+  alto: 455
+- archivo: /img/fotos/costa-ria-lagartos.webp
+  alt: Laguna costera de aguas claras con playa de arena blanca y matorral de duna
+  pie: Costa de Ría Lagartos, Yucatán
+  autor: Pavel Kirillov
+  licencia: CC BY-SA 2.0
+  licencia_url: https://creativecommons.org/licenses/by-sa/2.0/
+  fuente: https://commons.wikimedia.org/wiki/File:Playa_de_Ria_Lagartos,_dic_2021.jpg
+  ancho: 1000
+  alto: 750

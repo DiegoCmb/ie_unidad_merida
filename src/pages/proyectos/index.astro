@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { getCollection } from 'astro:content';
+import { autores } from '../../lib/util';
+const proyectos = (await getCollection('proyectos')).filter((p) => p.data.titulo);
+const resp = await Promise.all(proyectos.map((p) => autores([p.data.responsable].filter(Boolean))));
+---
+<Base titulo="Proyectos">
+  <Cabecera titulo="Proyectos"><p>Proyectos de investigación en curso y concluidos de la Unidad Mérida.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    {proyectos.length === 0 ? (
+      <Vacio texto="Estamos reuniendo la información de los proyectos. Cada proyecto tendrá responsable, participantes, periodo, estado, financiamiento y un resumen." />
+    ) : (
+      <div class="rejilla rejilla--3">
+        {proyectos.map((p, i) => (
+          <article class="tarjeta" id={p.id}>
+            <span class={p.data.estado === 'concluido' ? 'etiqueta etiqueta--gris' : 'etiqueta'}>{p.data.estado === 'concluido' ? 'Concluido' : 'En curso'}</span>
+            <h3>{p.data.url ? <a href={p.data.url}>{p.data.titulo}</a> : p.data.titulo}</h3>
+            {resp[i][0] && <p class="suave pequeno">Responsable: {resp[i][0].nombre}</p>}
+            {p.data.resumen && <p>{p.data.resumen}</p>}
+          </article>
+        ))}
+      </div>
+    )}
+  </div></section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { eventosSeparados, fecha } from '../../lib/util';
+const { proximos, pasados } = await eventosSeparados();
+const grupos = [{ id: 'proximos', titulo: 'Próximos', lista: proximos }, { id: 'pasados', titulo: 'Pasados', lista: pasados }];
+---
+<Base titulo="Eventos">
+  <Cabecera titulo="Eventos" migas={[{ href: '/novedades/', texto: 'Novedades' }]}><p>Seminarios, talleres, cursos y congresos. Se ordenan solos en próximos y pasados según su fecha.</p></Cabecera>
+  {grupos.map((g) => (
+    <section class="seccion" aria-labelledby={g.id}><div class="contenedor">
+      <div class="seccion__cabeza"><h2 id={g.id}>{g.titulo}</h2></div>
+      {g.lista.length === 0 ? <Vacio texto={g.id === 'proximos' ? 'No hay eventos próximos por ahora.' : 'Aún no hay eventos registrados.'} /> : (
+        <ul class="recursos">
+          {g.lista.map((e) => (
+            <li id={e.id}>
+              <span class="etiqueta">{e.data.tipo}</span>
+              <h3 style="margin-top: var(--esp-2)">{e.data.titulo}</h3>
+              <p class="suave">{fecha(e.data.fecha_inicio)}{e.data.lugar && ` · ${e.data.lugar}`}</p>
+              {e.data.resumen && <p>{e.data.resumen}</p>}
+              {e.data.enlace_registro && <p><a href={e.data.enlace_registro}>Registro</a></p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div></section>
+  ))}
+</Base>

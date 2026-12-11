@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { leerYaml, autores } from '../../lib/util';
+const p = leerYaml('posgrados.yml');
+const tutores = await Promise.all(p.programas.map((x: any) => autores(x.tutores)));
+---
+<Base titulo="Posgrados" descripcion="Haz tu tesis o posgrado con el Instituto de Ecología, Unidad Mérida, UNAM.">
+  <Cabecera titulo="Posgrados"><p>{p.intro}</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    <div class="seccion__cabeza"><h2>Programas</h2></div>
+    <div class="rejilla">
+      {p.programas.map((x: any, i: number) => (
+        <article class="tarjeta">
+          <span class="etiqueta">{x.niveles.join(' · ')}</span>
+          <h3><a href={x.url}>{x.nombre}</a></h3>
+          <p>{x.descripcion}</p>
+          {tutores[i].length > 0 && <p class="suave pequeno">Tutores en la Unidad: {tutores[i].map((t, j) => <>{j > 0 && ', '}{t.href ? <a href={t.href} style="position: relative; z-index: 1">{t.nombre}</a> : t.nombre}</>)}</p>}
+        </article>
+      ))}
+    </div>
+  </div></section>
+  <section class="seccion seccion--blanca"><div class="contenedor">
+    <div class="seccion__cabeza"><h2>¿Cómo hacer tu tesis con nosotros?</h2></div>
+    <ol class="pasos">{p.pasos.map((s: any) => <li><strong>{s.titulo}.</strong> {s.texto}</li>)}</ol>
+    <p><a class="boton" href="/personal/">Ver al personal</a> <a class="boton boton--sec" href="/convocatorias/">Convocatorias</a></p>
+  </div></section>
+  <section class="seccion"><div class="contenedor"><div class="aviso"><p>Información provisional: falta confirmar programas y tutores acreditados.</p></div></div></section>
+</Base>

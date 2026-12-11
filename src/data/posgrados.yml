@@ -1,0 +1,25 @@
+# Posgrados en los que participa el personal de la Unidad · se muestran en /posgrados
+# PROVISIONAL: confirmar programas, tutores acreditados y enlaces.
+intro: >-
+  El personal de la Unidad Mérida es tutor en programas de posgrado de la UNAM. Puedes hacer tu tesis de
+  licenciatura, maestría o doctorado con nosotros, o una estancia de investigación.
+programas:
+  - nombre: Posgrado en Ciencias Biológicas
+    niveles: [Maestría, Doctorado]
+    url: https://pcbiol.posgrado.unam.mx/
+    descripcion: Programa de la UNAM con campos en ecología, evolución, sistemática y biología ambiental.
+    tutores: [diego-carmona, luisa-falcon]        # confirmar
+  - nombre: Posgrado en Ciencias de la Sostenibilidad
+    niveles: [Maestría, Doctorado]
+    url: https://sostenibilidad.posgrado.unam.mx/
+    descripcion: Programa interdisciplinario de la UNAM sobre sistemas socioecológicos y sostenibilidad.
+    tutores: [malena-oliva]                        # confirmar
+pasos:
+  - titulo: Explora los temas
+    texto: Revisa las fichas del personal y sus líneas de investigación.
+  - titulo: Escribe a quien te interese
+    texto: Cuéntale brevemente tu formación, qué te gustaría estudiar y en qué nivel (licenciatura, maestría o doctorado).
+  - titulo: Revisa la convocatoria del programa
+    texto: Cada posgrado publica fechas y requisitos de ingreso en su sitio.
+  - titulo: Consulta las convocatorias de la Unidad
+    texto: Tesis, servicio social y becas aparecen en Novedades → Convocatorias.

@@ -1,0 +1,52 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cabecera from '../../../components/Cabecera.astro';
+import { leerYaml } from '../../../lib/util';
+const m = leerYaml('mapa-administrativo.yml');
+const e = m.estructura;
+const nombres: Record<string, string> = { unidad: e.unidad.titulo };
+for (const a of e.areas) nombres[a.id] = a.titulo;
+---
+<Base titulo="Mapa administrativo">
+  <Cabecera titulo="Mapa administrativo" migas={[{ href: '/recursos/', texto: 'Recursos' }]}><p>Cómo está organizada la Unidad (estructuras) y por dónde pasa cada trámite (procesos), paso a paso y con plazos.</p></Cabecera>
+
+  <section class="seccion" aria-labelledby="estructuras"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="estructuras">Estructuras</h2></div>
+    <div class="organigrama">
+      <div class="org__nodo org__nodo--raiz">{e.raiz.titulo}<span>{e.raiz.nota}</span></div>
+      <div class="org__linea" aria-hidden="true"></div>
+      <div class="org__nodo org__nodo--unidad" id="unidad">{e.unidad.titulo}<span>Responsable: {e.unidad.responsable}</span></div>
+      <div class="org__linea" aria-hidden="true"></div>
+      <ul class="org__areas">
+        {e.areas.map((a: any) => (
+          <li class={`org__area area--${a.id}`} id={a.id}>
+            <strong>{a.titulo}</strong>
+            <span class="suave pequeno">{a.responsable}</span>
+            <ul>{a.atiende.map((t: string) => <li>{t}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="procesos"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="procesos">Procesos</h2></div>
+    <p class="texto suave">Cada línea de tiempo muestra quién hace cada paso y en qué momento. El color indica el área.</p>
+    {m.procesos.map((p: any) => (
+      <section class="proceso" id={p.id} aria-labelledby={`p-${p.id}`}>
+        <h3 id={`p-${p.id}`}>{p.titulo} <span class="suave pequeno">· {p.duracion}</span></h3>
+        <ol class="linea-tiempo">
+          {p.pasos.map((s: any) => (
+            <li class={`area--${s.area}`}>
+              <span class="lt__plazo">{s.plazo}</span>
+              <span class="lt__area">{nombres[s.area] ?? s.area}</span>
+              <span class="lt__accion">{s.accion}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div></section>
+
+  <section class="seccion"><div class="contenedor"><div class="aviso"><p>Contenido provisional de ejemplo: estructura, responsables, pasos y plazos por confirmar con la administración de la Unidad. Se edita en <code>src/data/mapa-administrativo.yml</code>.</p></div></div></section>
+</Base>

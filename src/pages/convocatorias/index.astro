@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { convocatoriasSeparadas, fecha, existeEnPublic } from '../../lib/util';
+const { abiertas, cerradas } = await convocatoriasSeparadas();
+const grupos = [{ id: 'abiertas', titulo: 'Abiertas', lista: abiertas }, { id: 'cerradas', titulo: 'Cerradas', lista: cerradas }];
+---
+<Base titulo="Convocatorias">
+  <Cabecera titulo="Convocatorias" migas={[{ href: '/novedades/', texto: 'Novedades' }]}><p>Estudiantes, servicio social, tesis, posdoc y becas. Al pasar su fecha de cierre se marcan solas como cerradas.</p></Cabecera>
+  {grupos.map((g) => (
+    <section class="seccion" aria-labelledby={g.id}><div class="contenedor">
+      <div class="seccion__cabeza"><h2 id={g.id}>{g.titulo}</h2></div>
+      {g.lista.length === 0 ? <Vacio texto={g.id === 'abiertas' ? 'No hay convocatorias abiertas por ahora.' : 'Aún no hay convocatorias cerradas.'} /> : (
+        <ul class="recursos">
+          {g.lista.map((c) => (
+            <li id={c.id}>
+              <span class={g.id === 'abiertas' ? 'etiqueta' : 'etiqueta etiqueta--gris'}>{g.id === 'abiertas' ? 'Abierta' : 'Cerrada'} · {c.data.tipo}</span>
+              <h3 style="margin-top: var(--esp-2)">{c.data.titulo}</h3>
+              <p class="suave">Cierre: {fecha(c.data.fecha_cierre)}</p>
+              {c.data.resumen && <p>{c.data.resumen}</p>}
+              {existeEnPublic(c.data.archivo) && <p><a href={c.data.archivo}>Descargar convocatoria</a></p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div></section>
+  ))}
+</Base>
