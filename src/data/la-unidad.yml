@@ -1,0 +1,62 @@
+# Página /la-unidad · documentación general de la Unidad Mérida
+# Fuente principal: Cédula de identificación de entidades UNAM (public/docs/unidad/). Lo marcado como pendiente falta por conseguir.
+fecha_corte: 2026-12-11          # fecha de los datos de comunidad
+sede: Campus Ucú de la ENES Mérida, edificio compartido con el IIMAS (instalaciones propias desde 2023)
+instalaciones: Tres laboratorios, un anfiteatro de decisiones, dos salas para estudiantes y cinco cubículos para personal académico.
+historia:
+  - El Instituto de Ecología (IE), Unidad Mérida, surgió de un proceso de descentralización y colaboración institucional iniciado en 2016, con la intención de crear un nodo regional del Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS). Después se amplió el alcance a una Unidad del Instituto que incluyera, sin restringirse, al LANCIS.
+  - En 2017 se instaló por primera vez infraestructura del LANCIS en el Parque Científico y Tecnológico de Yucatán (PCTY), y en 2018 llegaron el equipamiento del laboratorio nacional y el Laboratorio de Ecología Bacteriana de la Dra. Luisa Falcón. En 2019 se incorporó la Dra. Osiris Gaona.
+  - El Consejo Técnico de la Investigación Científica (CTIC) aprobó el establecimiento formal de la Unidad, y en 2023 se inauguraron sus instalaciones propias en el campus Ucú de la ENES Mérida, en el edificio que se comparte con el IIMAS.
+  - A finales de 2022 se incorporaron la Dra. Gabriela Mendoza y el Mtro. Pavel Popoca; en 2024, las Dras. Malena Oliva y Bertha Hernández, y en 2026, el Dr. Diego Carmona.
+# Comunidad (Cédula). Personal académico = investigadores con y sin SNI según la cédula.
+comunidad:
+  - grupo: Personal académico
+    mujeres: 8
+    hombres: 1
+  - grupo: Estudiantes de licenciatura
+    mujeres: 13
+    hombres: 5
+  - grupo: Estudiantes de posgrado
+    mujeres: 13
+    hombres: 4
+servicios:
+  - Análisis microbiológico de calidad del agua
+  - Análisis bioinformáticos
+  - Extracción de ácidos nucleicos
+  - Construcción de bibliotecas genómicas
+  - Análisis especializado de narrativas
+  - Metodologías transdisciplinarias para la investigación de sistemas socioambientales
+  - Elaboración de mapas narrativos
+  - Modelos mentales
+  - Manejo de conflictos socioecológicos
+  - Procesos participativos con pueblos indígenas y comunidades locales
+  - Restauración de ecosistemas costeros con enfoque transdisciplinario
+documentos:
+  - titulo: Cédula de identificación de la entidad (UNAM, Campus Yucatán)
+    descripcion: Sede, oferta académica, comunidad, proyectos vigentes, servicios, antecedentes y organigrama.
+    archivo: /docs/unidad/cedula-identificacion_IE-Unidad-Merida.pdf
+  - titulo: Acuerdo de creación de la Unidad Mérida (CTIC)
+    descripcion: Documento histórico de la aprobación formal de la Unidad por el Consejo Técnico de la Investigación Científica.
+    archivo: /docs/unidad/acuerdo-creacion-unidad-merida.pdf     # pendiente
+# --- Para el personal (revisar antes de publicar datos reales: quizá conviene que sea una página con contraseña) ---
+emergencias:
+  - nombre: Emergencias (nacional)
+    telefono: "911"
+  - nombre: Vigilancia del campus Ucú
+    telefono: ""                  # pendiente
+  - nombre: Protección Civil UNAM / brigada interna
+    telefono: ""                  # pendiente
+  - nombre: Servicio médico más cercano
+    telefono: ""                  # pendiente
+proveedores:
+  - servicio: Aires acondicionados (mantenimiento)
+    contacto: ""                  # pendiente
+  - servicio: Mantenimiento eléctrico
+    contacto: ""
+  - servicio: Fumigación
+    contacto: ""
+  - servicio: Garrafones de agua
+    contacto: ""
+mapa_aires:
+  imagen: ""                      # p. ej. /img/unidad/mapa-aires.png (pendiente)
+  nota: Plano del edificio con la ubicación y número de inventario de cada equipo de aire acondicionado.

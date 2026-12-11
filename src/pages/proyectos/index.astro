@@ -4,11 +4,11 @@ import Cabecera from '../../components/Cabecera.astro';
 import Vacio from '../../components/Vacio.astro';
 import { getCollection } from 'astro:content';
 import { autores } from '../../lib/util';
-const proyectos = (await getCollection('proyectos')).filter((p) => p.data.titulo);
+const proyectos = (await getCollection('proyectos')).filter((p) => p.data.titulo).sort((a, b) => (a.data.fecha_fin ?? 9999) - (b.data.fecha_fin ?? 9999) || a.data.titulo.localeCompare(b.data.titulo));
 const resp = await Promise.all(proyectos.map((p) => autores([p.data.responsable].filter(Boolean))));
 ---
 <Base titulo="Proyectos">
-  <Cabecera titulo="Proyectos"><p>Proyectos de investigación en curso y concluidos de la Unidad Mérida.</p></Cabecera>
+  <Cabecera titulo="Proyectos"><p>Proyectos de investigación vigentes de la Unidad Mérida, según la <a href="/docs/unidad/cedula-identificacion_IE-Unidad-Merida.pdf">cédula de la entidad</a>.</p></Cabecera>
   <section class="seccion"><div class="contenedor">
     {proyectos.length === 0 ? (
       <Vacio texto="Estamos reuniendo la información de los proyectos. Cada proyecto tendrá responsable, participantes, periodo, estado, financiamiento y un resumen." />
@@ -19,6 +19,8 @@ const resp = await Promise.all(proyectos.map((p) => autores([p.data.responsable]
             <span class={p.data.estado === 'concluido' ? 'etiqueta etiqueta--gris' : 'etiqueta'}>{p.data.estado === 'concluido' ? 'Concluido' : 'En curso'}</span>
             <h3>{p.data.url ? <a href={p.data.url}>{p.data.titulo}</a> : p.data.titulo}</h3>
             {resp[i][0] && <p class="suave pequeno">Responsable: {resp[i][0].nombre}</p>}
+            {p.data.financiamiento && <p class="pequeno">Financiamiento: {p.data.financiamiento}</p>}
+            {p.data.fecha_fin && <p class="suave pequeno">Termina en {p.data.fecha_fin}</p>}
             {p.data.resumen && <p>{p.data.resumen}</p>}
           </article>
         ))}

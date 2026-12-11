@@ -44,6 +44,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
       </a>
       <nav class="menu" aria-label="Principal">
         <ul>
+          <li><a href="/la-unidad/" aria-current={activo(['/la-unidad'])}>La Unidad</a></li>
           <li><a href="/personal/" aria-current={activo(['/personal'])}>Personal</a></li>
           <li class="menu__grupo">
             <a href="/novedades/" aria-current={activo(['/novedades', '/noticias', '/eventos', '/convocatorias', '/galeria'])}>Novedades</a>
@@ -85,9 +86,11 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
         <strong>{unidad.nombre}</strong><br />
         {d.calle}<br />
         C.P. {d.cp}, {d.municipio}, {d.estado}, {d.pais}<br />
+        Tel. {unidad.telefono}, ext. {unidad.extension}<br />
         <a href={mapa}>Ver en Google Maps</a>
       </address>
       <ul class="pie__enlaces">
+        <li><a href="/la-unidad/">La Unidad</a></li>
         <li><a href="https://www.unam.mx/">UNAM</a></li>
         <li><a href="https://www.ecologia.unam.mx/">Instituto de Ecología</a></li>
         <li><a href="/recursos/">Recursos</a></li>

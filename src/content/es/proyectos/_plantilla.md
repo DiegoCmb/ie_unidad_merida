@@ -5,6 +5,7 @@ responsable: ""           # slug de content/es/personal
 participantes: []
 laboratorio: ""
 periodo: "2026–2028"
+fecha_fin: 2028              # año de término
 estado: en-curso          # en-curso | concluido
 financiamiento: ""        # PAPIIT, CONAHCYT/SECIHTI, etc.
 sitio_web: ""

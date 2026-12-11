@@ -1,0 +1,23 @@
+---
+/* Gráfico de dona en SVG estático (sin JavaScript). */
+interface Props { datos: { etiqueta: string; valor: number; color: string }[]; titulo: string }
+const { datos, titulo } = Astro.props;
+const total = datos.reduce((s, d) => s + d.valor, 0);
+const r = 15.9155; // circunferencia = 100
+let acum = 0;
+const arcos = datos.map((d) => { const pct = (d.valor / total) * 100; const a = { ...d, pct, offset: 25 - acum }; acum += pct; return a; });
+---
+<figure class="pastel">
+  <svg viewBox="0 0 42 42" role="img" aria-labelledby="pastel-t">
+    <title id="pastel-t">{titulo}: {arcos.map((a) => `${a.etiqueta} ${a.valor} (${Math.round(a.pct)} %)`).join(', ')}</title>
+    <circle cx="21" cy="21" r={r} fill="none" stroke="var(--linea)" stroke-width="7" />
+    {arcos.map((a) => <circle cx="21" cy="21" r={r} fill="none" stroke={a.color} stroke-width="7" stroke-dasharray={`${a.pct} ${100 - a.pct}`} stroke-dashoffset={a.offset} />)}
+    <text x="21" y="21" text-anchor="middle" font-size="7" font-weight="700" fill="var(--tinta)">{total}</text>
+    <text x="21" y="26.5" text-anchor="middle" font-size="3" fill="var(--tinta-suave)">personas</text>
+  </svg>
+  <figcaption>
+    <ul class="pastel__leyenda">
+      {arcos.map((a) => <li><span style={`background:${a.color}`}></span>{a.etiqueta}: <strong>{a.valor}</strong> ({Math.round(a.pct)} %)</li>)}
+    </ul>
+  </figcaption>
+</figure>
