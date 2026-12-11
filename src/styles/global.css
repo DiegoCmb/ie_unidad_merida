@@ -197,7 +197,7 @@ a:hover { color: var(--color-enlace-hover); }
 }
 
 /* Fotos de territorio */
-.seccion--fotos { padding: var(--esp-7) 0 0; }
+.seccion--fotos { padding: var(--esp-7) 0; }
 .fotos { display: grid; gap: var(--esp-5); grid-template-columns: 1fr; }
 @media (min-width: 44rem) { .fotos { grid-template-columns: 1fr 1fr; } }
 .foto { margin: 0; }

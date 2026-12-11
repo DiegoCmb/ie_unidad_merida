@@ -57,6 +57,17 @@ const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?
     </div>
   </section>
 
+  <section class="seccion seccion--blanca" aria-labelledby="vision-t">
+    <div class="contenedor vision-portada">
+      <div>
+        <h2 id="vision-t">Hacia dónde vamos</h2>
+        <p class="vision__lema">{lu.vision.lema}</p>
+        <a class="ver-todo" href="/la-unidad/#vision">Nuestra visión a 15 años</a>
+      </div>
+      <ol class="vision__ejes">{lu.vision.ejes.map((e: any) => <li><strong>{e.titulo}.</strong> {e.texto.split(', con')[0].split(', que')[0]}.</li>)}</ol>
+    </div>
+  </section>
+
   <section class="seccion" id="personal" aria-labelledby="personal-titulo">
     <div class="contenedor">
       <div class="seccion__cabeza">
@@ -69,16 +80,6 @@ const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?
     </div>
   </section>
 
-  <section class="seccion seccion--blanca" aria-labelledby="vision-t">
-    <div class="contenedor vision-portada">
-      <div>
-        <h2 id="vision-t">Hacia dónde vamos</h2>
-        <p class="vision__lema">{lu.vision.lema}</p>
-        <a class="ver-todo" href="/la-unidad/#vision">Nuestra visión a 15 años</a>
-      </div>
-      <ol class="vision__ejes">{lu.vision.ejes.map((e: any) => <li><strong>{e.titulo}.</strong> {e.texto.split(', con')[0].split(', que')[0]}.</li>)}</ol>
-    </div>
-  </section>
 
   <section class="seccion" aria-labelledby="proyectos-t">
     <div class="contenedor">
