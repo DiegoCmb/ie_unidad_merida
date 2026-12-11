@@ -5,7 +5,7 @@ fecha: ""                 # fecha de publicación por confirmar
 autores: [diego-carmona, "Jorge Carlos Trejo-Torres", "Mariana Chávez-Pesqueira", "Jesús Mario Siqueiros-García", "Blanca Vázquez", "William Cetzal-Ix"]
 publico: tomadores-de-decision
 enlace: https://plantasurbanasyucatan.org/
-imagen: ""                # pendiente: og-imagen.png del sitio del catálogo
+imagen: /img/divulgacion/plantas-urbanas-yucatan.webp
 resumen: Catálogo en línea de 404 especies evaluadas para banquetas, camellones, parques y jardines de la península de Yucatán, con nombre científico, común y maya, tipo de raíz, tamaño de copa, distancia a construcciones, compatibilidad con cables y viveros donde conseguirlas. Datos abiertos (CC BY-NC-SA 4.0).
 ---
 

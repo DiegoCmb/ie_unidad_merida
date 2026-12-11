@@ -3,6 +3,26 @@ import { leerYaml, existeEnPublic, fecha } from '../lib/util';
 import Nervadura from './Nervadura.astro';
 const hoy = new Date();
 const todos: any[] = (leerYaml('destacados.yml') ?? []).filter((d: any) => d?.titulo && (!d.hasta || new Date(d.hasta) >= hoy));
+// Si una nota no trae imagen y enlaza a otro sitio, usa la imagen de vista previa (og:image)
+// de ese sitio, la misma que sale al compartir el enlace en WhatsApp o redes. Se resuelve al construir.
+async function vistaPrevia(url: string): Promise<string> {
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(6000), headers: { 'user-agent': 'Mozilla/5.0 (sitio IE Unidad Mérida)' } });
+    if (!r.ok) return '';
+    const html = (await r.text()).slice(0, 200000);
+    const m = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/i);
+    const c = m?.[0].match(/content=["']([^"']+)["']/i)?.[1];
+    return c ? new URL(c, url).href : '';
+  } catch { return ''; }
+}
+for (const d of todos) {
+  const local = d.imagen && existeEnPublic(d.imagen);
+  if (!local && /^https?:/.test(d.enlace ?? '')) {
+    const img = await vistaPrevia(d.enlace);
+    if (img) { d.imagen_remota = img; d.imagen_alt ??= `Vista previa de ${d.titulo}`; }
+  }
+}
+const src = (d: any) => (d.imagen && existeEnPublic(d.imagen) ? d.imagen : d.imagen_remota || '');
 const [principal, ...resto] = todos;
 const laterales = resto.slice(0, 3);
 const corto = (t: string, n = 130) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
@@ -14,8 +34,8 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
       <div class="seccion__cabeza"><h2 id="destacados-t">Destacados</h2><a href="/novedades/">Todas las novedades</a></div>
       <div class="destacados__rejilla">
         <article class={`destacado destacado--principal ${principal.portada ? 'destacado--portada' : ''}`}>
-          {principal.imagen && existeEnPublic(principal.imagen)
-            ? <img class="destacado__img" src={principal.imagen} alt={principal.imagen_alt ?? ''} width="800" height="450" />
+          {src(principal)
+            ? <img class="destacado__img" src={src(principal)} alt={principal.imagen_alt ?? ''} width="800" height="450" />
             : <div class="destacado__hoja"><Nervadura color="#fff" grosor={1.4} /></div>}
           <div class="destacado__cuerpo">
             <p class="destacado__meta"><span class="etiqueta">{principal.tipo}</span>{principal.fecha && <time>{fecha(principal.fecha)}</time>}</p>
@@ -27,8 +47,8 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
         {laterales.length > 0 && (
           <div class="destacados__lado">
             {laterales.map((d: any) => (
-              <article class="destacado">
-                {d.imagen && existeEnPublic(d.imagen) && <img class="destacado__mini" src={d.imagen} alt={d.imagen_alt ?? ''} width="96" height="96" loading="lazy" />}
+              <article class="destacado destacado--con-img">
+                {src(d) ? <img class="destacado__banda" src={src(d)} alt={d.imagen_alt ?? ''} width="400" height="210" loading="lazy" /> : <div class="destacado__banda destacado__hoja"><Nervadura color="#fff" grosor={1.4} /></div>}
                 <div class="destacado__cuerpo">
                   <p class="destacado__meta"><span class="etiqueta">{d.tipo}</span></p>
                   <h3>{d.enlace ? <a href={d.enlace} rel={externo(d.enlace) ? 'noopener' : undefined}>{d.titulo}</a> : d.titulo}</h3>
@@ -46,20 +66,22 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
 <style>
   .destacados { padding-top: var(--esp-7); padding-bottom: var(--esp-6); }
   .destacados__rejilla { display: grid; gap: var(--esp-5); grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .destacados__rejilla { grid-template-columns: 1.6fr 1fr; } }
-  .destacados__lado { display: grid; gap: var(--esp-4); align-content: start; }
+  @media (min-width: 900px) { .destacados__lado { grid-template-columns: repeat(3, 1fr); } .destacado--portada .destacado__img { width: 28% !important; } .destacado--principal:not(.destacado--portada) { flex-direction: row; } .destacado--principal:not(.destacado--portada) .destacado__img, .destacado--principal:not(.destacado--portada) .destacado__hoja { width: 50%; } }
+  .destacados__lado { display: grid; gap: var(--esp-5); align-items: stretch; }
   .destacado { position: relative; display: flex; gap: 0; background: var(--blanco); border: var(--borde); border-radius: 16px; overflow: hidden; }
   .destacado:hover { border-color: var(--naranja-300); }
   .destacado:focus-within { outline: 3px solid var(--color-foco); outline-offset: 2px; }
-  .destacado--principal { flex-direction: column; gap: 0; align-self: start; }
+  .destacado--principal { flex-direction: column; gap: 0; }
   .destacado__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .destacado--con-img { flex-direction: column; }
+  .destacado__banda { width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; border-bottom: var(--borde); }
   .destacado--portada { flex-direction: row; }
   .destacado--portada .destacado__img { width: 42%; aspect-ratio: 4 / 5; object-fit: cover; align-self: flex-start; }
   @media (max-width: 600px) { .destacado--portada { flex-direction: column; } .destacado--portada .destacado__img { width: 100%; max-height: 420px; } }
   .destacado__mini { width: 96px; height: 96px; object-fit: cover; flex: none; align-self: center; margin-left: var(--esp-4); border-radius: 12px; }
   .destacado__hoja { aspect-ratio: 16 / 7; background: var(--naranja-500); overflow: hidden; display: grid; place-items: center; }
   .destacado__hoja :global(svg) { width: 70%; height: auto; opacity: .85; }
-  .destacado__cuerpo { padding: var(--esp-4) var(--esp-5); display: flex; flex-direction: column; gap: var(--esp-2); }
+  .destacado__cuerpo { flex: 1; padding: var(--esp-4) var(--esp-5); display: flex; flex-direction: column; gap: var(--esp-2); }
   .destacado--principal .destacado__cuerpo { padding: var(--esp-5); }
   .destacado h3 { margin: 0; font-size: var(--texto-base); }
   .destacado--principal h3 { font-size: var(--texto-xl); }
@@ -68,5 +90,5 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
   .destacado:hover h3 a { color: var(--naranja-900); text-decoration: underline; }
   .destacado p { margin: 0; }
   .destacado__meta { display: flex; gap: var(--esp-3); align-items: center; font-size: var(--texto-sm); color: var(--tinta-suave); }
-  .destacado__mas { font-weight: 600; font-size: var(--texto-sm); color: var(--naranja-700); }
+  .destacado__mas { margin-top: auto !important; font-weight: 600; font-size: var(--texto-sm); color: var(--naranja-700); }
 </style>
