@@ -4,6 +4,18 @@
 # - hasta: fecha en que deja de mostrarse (opcional). Así no hay que acordarse de borrarlo.
 # - tipo: Noticia | Evento | Aviso | Opinión | Convocatoria | Recurso (texto libre)
 # Para publicar algo nuevo basta con agregarlo ARRIBA de la lista.
+- tipo: Publicación
+  fecha: 2026-12-11
+  titulo: "Nuevo catálogo: árboles y otras plantas para uso urbano en la península de Yucatán"
+  texto: >-
+    404 especies evaluadas para banquetas, camellones, parques y jardines: 380 recomendadas y 24 que
+    conviene evitar por raíces invasivas, toxicidad o alergias. Cada ficha trae nombre científico,
+    común y maya, tipo de raíz, tamaño de copa, distancia a construcciones, compatibilidad con cables
+    y viveros donde conseguirla. Datos abiertos para descargar.
+  imagen: /img/divulgacion/plantas-urbanas-yucatan.png   # pendiente: si no existe, se muestra sin foto
+  imagen_alt: Portada del catálogo de plantas para uso urbano en la península de Yucatán
+  enlace: https://plantasurbanasyucatan.org/
+  enlace_texto: Explorar el catálogo
 - tipo: Noticia
   fecha: 2026-12-11
   titulo: Estrenamos el sitio de la Unidad Mérida
