@@ -4,6 +4,7 @@ grado: Dra.
 categoria: investigacion
 nombramiento: ""          # pendiente
 sni: I
+departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
 laboratorio: Laboratorio de Gobernanza de la Biodiversidad (LaGoB)
 lineas_investigacion:
   - Dimensiones sociales de la conservación
@@ -13,7 +14,7 @@ lineas_investigacion:
 adscripciones:
   - Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS), Instituto de Ecología, UNAM
 email: ""                 # pendiente
-orcid: ""                 # pendiente
+orcid: 0000-0003-2221-1928
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
   researchgate: ""

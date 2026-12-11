@@ -5,6 +5,7 @@ grado: ""                 # Dr., Dra., M. en C., Biól., etc.
 categoria: ""             # investigacion | tecnico-academico | posdoc | administrativo
 nombramiento: ""          # p. ej. Investigador Asociado "C" de Tiempo Completo
 sni: ""                   # Candidato, I, II, III, Emérito
+departamento: ""                # LANCIS | Departamento de Ecología Evolutiva | otro
 laboratorio: ""
 lineas_investigacion: []
 adscripciones: []        # la dirección es global (src/data/unidad.yml), no se repite aquí

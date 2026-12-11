@@ -4,7 +4,8 @@ grado: Dra.
 categoria: tecnico-academico
 nombramiento: Técnico Académico Titular "C" de Tiempo Completo
 sni: I
-laboratorio: ""           # pendiente
+departamento: Departamento de Ecología Evolutiva
+laboratorio: Laboratorio de Ecología Bacteriana (LEBac)
 lineas_investigacion:
   - Conservación y manejo de vertebrados terrestres
   - Microbiota de vida silvestre
@@ -13,12 +14,12 @@ lineas_investigacion:
 adscripciones:
   - Instituto de Ecología, Unidad Mérida, UNAM
   - Soluciones Ambientales ITZENI, A.C. (fundadora y directora)
-email: ""                 # pendiente
-orcid: ""                 # pendiente
+email: ogaona [at] ecologia [dot] unam [dot] mx
+orcid: 0000-0002-2131-9884
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
   researchgate: ""
-  scopus_author_id: ""
+  scopus_author_id: "6506833343"
   web_of_science_researcherid: ""
 sitio_web: ""
 redes:

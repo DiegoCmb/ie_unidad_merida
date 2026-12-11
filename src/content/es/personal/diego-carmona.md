@@ -4,6 +4,7 @@ grado: Dr.
 categoria: investigacion
 nombramiento: Investigador Asociado "C" de Tiempo Completo
 sni: I
+departamento: Por definir
 laboratorio: Laboratorio de Ecología Evolutiva Urbana (LEEU)
 lineas_investigacion:
   - Ecología evolutiva urbana

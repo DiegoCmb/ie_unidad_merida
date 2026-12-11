@@ -4,6 +4,7 @@ grado: M. en C.           # verificar
 categoria: tecnico-academico
 nombramiento: Técnico Académico Titular de Tiempo Completo
 sni: ""                   # pendiente
+departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
 laboratorio: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
 lineas_investigacion:
   - Geomática y Sistemas de Información Geográfica
