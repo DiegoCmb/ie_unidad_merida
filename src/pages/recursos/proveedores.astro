@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { leerYaml } from '../../lib/util';
+const datos: any = leerYaml('proveedores.yml') ?? { categorias: [] };
+const total = datos.categorias.reduce((n: number, c: any) => n + (c.proveedores?.length ?? 0), 0);
+const telHref = (t: string) => 'tel:+52' + String(t).replace(/\D/g, '').slice(-10);
+---
+<Base titulo="Proveedores y compras">
+  <Cabecera titulo="Proveedores y compras">
+    <p>Dónde conseguir insumos y a quién contactar, con lo que nos ha funcionado en la Unidad.</p>
+  </Cabecera>
+  <section class="seccion"><div class="contenedor">
+    <div class="aviso-borrador">
+      <p><strong>Borrador.</strong> {total === 0 ? 'Aún no hay proveedores registrados.' : `${total} proveedores registrados.`} ¿Conoces uno que funcione bien? Pásalo a la coordinación para agregarlo.</p>
+      <p class="pequeno">Si compras con recursos de un proyecto, confirma antes con la administración los requisitos de cotización y factura.</p>
+    </div>
+    <div class="rejilla rejilla--3">
+      {datos.categorias.map((c: any) => (
+        <section class="tarjeta proveedores">
+          <h2>{c.titulo}</h2>
+          {c.descripcion && <p class="suave pequeno">{c.descripcion}</p>}
+          {(c.proveedores ?? []).length === 0
+            ? <p class="proveedores__vacio">Por llenar</p>
+            : <ul class="proveedores__lista">{c.proveedores.map((p: any) => (
+                <li>
+                  <p class="proveedores__nombre">{p.web ? <a href={p.web}>{p.nombre}</a> : p.nombre}{p.factura_unam && <span class="etiqueta">Factura a la UNAM</span>}</p>
+                  {p.vende && <p>{p.vende}</p>}
+                  <p class="pequeno suave">
+                    {[p.contacto, p.telefono && <a href={telHref(p.telefono)}>{p.telefono}</a>, p.correo && <a href={`mailto:${p.correo}`}>{p.correo}</a>].filter(Boolean).map((x: any, i: number) => <>{i > 0 && ' · '}{x}</>)}
+                  </p>
+                  {p.direccion && <p class="pequeno suave">{p.direccion}</p>}
+                  {p.notas && <p class="pequeno">{p.notas}</p>}
+                  {p.recomienda && <p class="pequeno suave">Lo recomienda: {p.recomienda}</p>}
+                </li>
+              ))}</ul>}
+        </section>
+      ))}
+    </div>
+  </div></section>
+</Base>
+<style>
+  .aviso-borrador { background: var(--naranja-100); border-left: 4px solid var(--naranja-500); border-radius: var(--radio); padding: var(--esp-4) var(--esp-5); margin-bottom: var(--esp-6); }
+  .aviso-borrador p { margin: 0 0 var(--esp-1); }
+  .proveedores h2 { font-size: var(--texto-lg); margin: 0; }
+  .proveedores__vacio { margin-top: auto; color: var(--tinta-suave); font-style: italic; border: 1.5px dashed var(--linea); border-radius: 8px; padding: var(--esp-2) var(--esp-3); }
+  .proveedores__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-4); }
+  .proveedores__lista li { border-top: var(--borde); padding-top: var(--esp-3); }
+  .proveedores__lista p { margin: 0 0 .2rem; }
+  .proveedores__nombre { font-weight: 700; display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; }
+</style>
