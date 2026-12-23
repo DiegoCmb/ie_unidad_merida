@@ -118,7 +118,7 @@ ruta:
 
 roles:
   - quien: "Tú (estudiante)"
-    color: "#F9B26B"
+    color: "var(--naranja-300)"
     accesorio: libro
     puntos:
       - "Acuerdas con tu tutor o tutora tu plan individual de actividades."
@@ -126,7 +126,7 @@ roles:
       - "Si tienes beca, cumples el convenio que firmaste con la SECIHTI."
       - "Avisas a tiempo cuando algo no va bien: es tu derecho pedir ayuda."
   - quien: "Tutor o tutora principal"
-    color: "#FDE3C4"
+    color: "var(--naranja-100)"
     accesorio: lentes
     puntos:
       - "Establece contigo el plan de trabajo y dirige tu tesis."

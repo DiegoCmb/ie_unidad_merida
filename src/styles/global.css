@@ -135,8 +135,8 @@ a:hover { color: var(--color-enlace-hover); }
 .aviso p:last-child { margin: 0; }
 
 /* Pie */
-.pie { background: var(--tinta); color: #F3EBE2; padding: var(--esp-7) 0 var(--esp-5); }
-.pie a { color: #FFD9B0; }
+.pie { background: var(--pie-fondo); color: var(--pie-texto); padding: var(--esp-7) 0 var(--esp-5); }
+.pie a { color: var(--pie-enlace); }
 .pie a:hover { color: #fff; }
 .pie__rejilla { display: grid; gap: var(--esp-6); grid-template-columns: 1fr; }
 @media (min-width: 52rem) { .pie__rejilla { grid-template-columns: auto 1fr auto; align-items: start; } }
@@ -164,18 +164,18 @@ a:hover { color: var(--color-enlace-hover); }
 .pasos--compactos li::before { width: 1.75rem; height: 1.75rem; font-size: 0.9rem; }
 
 /* Mapa administrativo: colores por área (siempre con texto oscuro) */
-.area--academica { --area: #F9B26B; }
+.area--academica { --area: var(--naranja-300); }
 .area--administracion { --area: #9FD3CF; }
 .area--servicios { --area: #E8C1C3; }
 .area--computo { --area: #C9D7A5; }
 .area--cu { --area: #D6CCC2; }
-.area--unidad { --area: #FDE3C4; }
+.area--unidad { --area: var(--naranja-100); }
 
 .organigrama { display: flex; flex-direction: column; align-items: center; }
 .org__nodo { background: var(--blanco); border: 2px solid var(--naranja-700); border-radius: var(--radio); padding: var(--esp-3) var(--esp-5); text-align: center; font-weight: 600; max-width: 28rem; }
 .org__nodo span { display: block; font-weight: 400; font-size: var(--texto-sm); color: var(--tinta-suave); }
 .org__nodo--raiz { background: var(--tinta); color: #fff; border-color: var(--tinta); }
-.org__nodo--raiz span { color: #E5D6C4; }
+.org__nodo--raiz span { color: var(--linea); }
 .org__nodo--unidad { background: var(--naranja-100); }
 .org__linea { width: 2px; height: var(--esp-5); background: var(--tinta-suave); }
 .org__areas { list-style: none; margin: 0; padding: var(--esp-5) 0 0; width: 100%; display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); border-top: 2px solid var(--tinta-suave); }
@@ -313,3 +313,9 @@ a:hover { color: var(--color-enlace-hover); }
 .persona__sobre { margin: 0 0 -.15rem; font-size: var(--texto-sm); font-weight: 700; color: var(--naranja-900); line-height: 1.35; letter-spacing: .01em; }
 .persona__sobre--pendiente { font-weight: 600; color: var(--tinta-suave); font-style: italic; }
 .ficha__sobre { font-size: 1.05rem; margin-bottom: var(--esp-1); }
+
+/* Selector de paleta en el pie (Oficiales / Unidad Mérida) */
+.paletas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-3); font-size: var(--texto-sm); }
+.paletas button { font: inherit; font-size: var(--texto-sm); padding: .2rem .8rem; border-radius: 999px; border: 1.5px solid var(--pie-enlace); background: transparent; color: var(--pie-texto); cursor: pointer; }
+.paletas button[aria-pressed="true"] { background: var(--pie-enlace); color: var(--pie-fondo); font-weight: 700; }
+.paletas button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

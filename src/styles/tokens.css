@@ -1,6 +1,10 @@
 /* Tokens de diseño · IE Unidad Mérida (propuesta)
    Fuente: 02_diseno/identidad-visual/brandbook.md
-   Paleta naranja propia de la Unidad; colores institucionales solo donde se indica. */
+   Dos paletas con los mismos nombres de variables (--naranja-* es la escala del color de acento):
+   · «Unidad Mérida»: naranja sobre crema (la paleta original de la propuesta).
+   · «Colores oficiales»: verdes olivo, gris claro y ocre del sitio del Instituto de Ecología
+     (ecologia.unam.mx/web2, plantilla preset1). Se activa con <html data-paleta="oficial">.
+   La paleta por omisión se elige en src/data/unidad.yml (paleta: oficial | unidad-merida). */
 
 @font-face {
   font-family: "DM Sans";
@@ -18,7 +22,7 @@
 }
 
 :root {
-  /* Paleta de la Unidad (propuesta) */
+  /* Paleta «Unidad Mérida» */
   --naranja-100: #FDE3C4;
   --naranja-300: #F9B26B;
   --naranja-500: #F07F1E;  /* acento; texto encima: --tinta */
@@ -29,6 +33,10 @@
   --tinta:       #2B2622;  /* texto principal */
   --tinta-suave: #5A4E45;  /* texto secundario (7.5:1 sobre crema) */
   --linea:       #E5D6C4;  /* bordes y divisores */
+
+  --pie-fondo:   #2B2622;
+  --pie-texto:   #F3EBE2;
+  --pie-enlace:  #FFD9B0;
 
   /* Institucionales (uso restringido, ver brandbook §6) */
   --teal-ie:   #006168;
@@ -68,4 +76,21 @@
   /* Logos (alturas en pantalla) */
   --logo-alto-encabezado: 56px;  /* escudo UNAM e isotipo IE */
   --logo-alto-pie: 72px;
+}
+
+/* Paleta «Colores oficiales» (sitio del Instituto de Ecología). Contrastes AA:
+   enlace/botón #5A6A1E con texto blanco 6.0:1; texto #272F22 sobre fondo 12:1; secundario 6.8:1. */
+html[data-paleta="oficial"] {
+  --naranja-100: #E7ECCB;  /* fondos suaves, etiquetas */
+  --naranja-300: #C2CD7E;
+  --naranja-500: #8C9D35;  /* verde olivo del IE: acento; texto encima: --tinta (4.6:1) */
+  --naranja-700: #5A6A1E;  /* botones/enlaces; texto encima: blanco */
+  --naranja-900: #45543B;  /* verde oscuro del IE: títulos, hover */
+  --crema:       #ECF0F0;  /* gris claro del IE: fondo de página */
+  --tinta:       #272F22;
+  --tinta-suave: #4A5640;
+  --linea:       #D2DACF;
+  --pie-fondo:   #45543B;  /* pie verde oscuro, como el sitio del IE */
+  --pie-texto:   #FFFFFF;
+  --pie-enlace:  #F2C14E;  /* ocre del IE (#D8A11C) aclarado para contraste 4.9:1 */
 }

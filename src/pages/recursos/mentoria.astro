@@ -5,7 +5,7 @@ import Semilla from '../../components/Semilla.astro';
 import { leerYaml } from '../../lib/util';
 
 const m: any = leerYaml('mentoria.yml');
-const colores = ['#F9B26B', '#FDE3C4', '#F9B26B', '#FBC88F'];
+const colores = ['var(--naranja-300)', 'var(--naranja-100)', 'var(--naranja-300)', 'var(--naranja-100)'];
 const fuente = (id: string) => m.fuentes?.[id];
 ---
 <Base titulo="Mentoría: hoja de ruta para estudiantes">
