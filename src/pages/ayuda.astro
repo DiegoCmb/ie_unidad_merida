@@ -18,8 +18,11 @@ const tel = (t: string) => `tel:${t.replace(/\s/g, '')}`;
 
     <h2 class="ayuda__sub">Ahora mismo</h2>
     <div class="ayuda__urgente">
-      {a.ahora.map((x: any) => (
-        <a class="llamar" href={tel(x.telefono)}>
+      {a.ahora.map((x: any, i: number) => (
+        <a class={`llamar ${i === 0 ? 'llamar--emergencia' : 'llamar--apoyo'}`} href={tel(x.telefono)}>
+          {i === 0
+            ? <svg class="llamar__icono" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.5 1.2 4.4 2.5h2C13.9 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/><path d="M12 9.5v6M9 12.5h6" stroke="#FFD95A" stroke-width="2.2" stroke-linecap="round"/></svg>
+            : <svg class="llamar__icono" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" fill="currentColor"/></svg>}
           <span class="llamar__titulo">{x.titulo}</span>
           <span class="llamar__numero">Llama al {x.telefono}</span>
           <span class="llamar__texto">{x.texto}</span>
@@ -56,6 +59,15 @@ const tel = (t: string) => `tel:${t.replace(/\s/g, '')}`;
   .ayuda__urgente { display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
   .llamar { display: flex; flex-direction: column; gap: var(--esp-2); padding: var(--esp-5); border-radius: 16px; background: var(--teal-ie); color: #fff; text-decoration: none; }
   .llamar:hover { background: #004a50; color: #fff; }
+  .llamar__icono { flex: none; }
+  /* 911: mismo amarillo que el botón «Emergencias y apoyo emocional» (texto oscuro, 11:1) */
+  .llamar--emergencia { background: #FFD95A; color: #3A2A00; border: 2px solid #E8B923; }
+  .llamar--emergencia .llamar__icono { color: #B4490A; }
+  .llamar--emergencia:hover { background: #FFE58A; color: #3A2A00; }
+  /* Línea de la Vida: morado (texto blanco, 6.1:1) */
+  .llamar--apoyo { background: #6F4FB0; color: #fff; border: 2px solid #5A3D96; }
+  .llamar--apoyo .llamar__icono { color: #E4D8FA; }
+  .llamar--apoyo:hover { background: #5E3F9E; color: #fff; }
   .llamar:focus-visible { outline: 3px solid var(--naranja-500); outline-offset: 3px; }
   .llamar__titulo { font-weight: 600; }
   .llamar__numero { font-size: var(--texto-xl); font-weight: 700; text-decoration: underline; }
