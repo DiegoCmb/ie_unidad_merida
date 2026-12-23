@@ -1,0 +1,15 @@
+# Avisos breves de la portada (recuadro junto al título): fechas importantes de una línea.
+# Se editan desde GitHub en el navegador: abre este archivo, pulsa el lápiz, agrega el aviso
+# y pulsa "Commit changes". En un par de minutos aparece en el sitio.
+#
+# Cada aviso empieza con un guion. Solo "fecha" y "titulo" son necesarios:
+#
+#   - fecha: 2027-02-01                 # año-mes-día del evento
+#     titulo: Inician clases del semestre 2027-2
+#     texto: Bienvenida a estudiantes nuevos a las 10:00 en el anfiteatro.   # opcional
+#     enlace: https://...               # opcional
+#     hasta: 2027-02-05                 # opcional: hasta cuándo se muestra (si no, hasta la fecha del evento)
+#
+# Los avisos se ordenan solos (el más próximo arriba) y se quitan solos cuando pasa su fecha.
+# Si no hay avisos vigentes, el recuadro no aparece y se ven los temas de investigación.
+avisos: []

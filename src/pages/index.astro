@@ -21,6 +21,9 @@ const autoresDiv = await Promise.all(divulgacion.map((d) => autores(d.data.autor
 // Temas: líneas de investigación más representativas del personal
 const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?? []).slice(0, 1)))];
 import Destacados from '../components/Destacados.astro';
+import Avisos from '../components/Avisos.astro';
+import { avisosVigentes } from '../lib/util';
+const avisos = avisosVigentes();
 import Cifras from '../components/Cifras.astro';
 ---
 <Base>
@@ -35,7 +38,8 @@ import Cifras from '../components/Cifras.astro';
           <a class="boton boton--sec" href="/divulgacion/">Divulgación</a>
         </div>
       </div>
-      <aside class="hero__temas" aria-labelledby="temas-titulo">
+      {avisos.length > 0 && <Avisos avisos={avisos} />}
+      <aside class="hero__temas" aria-labelledby="temas-titulo" data-temas hidden={avisos.length > 0}>
         <h2 id="temas-titulo">Algunos temas que trabajamos</h2>
         <ul>{temas.map((t) => <li>{t}</li>)}</ul>
       </aside>

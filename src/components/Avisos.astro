@@ -1,0 +1,24 @@
+---
+// Avisos breves de la portada. Datos en src/data/avisos.yml.
+import { fecha } from '../lib/util';
+const { avisos = [] } = Astro.props as { avisos: any[] };
+const externo = (u: string) => /^https?:/.test(u ?? '');
+---
+{avisos.length > 0 && (
+  <aside class="avisos" aria-labelledby="avisos-t" data-avisos>
+    <h2 id="avisos-t">Avisos</h2>
+    <ul>
+      {avisos.map((a: any) => (
+        <li data-hasta={a.h}>
+          <time datetime={a.f}>{fecha(a.f)}</time>
+          <p class="avisos__titulo">{a.enlace ? <a href={a.enlace} rel={externo(a.enlace) ? 'noopener' : undefined}>{a.titulo}</a> : a.titulo}</p>
+          {a.texto && <p class="avisos__texto">{a.texto}</p>}
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+<script is:inline>
+  // Quita en el navegador los avisos que ya pasaron, aunque el sitio no se haya vuelto a construir.
+  (function(){var hoy=new Date().toISOString().slice(0,10);document.querySelectorAll('[data-avisos] li[data-hasta]').forEach(function(li){if(li.dataset.hasta<hoy)li.remove()});var b=document.querySelector('[data-avisos]');if(b&&!b.querySelector('li')){b.remove();var t=document.querySelector('[data-temas]');if(t)t.hidden=false}})();
+</script>
