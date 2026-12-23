@@ -8,7 +8,8 @@ const { titulo, descripcion = 'Instituto de Ecología, Unidad Mérida, UNAM: qui
 const unidad = leerYaml('unidad.yml');
 const d = unidad.direccion;
 const tituloCompleto = titulo ? `${titulo} · IE Unidad Mérida, UNAM` : 'Instituto de Ecología, Unidad Mérida · UNAM';
-const ruta = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ruta = Astro.url.pathname.slice(base.length) || '/';
 const activo = (prefijos: string[]) => prefijos.some((p) => ruta.startsWith(p)) ? 'page' : undefined;
 const anio = new Date().getFullYear();
 const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Instituto de Ecología UNAM Unidad Mérida, Ucú, Yucatán')}`;

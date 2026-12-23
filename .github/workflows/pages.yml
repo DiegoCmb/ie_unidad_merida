@@ -1,0 +1,49 @@
+# Publica el sitio en GitHub Pages cada vez que hay cambios en la rama main.
+# Funciona en cualquier cuenta o repositorio: toma el usuario y el nombre del repositorio
+# automáticamente. Si alguien copia o transfiere el repositorio, solo tiene que activar
+# Settings → Pages → Source: "GitHub Actions".
+# Con dominio propio: en Settings → Pages pon el dominio y cambia BASE_PATH a "/" y SITE_URL al dominio.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construir
+        run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5
