@@ -23,9 +23,10 @@ for (const d of todos) {
   }
 }
 const src = (d: any) => (d.imagen && existeEnPublic(d.imagen) ? d.imagen : d.imagen_remota || '');
-const notas = todos.slice(0, 13); // hasta 13 notas rotan por el lugar principal
+const notas = todos.slice(0, 13); // hasta 13 notas en el carrusel
 const principal = notas[0];
 const laterales = notas;
+const SEGUNDOS = 6; // cada cuánto avanza el carrusel
 const corto = (t: string, n = 130) => (t && t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
 const externo = (u: string) => /^https?:/.test(u ?? '');
 ---
@@ -34,38 +35,16 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
     <div class="contenedor">
       <div class="seccion__cabeza"><h2 id="destacados-t">Destacados</h2><a href="/novedades/">Todas las novedades</a></div>
       <div class="destacados__rejilla">
-        <div class="escaparate" aria-roledescription="carrusel" aria-label="Nota principal">
-          {notas.length > 1 && (
-            <div class="escaparate__controles">
-              <button type="button" class="pasarela__btn" data-paso="-1" aria-label="Nota anterior">←</button>
-              <span class="escaparate__cuenta" aria-live="polite"><span data-actual>1</span> de {notas.length}</span>
-              <button type="button" class="pasarela__btn" data-paso="1" aria-label="Siguiente nota">→</button>
-            </div>
-          )}
-          {notas.map((d: any, i: number) => (
-            <article class={`destacado destacado--principal ${d.portada ? 'destacado--portada' : ''}`} data-i={i} hidden={i > 0} aria-roledescription="nota" aria-label={`${i + 1} de ${notas.length}`}>
-              {src(d)
-                ? <img class="destacado__img" src={src(d)} alt={d.imagen_alt ?? ''} width="800" height="450" loading={i > 0 ? 'lazy' : undefined} />
-                : <div class="destacado__hoja"><Nervadura color="#fff" grosor={1.4} /></div>}
-              <div class="destacado__cuerpo">
-                <p class="destacado__meta"><span class="etiqueta">{d.tipo}</span>{d.fecha && <time>{fecha(d.fecha)}</time>}</p>
-                <h3>{d.enlace ? <a href={d.enlace} rel={externo(d.enlace) ? 'noopener' : undefined}>{d.titulo}</a> : d.titulo}</h3>
-                {d.texto && <p>{corto(d.texto, 230)}</p>}
-                {d.enlace && <p class="destacado__mas" aria-hidden="true">{d.enlace_texto ?? 'Leer más'} →</p>}
-              </div>
-            </article>
-          ))}
-        </div>
         {laterales.length > 0 && (
-          <div class="pasarela">
+          <div class="pasarela" data-segundos={SEGUNDOS}>
           <div class="pasarela__controles" hidden>
-            <span class="pasarela__rotulo">Más destacados</span>
-            <button type="button" class="pasarela__btn" data-dir="-1" aria-label="Ver notas anteriores">←</button>
-            <button type="button" class="pasarela__btn" data-dir="1" aria-label="Ver más notas">→</button>
+            <button type="button" class="pasarela__btn pasarela__pausa" data-pausa aria-pressed="false" aria-label="Pausar el carrusel"><span aria-hidden="true">❚❚</span></button>
+            <button type="button" class="pasarela__btn" data-dir="-1" aria-label="Nota anterior">←</button>
+            <button type="button" class="pasarela__btn" data-dir="1" aria-label="Nota siguiente">→</button>
           </div>
-          <div class="destacados__lado" tabindex="0" role="region" aria-label="Más destacados (desliza para ver todos)">
+          <div class="destacados__lado" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Destacados (avanza solo; pausa con el botón o al pasar el cursor)">
             {laterales.map((d: any, i: number) => (
-              <article class="destacado destacado--con-img" data-i={i} hidden={i === 0} style={`order:${i}`}>
+              <article class={`destacado destacado--con-img ${d.portada ? 'destacado--vertical' : ''}`}>
                 {src(d) ? <img class="destacado__banda" src={src(d)} alt={d.imagen_alt ?? ''} width="400" height="210" loading="lazy" /> : <div class="destacado__banda destacado__hoja"><Nervadura color="#fff" grosor={1.4} /></div>}
                 <div class="destacado__cuerpo">
                   <p class="destacado__meta"><span class="etiqueta">{d.tipo}</span></p>
@@ -86,10 +65,10 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
   .destacados { padding-top: var(--esp-7); padding-bottom: var(--esp-6); }
   .destacados__rejilla { display: grid; gap: var(--esp-5); grid-template-columns: minmax(0, 1fr); }
   .pasarela { min-width: 0; }
-  .escaparate { min-width: 0; display: grid; gap: var(--esp-3); }
-  .escaparate__controles { display: flex; align-items: center; justify-content: flex-end; gap: var(--esp-2); }
-  .escaparate__cuenta { font-size: var(--texto-sm); color: var(--tinta-suave); min-width: 4.5em; text-align: center; }
   .destacado[hidden] { display: none; }
+  .destacado__banda.destacado__hoja { aspect-ratio: 1.91 / 1; position: relative; contain: paint; }
+  .destacado--vertical .destacado__banda { object-position: center 18%; }
+  .pasarela__pausa { font-size: .8rem; letter-spacing: -.1em; margin-right: auto; }
   @media (min-width: 900px) { .destacado--portada .destacado__img { width: 28% !important; } .destacado--principal:not(.destacado--portada) { flex-direction: row; } .destacado--principal:not(.destacado--portada) .destacado__img, .destacado--principal:not(.destacado--portada) .destacado__hoja { width: 58%; flex: none; aspect-ratio: 1.91 / 1; align-self: center; } }
   .destacados__lado { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, calc((100% - 2 * var(--esp-5)) / 3)); gap: var(--esp-5); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--esp-3); scrollbar-width: thin; }
   .destacados__lado > .destacado { scroll-snap-align: start; }
@@ -126,45 +105,45 @@ const externo = (u: string) => /^https?:/.test(u ?? '');
 </style>
 
 <script>
-  // Rotación del lugar principal: solo con las flechas (sin movimiento automático). La nota que sale
-  // de la portada pasa al final de la banda y la banda se reordena a partir de la nota siguiente.
-  document.querySelectorAll<HTMLElement>('.destacados__rejilla').forEach((r) => {
-    const grandes = [...r.querySelectorAll<HTMLElement>('.escaparate > .destacado')];
-    const chicas = [...r.querySelectorAll<HTMLElement>('.destacados__lado > .destacado')];
-    const cuenta = r.querySelector<HTMLElement>('[data-actual]');
-    const banda = r.querySelector<HTMLElement>('.destacados__lado');
-    const n = grandes.length;
-    if (n < 2) return;
-    let actual = 0;
-    const mostrar = (k: number) => {
-      actual = (k + n) % n;
-      grandes.forEach((g, i) => (g.hidden = i !== actual));
-      chicas.forEach((c, i) => { c.hidden = i === actual; c.style.order = String((i - actual + n) % n); });
-      if (cuenta) cuenta.textContent = String(actual + 1);
-      if (banda) { banda.scrollLeft = 0; banda.dispatchEvent(new Event('scroll')); }
-    };
-    r.querySelectorAll<HTMLButtonElement>('[data-paso]').forEach((b) => b.addEventListener('click', () => mostrar(actual + Number(b.dataset.paso))));
-  });
 
-  // Flechas de la pasarela: solo desplazan la banda cuando la persona las pulsa (sin movimiento automático).
+  // Carrusel de destacados: avanza solo una tarjeta cada SEGUNDOS y vuelve al inicio al llegar al final.
+  // Se detiene al pasar el cursor, al enfocar con teclado, con el botón de pausa, cuando la pestaña
+  // no está visible y nunca se mueve solo si la persona pidió «reducir movimiento» en su sistema.
   document.querySelectorAll<HTMLElement>('.pasarela').forEach((p) => {
     const banda = p.querySelector<HTMLElement>('.destacados__lado');
     const ctl = p.querySelector<HTMLElement>('.pasarela__controles');
-    if (!banda || !ctl) return;
-    const btns = ctl.querySelectorAll<HTMLButtonElement>('button');
-    const actualizar = () => {
-      const hay = banda.scrollWidth > banda.clientWidth + 4;
-      ctl.hidden = !hay;
-      btns[0].disabled = banda.scrollLeft <= 2;
-      btns[1].disabled = banda.scrollLeft + banda.clientWidth >= banda.scrollWidth - 2;
+    const pausa = p.querySelector<HTMLButtonElement>('[data-pausa]');
+    if (!banda || !ctl || !pausa) return;
+    const ms = Number(p.dataset.segundos || 6) * 1000;
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let detenido = reducir, encima = false, timer = 0;
+    const paso = () => (banda.querySelector<HTMLElement>('.destacado')?.offsetWidth ?? 300) + 24;
+    const alFinal = () => banda.scrollLeft + banda.clientWidth >= banda.scrollWidth - 4;
+    const mover = (dir: number) => {
+      if (dir > 0 && alFinal()) banda.scrollTo({ left: 0, behavior: reducir ? 'auto' : 'smooth' });
+      else if (dir < 0 && banda.scrollLeft <= 2) banda.scrollTo({ left: banda.scrollWidth, behavior: reducir ? 'auto' : 'smooth' });
+      else banda.scrollBy({ left: dir * paso(), behavior: reducir ? 'auto' : 'smooth' });
     };
-    btns.forEach((b) => b.addEventListener('click', () => {
-      const tarjeta = banda.querySelector<HTMLElement>('.destacado');
-      const paso = (tarjeta?.offsetWidth ?? 300) + 24;
-      banda.scrollBy({ left: Number(b.dataset.dir) * paso, behavior: 'auto' });
-    }));
-    banda.addEventListener('scroll', actualizar, { passive: true });
-    window.addEventListener('resize', actualizar);
-    actualizar();
+    const programar = () => {
+      clearInterval(timer);
+      if (!detenido && !encima && !document.hidden && banda.scrollWidth > banda.clientWidth + 4) timer = window.setInterval(() => mover(1), ms);
+    };
+    const pintarPausa = () => {
+      pausa.setAttribute('aria-pressed', String(detenido));
+      pausa.setAttribute('aria-label', detenido ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+      pausa.innerHTML = `<span aria-hidden="true">${detenido ? '▶' : '❚❚'}</span>`;
+    };
+    ctl.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => { mover(Number(b.dataset.dir)); programar(); }));
+    pausa.addEventListener('click', () => { detenido = !detenido; pintarPausa(); programar(); });
+    p.addEventListener('mouseenter', () => { encima = true; programar(); });
+    p.addEventListener('mouseleave', () => { encima = false; programar(); });
+    p.addEventListener('focusin', () => { encima = true; programar(); });
+    p.addEventListener('focusout', (e) => { if (!p.contains(e.relatedTarget as Node)) { encima = false; programar(); } });
+    banda.addEventListener('touchstart', () => { encima = true; programar(); }, { passive: true });
+    document.addEventListener('visibilitychange', programar);
+    const revisar = () => { ctl.hidden = banda.scrollWidth <= banda.clientWidth + 4; programar(); };
+    window.addEventListener('resize', revisar);
+    pintarPausa();
+    revisar();
   });
 </script>
