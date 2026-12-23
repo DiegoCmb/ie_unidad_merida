@@ -8,7 +8,7 @@ interface Props {
   gesto?: 'feliz' | 'pensando' | 'sorpresa' | 'cansado';
   tam?: number;
 }
-const { color = '#F9B26B', accesorio = 'ninguno', brote = 1, gesto = 'feliz', tam = 120 } = Astro.props;
+const { color = 'var(--naranja-300)', accesorio = 'ninguno', brote = 1, gesto = 'feliz', tam = 120 } = Astro.props;
 const tinta = '#2B2622';
 const hoja = '#5E9C5A';
 ---
@@ -21,11 +21,11 @@ const hoja = '#5E9C5A';
   {brote >= 2 && <path d="M60 18 C68 8 77 10 79 14 C73 21 66 22 60 18Z" fill={hoja} />}
   {brote >= 3 && <path d="M60 15 C58 6 62 1 66 1 C67 8 64 13 60 15Z" fill={hoja} />}
   <!-- cuerpo -->
-  <path d="M60 32 C86 32 96 54 94 74 C92 94 78 104 60 104 C42 104 28 94 26 74 C24 54 34 32 60 32Z" fill={color} />
+  <path d="M60 32 C86 32 96 54 94 74 C92 94 78 104 60 104 C42 104 28 94 26 74 C24 54 34 32 60 32Z" style={`fill:${color}`} />
   <path d="M40 46 C44 40 50 37 56 36" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5" fill="none" />
   <!-- cachetes -->
-  <circle cx="42" cy="76" r="5" fill="#F07F1E" opacity=".35" />
-  <circle cx="78" cy="76" r="5" fill="#F07F1E" opacity=".35" />
+  <circle cx="42" cy="76" r="5" style="fill:var(--naranja-500)" opacity=".35" />
+  <circle cx="78" cy="76" r="5" style="fill:var(--naranja-500)" opacity=".35" />
   <!-- ojos -->
   {gesto === 'cansado' ? (
     <>
@@ -73,14 +73,14 @@ const hoja = '#5E9C5A';
     <g>
       <path d="M36 40 L60 30 L84 40 L60 50Z" fill={tinta} />
       <path d="M46 44 V52 Q60 58 74 52 V44" fill={tinta} />
-      <path d="M84 40 V54" stroke="#F07F1E" stroke-width="2" /><circle cx="84" cy="56" r="3" fill="#F07F1E" />
+      <path d="M84 40 V54" style="stroke:var(--naranja-500)" stroke-width="2" /><circle cx="84" cy="56" r="3" style="fill:var(--naranja-500)" />
     </g>
   )}
   {accesorio === 'maleta' && (
     <g transform="translate(82 78)">
       <rect x="0" y="6" width="26" height="20" rx="4" fill="#8A3B3F" />
       <path d="M8 6 V2 H18 V6" stroke={tinta} stroke-width="2" fill="none" />
-      <rect x="4" y="12" width="6" height="6" rx="1" fill="#F9B26B" />
+      <rect x="4" y="12" width="6" height="6" rx="1" style="fill:var(--naranja-300)" />
     </g>
   )}
   {accesorio === 'medalla' && (
@@ -98,13 +98,13 @@ const hoja = '#5E9C5A';
     <g transform="translate(84 80)">
       <path d="M0 4 H18 L16 22 Q9 25 2 22Z" fill="#fff" stroke={tinta} stroke-width="2" stroke-linejoin="round" />
       <path d="M18 8 q6 1 4 7 q-2 3 -5 3" stroke={tinta} stroke-width="2" fill="none" />
-      <path d="M6 0 q2 -3 0 -6 M11 0 q2 -3 0 -6" stroke="#B4490A" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      <path d="M6 0 q2 -3 0 -6 M11 0 q2 -3 0 -6" style="stroke:var(--naranja-700)" stroke-width="1.5" fill="none" stroke-linecap="round" />
     </g>
   )}
   {accesorio === 'mapa' && (
     <g transform="translate(78 74)">
-      <path d="M0 2 L10 0 L20 3 L30 0 V22 L20 25 L10 22 L0 24Z" fill="#FDE3C4" stroke={tinta} stroke-width="2" stroke-linejoin="round" />
-      <path d="M4 18 Q12 8 18 14 T27 6" stroke="#B4490A" stroke-width="2" stroke-dasharray="3 3" fill="none" />
+      <path d="M0 2 L10 0 L20 3 L30 0 V22 L20 25 L10 22 L0 24Z" style="fill:var(--naranja-100)" stroke={tinta} stroke-width="2" stroke-linejoin="round" />
+      <path d="M4 18 Q12 8 18 14 T27 6" style="stroke:var(--naranja-700)" stroke-width="2" stroke-dasharray="3 3" fill="none" />
     </g>
   )}
 </svg>

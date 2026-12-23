@@ -12,16 +12,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ruta = Astro.url.pathname.slice(base.length) || '/';
 const activo = (prefijos: string[]) => prefijos.some((p) => ruta.startsWith(p)) ? 'page' : undefined;
 const anio = new Date().getFullYear();
+const paleta = unidad.paleta === 'unidad-merida' ? 'unidad-merida' : 'oficial';
 const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Instituto de Ecología UNAM Unidad Mérida, Ucú, Yucatán')}`;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-paleta={paleta}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{tituloCompleto}</title>
   <meta name="description" content={descripcion} />
   <meta name="robots" content="noindex" />
+  <script is:inline>try{var p=localStorage.getItem('paleta');if(p==='oficial'||p==='unidad-merida')document.documentElement.dataset.paleta=p}catch(e){}</script>
   <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
@@ -43,7 +45,8 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
           <span>Unidad Mérida · UNAM</span>
         </span>
       </a>
-      <nav class="menu" aria-label="Principal">
+    </div>
+    <nav class="menu" aria-label="Principal"><div class="contenedor">
         <ul>
           <li><a href="/la-unidad/" aria-current={activo(['/la-unidad'])}>La Unidad</a></li>
           <li><a href="/personal/" aria-current={activo(['/personal'])}>Personal</a></li>
@@ -72,8 +75,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
             </ul>
           </li>
         </ul>
-      </nav>
-    </div>
+    </div></nav>
   </header>
 
   <main id="contenido">
@@ -107,6 +109,12 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
     <div class="contenedor pie__legal">
       <p>Hecho en México, Universidad Nacional Autónoma de México (UNAM), todos los derechos reservados {anio}. Esta página puede ser reproducida con fines no lucrativos, siempre y cuando no se mutile, se cite la fuente completa y su dirección electrónica. De otra forma, requiere permiso previo por escrito de la institución.</p>
       <p>Sitio del Instituto de Ecología, Unidad Mérida. <strong>Versión de propuesta</strong>: contenidos en revisión.</p>
+      <div class="paletas" role="group" aria-label="Colores del sitio">
+        <span>Colores:</span>
+        <button type="button" data-paleta-btn="oficial">Oficiales</button>
+        <button type="button" data-paleta-btn="unidad-merida">Unidad Mérida</button>
+      </div>
+      <script is:inline>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-paleta-btn]');function m(){b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.paletaBtn===h.dataset.paleta))})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.paleta=x.dataset.paletaBtn;try{localStorage.setItem('paleta',x.dataset.paletaBtn)}catch(e){}m()})});m()})();</script>
     </div>
   </footer>
 </body>
