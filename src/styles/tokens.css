@@ -37,6 +37,7 @@
   --pie-fondo:   #2B2622;
   --pie-texto:   #F3EBE2;
   --pie-enlace:  #FFD9B0;
+  --barra-fondo: #7A2E05;  /* barra de secciones del encabezado */
 
   /* Institucionales (uso restringido, ver brandbook §6) */
   --teal-ie:   #006168;
@@ -92,5 +93,6 @@ html[data-paleta="oficial"] {
   --linea:       #D2DACF;
   --pie-fondo:   #45543B;  /* pie verde oscuro, como el sitio del IE */
   --pie-texto:   #FFFFFF;
-  --pie-enlace:  #F2C14E;  /* ocre del IE (#D8A11C) aclarado para contraste 4.9:1 */
+  --pie-enlace:  #F2C14E;
+  --barra-fondo: #45543B;  /* ocre del IE (#D8A11C) aclarado para contraste 4.9:1 */
 }
