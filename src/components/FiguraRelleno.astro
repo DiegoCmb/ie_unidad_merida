@@ -1,0 +1,16 @@
+---
+/* Figura que rellena los huecos de la última fila de la rejilla de personal (3 columnas). */
+const { total } = Astro.props;
+const resto = total % 3;
+const span = resto === 0 ? 0 : 3 - resto;
+---
+{span > 0 && (
+  <figure class="figura-relleno" style={`--span: ${span}`}>
+    <img src="/img/figuras/merida-mosaico-urbano.webp" alt="Mapa de la ciudad de Mérida dibujado como un mosaico de manzanas y colonias en colores pastel" width="638" height="630" loading="lazy" />
+  </figure>
+)}
+<style>
+  .figura-relleno { margin: 0; background: #fff; border: var(--borde); border-radius: var(--radio); display: grid; place-items: center; padding: var(--esp-5); }
+  .figura-relleno img { width: 100%; max-width: 560px; height: auto; }
+  @media (min-width: 60rem) { .figura-relleno { grid-column: span var(--span); } }
+</style>

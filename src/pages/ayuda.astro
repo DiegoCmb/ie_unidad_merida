@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Semilla from '../components/Semilla.astro';
+import { leerYaml } from '../lib/util';
+const a: any = leerYaml('ayuda.yml');
+const l: any = leerYaml('la-unidad.yml');
+const tel = (t: string) => `tel:${t.replace(/\s/g, '')}`;
+---
+<Base titulo="Emergencias y apoyo emocional" descripcion="Apoyo psicológico y teléfonos de emergencia para la comunidad del IE, Unidad Mérida.">
+  <section class="seccion ayuda"><div class="contenedor">
+    <div class="ayuda__cabeza">
+      <Semilla accesorio="ninguno" gesto="feliz" color="#CFE3CD" tam={110} />
+      <div>
+        <h1>Emergencias y apoyo emocional</h1>
+        <p class="ayuda__lema">No estás sola, no estás solo. Pedir ayuda es una muestra de fuerza.</p>
+      </div>
+    </div>
+
+    <h2 class="ayuda__sub">Ahora mismo</h2>
+    <div class="ayuda__urgente">
+      {a.ahora.map((x: any) => (
+        <a class="llamar" href={tel(x.telefono)}>
+          <span class="llamar__titulo">{x.titulo}</span>
+          <span class="llamar__numero">Llama al {x.telefono}</span>
+          <span class="llamar__texto">{x.texto}</span>
+        </a>
+      ))}
+    </div>
+
+    <h2 class="ayuda__sub">Apoyo psicológico</h2>
+    <article class="tarjeta espora">
+      <h3><a href={a.espora.url}>{a.espora.titulo}</a></h3>
+      <ul>{a.espora.puntos.map((p: string) => <li>{p}</li>)}</ul>
+      <p>{a.espora.nota}</p>
+      <p><a class="boton" href={a.espora.url}>Ir a ESPORA</a> <span class="pequeno">o escribe a <a href={`mailto:${a.espora.correo}`}>{a.espora.correo}</a></span></p>
+      <p class="suave pequeno">Fuente: <a href={a.espora.fuente}>Gaceta UNAM</a>.</p>
+    </article>
+
+    <h2 class="ayuda__sub">En la Unidad</h2>
+    <ul class="lista-simple">
+      {l.emergencias.filter((e: any) => e.telefono !== '911').map((e: any) => <li>{e.nombre}: {e.telefono ? <a href={tel(e.telefono)}><strong>{e.telefono}</strong></a> : <span class="suave">pendiente</span>}</li>)}
+    </ul>
+    <p><a class="boton boton--sec" href="/la-unidad/#protocolos">Protocolos de emergencia de la Unidad</a></p>
+    <ul class="lista-simple pequeno">
+      {(l.protocolos ?? []).map((x: any) => <li><a href={`/la-unidad/#protocolo-${x.id}`}>{x.titulo}</a></li>)}
+    </ul>
+
+    <p class="suave pequeno" style="margin-top: var(--esp-6)">Fuentes de los números: Línea de la Vida, <a href={a.ahora[1].fuente}>Expansión</a> y <a href={a.ahora[1].fuente_horario}>OPS/OMS</a>. Revisado en diciembre de 2026.</p>
+  </div></section>
+</Base>
+<style>
+  .ayuda__cabeza { display: flex; align-items: center; gap: var(--esp-5); flex-wrap: wrap; }
+  .ayuda__cabeza h1 { margin: 0; }
+  .ayuda__lema { font-size: var(--texto-lg); margin: var(--esp-2) 0 0; }
+  .ayuda__sub { margin-top: var(--esp-7); }
+  .ayuda__urgente { display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .llamar { display: flex; flex-direction: column; gap: var(--esp-2); padding: var(--esp-5); border-radius: 16px; background: var(--teal-ie); color: #fff; text-decoration: none; }
+  .llamar:hover { background: #004a50; color: #fff; }
+  .llamar:focus-visible { outline: 3px solid var(--naranja-500); outline-offset: 3px; }
+  .llamar__titulo { font-weight: 600; }
+  .llamar__numero { font-size: var(--texto-xl); font-weight: 700; text-decoration: underline; }
+  .espora ul { margin: 0; padding-left: 1.2rem; }
+</style>

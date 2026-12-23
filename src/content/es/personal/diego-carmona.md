@@ -4,6 +4,7 @@ grado: Dr.
 categoria: investigacion
 nombramiento: Investigador Asociado "C" de Tiempo Completo
 sni: I
+departamento: Por definir
 laboratorio: Laboratorio de Ecología Evolutiva Urbana (LEEU)
 lineas_investigacion:
   - Ecología evolutiva urbana
@@ -16,8 +17,8 @@ adscripciones:
 email: diego.carmona [at] iecologia [dot] unam [dot] mx
 orcid: 0000-0002-4289-8125
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
-  google_scholar: ""
-  researchgate: ""
+  google_scholar: "https://scholar.google.com/citations?user=HP7nCU0AAAAJ"
+  researchgate: "https://www.researchgate.net/profile/Diego-Carmona-4"
   scopus_author_id: ""
   web_of_science_researcherid: ""
 sitio_web: https://www.ecologia-evolutiva-urbana.com/
@@ -30,7 +31,8 @@ cargos:
   - Socio fundador y tesorero, Asociación Mexicana de Arboricultura, Delegación Yucatán (AMA)
 foto: /img/personal/diego-carmona.jpg
 foto_alt: Diego Carmona
-orden: 10
+orden: 22
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

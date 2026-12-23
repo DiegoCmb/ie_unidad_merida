@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import TarjetaPersona from '../../components/TarjetaPersona.astro';
+import FiguraRelleno from '../../components/FiguraRelleno.astro';
+import { personalActivo } from '../../lib/util';
+
+const personal = await personalActivo();
+---
+<Base titulo="Personal" descripcion="Personal académico del Instituto de Ecología, Unidad Mérida, UNAM.">
+  <Cabecera titulo="Personal" migas={[]}>
+    <p>Quiénes somos y qué temas trabajamos. Cada ficha lleva a la página personal o del laboratorio.</p>
+  </Cabecera>
+  <section class="seccion" aria-label="Personal académico">
+    <div class="contenedor">
+      <div class="rejilla rejilla--3">{personal.map((p) => <TarjetaPersona persona={p} />)}<FiguraRelleno total={personal.length} /></div>
+    </div>
+  </section>
+</Base>

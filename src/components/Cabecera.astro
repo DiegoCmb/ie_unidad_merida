@@ -1,0 +1,17 @@
+---
+interface Props { titulo: string; migas?: { href: string; texto: string }[] }
+const { titulo, migas = [] } = Astro.props;
+import Nervadura from './Nervadura.astro';
+---
+<div class="cabecera-pagina">
+  <Nervadura clase="cabecera__hoja" />
+  <div class="contenedor">
+    {migas.length > 0 && (
+      <nav class="migas" aria-label="Ruta">
+        <a href="/">Inicio</a>{migas.map((m) => <> / <a href={m.href}>{m.texto}</a></>)}
+      </nav>
+    )}
+    <h1>{titulo}</h1>
+    <slot />
+  </div>
+</div>

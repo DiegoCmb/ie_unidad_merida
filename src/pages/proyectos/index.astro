@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { getCollection } from 'astro:content';
+import { personalActivo } from '../../lib/util';
+
+const proyectos = (await getCollection('proyectos'))
+  .filter((p) => p.data.titulo)
+  .sort((a, b) => (a.data.fecha_fin ?? 9999) - (b.data.fecha_fin ?? 9999) || a.data.titulo.localeCompare(b.data.titulo));
+const personas = await personalActivo();
+
+// Un grupo por responsable, en el orden del personal; al final, los que faltan por confirmar.
+const grupos = personas
+  .map((per) => ({ persona: per, lista: proyectos.filter((p) => p.data.responsable === per.id) }))
+  .filter((g) => g.lista.length > 0);
+const sinResponsable = proyectos.filter((p) => !personas.some((per) => per.id === p.data.responsable));
+---
+<Base titulo="Proyectos">
+  <Cabecera titulo="Proyectos"><p>Proyectos de investigación vigentes de la Unidad Mérida, agrupados por responsable, según la <a href="/docs/unidad/cedula-identificacion_IE-Unidad-Merida.pdf">cédula de la entidad</a>.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    {proyectos.length === 0 ? (
+      <Vacio texto="Estamos reuniendo la información de los proyectos. Cada proyecto tendrá responsable, participantes, periodo, estado, financiamiento y un resumen." />
+    ) : (
+      <>
+        {grupos.map((g) => (
+          <div class="grupo-proyectos">
+            <h2 class="grupo-proyectos__titulo">Responsable: <a href={`/personal/${g.persona.id}/`}>{g.persona.data.nombre}</a> <span class="suave pequeno">({g.lista.length} {g.lista.length === 1 ? 'proyecto' : 'proyectos'})</span></h2>
+            <div class="rejilla rejilla--3">
+              {g.lista.map((p) => (
+                <article class="tarjeta" id={p.id}>
+                  <span class={p.data.estado === 'concluido' ? 'etiqueta etiqueta--gris' : 'etiqueta'}>{p.data.estado === 'concluido' ? 'Concluido' : 'En curso'}</span>
+                  <h3>{p.data.url ? <a href={p.data.url}>{p.data.titulo}</a> : p.data.titulo}</h3>
+                  <p class="suave pequeno">Responsable: {g.persona.data.nombre}</p>
+                  {p.data.financiamiento && <p class="pequeno">Financiamiento: {p.data.financiamiento}</p>}
+                  {p.data.fecha_fin && <p class="suave pequeno">Termina en {p.data.fecha_fin}</p>}
+                  {p.data.resumen && <p>{p.data.resumen}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+        {sinResponsable.length > 0 && (
+          <div class="grupo-proyectos">
+            <h2 class="grupo-proyectos__titulo">Responsable por confirmar <span class="suave pequeno">({sinResponsable.length} {sinResponsable.length === 1 ? 'proyecto' : 'proyectos'})</span></h2>
+            <div class="rejilla rejilla--3">
+              {sinResponsable.map((p) => (
+                <article class="tarjeta" id={p.id}>
+                  <span class={p.data.estado === 'concluido' ? 'etiqueta etiqueta--gris' : 'etiqueta'}>{p.data.estado === 'concluido' ? 'Concluido' : 'En curso'}</span>
+                  <h3>{p.data.url ? <a href={p.data.url}>{p.data.titulo}</a> : p.data.titulo}</h3>
+                  <p class="suave pequeno">Responsable: <em>por confirmar</em></p>
+                  {p.data.financiamiento && <p class="pequeno">Financiamiento: {p.data.financiamiento}</p>}
+                  {p.data.fecha_fin && <p class="suave pequeno">Termina en {p.data.fecha_fin}</p>}
+                  {p.data.resumen && <p>{p.data.resumen}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </>
+    )}
+  </div></section>
+</Base>
+
+<style>
+  .grupo-proyectos + .grupo-proyectos { margin-top: 2.5rem; }
+  .grupo-proyectos__titulo { font-size: 1.25rem; margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 2px solid var(--naranja-300); }
+</style>

@@ -4,6 +4,7 @@ grado: Dra.
 categoria: investigacion
 nombramiento: ""          # pendiente
 sni: I
+departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
 laboratorio: Laboratorio de Gobernanza de la Biodiversidad (LaGoB)
 lineas_investigacion:
   - Dimensiones sociales de la conservación
@@ -12,17 +13,18 @@ lineas_investigacion:
   - Territorios de Vida
 adscripciones:
   - Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS), Instituto de Ecología, UNAM
-email: ""                 # pendiente
-orcid: ""                 # pendiente
+email: malenaoliva [at] iecologia [dot] unam [dot] mx
+orcid: 0000-0003-2221-1928
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
-  researchgate: ""
+  researchgate: "https://www.researchgate.net/profile/Malena-Oliva"
   scopus_author_id: ""
   web_of_science_researcherid: ""
 sitio_web: ""
 foto: /img/personal/malena-oliva.jpg
 foto_alt: Malena Oliva
-orden: 20
+orden: 10
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

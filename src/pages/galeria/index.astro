@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { leerYaml, fecha } from '../../lib/util';
+const albumes = (leerYaml('galeria.yml')?.albumes ?? []).filter((a: any) => a.titulo);
+---
+<Base titulo="Galería">
+  <Cabecera titulo="Galería" migas={[{ href: '/novedades/', texto: 'Novedades' }]}><p>Fotos de campo, eventos e instalaciones de la Unidad.</p></Cabecera>
+  {albumes.length === 0 ? (
+    <section class="seccion"><div class="contenedor"><Vacio texto="Todavía no hay álbumes. Se agregan en src/data/galeria.yml con sus fotos en public/img/galeria/." /></div></section>
+  ) : albumes.map((a: any) => (
+    <section class="seccion" aria-labelledby={a.id}><div class="contenedor">
+      <div class="seccion__cabeza"><h2 id={a.id}>{a.titulo}</h2><span class="suave pequeno">{fecha(a.fecha)}{a.credito && ` · Fotos: ${a.credito}`}</span></div>
+      {a.descripcion && <p class="texto">{a.descripcion}</p>}
+      <div class="rejilla rejilla--3">
+        {(a.fotos ?? []).map((f: any) => (
+          <figure style="margin: 0">
+            <img src={`/img/galeria/${a.id}/${f.archivo}`} alt={f.pie || a.titulo} loading="lazy" style="border-radius: var(--radio); aspect-ratio: 4/3; object-fit: cover; width: 100%;" />
+            {f.pie && <figcaption class="suave pequeno" style="margin-top: var(--esp-2)">{f.pie}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div></section>
+  ))}
+</Base>

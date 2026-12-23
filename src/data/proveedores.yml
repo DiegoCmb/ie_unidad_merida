@@ -1,0 +1,32 @@
+# Proveedores y contactos para comprar insumos. Cada categoría es una tarjeta.
+# Para agregar un proveedor, copia este bloque dentro de "proveedores:" de su categoría:
+#   - nombre: Nombre de la empresa o persona
+#     vende: Qué ofrece (ej. reactivos, puntas, guantes)
+#     contacto: Nombre de la persona de contacto
+#     telefono: "999 000 0000"
+#     correo: ventas@ejemplo.mx
+#     web: https://ejemplo.mx
+#     direccion: Calle, colonia, Mérida
+#     factura_unam: true         # true si ya ha facturado a la UNAM
+#     notas: Entrega en el campus Ucú; tiempos, mínimos de compra, etc.
+#     recomienda: Nombre de quien lo sugiere
+# Usa solo datos de contacto de negocio (no números personales sin permiso).
+categorias:
+  - titulo: Reactivos y material de laboratorio
+    descripcion: Reactivos, consumibles, plásticos, vidrio, guantes, puntas.
+    proveedores: []
+  - titulo: Equipo y mantenimiento de laboratorio
+    descripcion: Compra, calibración y reparación de equipo.
+    proveedores: []
+  - titulo: Material y equipo de campo
+    descripcion: Trampas, GPS, botas, mallas, contenedores, hieleras.
+    proveedores: []
+  - titulo: Cómputo y papelería
+    descripcion: Equipo de cómputo, consumibles e impresión.
+    proveedores: []
+  - titulo: Transporte y logística
+    descripcion: Renta de vehículos, mensajería y paquetería.
+    proveedores: []
+  - titulo: Servicios y otros
+    descripcion: Alimentos para eventos, imprentas, diseño, herrería, plomería.
+    proveedores: []

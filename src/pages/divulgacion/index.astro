@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { divulgacionOrdenada, autores, TIPOS_DIVULGACION, PUBLICOS, aFecha } from '../../lib/util';
+const materiales = await divulgacionOrdenada();
+const aut = await Promise.all(materiales.map((m) => autores(m.data.autores)));
+---
+<Base titulo="Divulgación" descripcion="Libros, catálogos, sitios web y otros materiales de divulgación del Instituto de Ecología, Unidad Mérida.">
+  <Cabecera titulo="Divulgación"><p>Lo que la Unidad comparte con el público: libros y catálogos, sitios web y ciencia ciudadana, notas en medios, videos y talleres.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    <div class="rejilla rejilla--3">
+      {materiales.map((m, i) => (
+        <article class="tarjeta" id={m.id}>
+          <span class="etiqueta">{TIPOS_DIVULGACION[m.data.tipo] ?? m.data.tipo}</span>
+          <h3>{m.data.enlace ? <a href={m.data.enlace}>{m.data.titulo}</a> : m.data.titulo}</h3>
+          <p class="suave pequeno">
+            {aut[i].map((a, j) => <>{j > 0 && ', '}{a.href ? <a href={a.href} style="position: relative; z-index: 1">{a.nombre}</a> : a.nombre}</>)}
+          </p>
+          {m.data.resumen && <p>{m.data.resumen}</p>}
+          <p class="suave pequeno">
+            {PUBLICOS[m.data.publico] ?? m.data.publico}
+            {m.data.editorial && ` · ${m.data.editorial}`}
+            {m.data.paginas && ` · ${m.data.paginas} págs.`}
+            {m.data.isbn && ` · ISBN ${m.data.isbn}`}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div></section>
+</Base>

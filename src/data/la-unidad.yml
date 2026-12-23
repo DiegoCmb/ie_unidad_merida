@@ -1,0 +1,168 @@
+# Página /la-unidad · documentación general de la Unidad Mérida
+# Fuente principal: Cédula de identificación de entidades UNAM (public/docs/unidad/). Lo marcado como pendiente falta por conseguir.
+fecha_corte: 2026-12-11          # fecha de los datos de comunidad
+sede: Campus Ucú de la ENES Mérida, edificio compartido con el IIMAS (instalaciones propias desde 2023)
+instalaciones: Tres laboratorios, un anfiteatro de decisiones, dos salas para estudiantes y cinco cubículos para personal académico.
+# Cifras destacadas. Personal: según el directorio del sitio. Estudiantes: matrícula de la Cédula 2026
+# (licenciatura 5 H / 13 M; posgrado 4 H / 13 M). El total se calcula sumando hombres + mujeres.
+# Nota: la Cédula reporta 9 académicos (1 H, 8 M) sin desglosar por categoría; aquí se usa el directorio.
+cifras:
+  - etiqueta: Investigadoras e investigadores
+    hombres: 1
+    mujeres: 4
+  - etiqueta: Técnicas y técnicos académicos
+    hombres: 1
+    mujeres: 1
+  - etiqueta: Investigadoras posdoctorales
+    hombres: 0
+    mujeres: 2
+  - etiqueta: Estudiantes de licenciatura
+    hombres: 5
+    mujeres: 13
+  - etiqueta: Estudiantes de posgrado
+    hombres: 4
+    mujeres: 13
+# Otras cifras (sin desglose por sexo)
+cifras_otras:
+  - valor: "9"
+    etiqueta: proyectos de investigación vigentes
+  - valor: "3"
+    etiqueta: laboratorios en el campus Ucú
+# Línea de tiempo (Cédula, antecedentes)
+hitos:
+  - anio: "2016"
+    texto: Inicia el proyecto de un nodo regional del LANCIS en Yucatán.
+  - anio: "2017"
+    texto: Primera infraestructura del LANCIS en el Parque Científico y Tecnológico de Yucatán.
+  - anio: "2018"
+    texto: Llegan el equipamiento del laboratorio nacional y el Laboratorio de Ecología Bacteriana.
+  - anio: "2019"
+    texto: Se incorpora la Dra. Osiris Gaona.
+  - anio: "2022"
+    texto: Se incorporan la Dra. Gabriela Mendoza y el Mtro. Pavel Popoca.
+  - anio: "2023"
+    texto: El CTIC formaliza la Unidad y se inauguran sus instalaciones propias en el campus Ucú.
+  - anio: "2024"
+    texto: Se incorporan las Dras. Malena Oliva y Bertha Hernández.
+  - anio: "2026"
+    texto: Se incorpora el Dr. Diego Carmona.
+# Visión a 15 años (Cédula)
+vision:
+  lema: Ser un referente regional, nacional e internacional en el estudio de los sistemas biológicos, ecológicos y socioambientales tropicales, con énfasis en la península de Yucatán.
+  ejes:
+    - titulo: Referente en el trópico
+      texto: Consolidarnos como referente regional, nacional e internacional en el estudio de los sistemas biológicos, ecológicos y socioambientales tropicales, con especial énfasis en la península de Yucatán.
+    - titulo: Nodo del Instituto de Ecología
+      texto: Ser un nodo estratégico que integre las capacidades científicas, metodológicas y tecnológicas de las sedes del Instituto, con investigación de frontera en biodiversidad, ecología, evolución, conservación, restauración y sistemas socioecológicos.
+    - titulo: Masa crítica y vínculo con la sociedad
+      texto: Crecer en personal académico, técnico y estudiantes, con infraestructura de vanguardia para investigar, formar especialistas y ofrecer servicios científicos, y ser un interlocutor estratégico con comunidades, pueblos indígenas, organizaciones y tomadores de decisiones.
+historia:
+  - El Instituto de Ecología (IE), Unidad Mérida, surgió de un proceso de descentralización y colaboración institucional iniciado en 2016, con la intención de crear un nodo regional del Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS). Después se amplió el alcance a una Unidad del Instituto que incluyera, sin restringirse, al LANCIS.
+  - En 2017 se instaló por primera vez infraestructura del LANCIS en el Parque Científico y Tecnológico de Yucatán (PCTY), y en 2018 llegaron el equipamiento del laboratorio nacional y el Laboratorio de Ecología Bacteriana de la Dra. Luisa Falcón. En 2019 se incorporó la Dra. Osiris Gaona.
+  - El Consejo Técnico de la Investigación Científica (CTIC) aprobó el establecimiento formal de la Unidad, y en 2023 se inauguraron sus instalaciones propias en el campus Ucú de la ENES Mérida, en el edificio que se comparte con el IIMAS.
+  - A finales de 2022 se incorporaron la Dra. Gabriela Mendoza y el Mtro. Pavel Popoca; en 2024, las Dras. Malena Oliva y Bertha Hernández, y en 2026, el Dr. Diego Carmona.
+# Comunidad (Cédula). Personal académico = investigadores con y sin SNI según la cédula.
+comunidad:
+  - grupo: Personal académico
+    mujeres: 8
+    hombres: 1
+  - grupo: Estudiantes de licenciatura
+    mujeres: 13
+    hombres: 5
+  - grupo: Estudiantes de posgrado
+    mujeres: 13
+    hombres: 4
+servicios:
+  - Análisis microbiológico de calidad del agua
+  - Análisis bioinformáticos
+  - Extracción de ácidos nucleicos
+  - Construcción de bibliotecas genómicas
+  - Análisis especializado de narrativas
+  - Metodologías transdisciplinarias para la investigación de sistemas socioambientales
+  - Elaboración de mapas narrativos
+  - Modelos mentales
+  - Manejo de conflictos socioecológicos
+  - Procesos participativos con pueblos indígenas y comunidades locales
+  - Restauración de ecosistemas costeros con enfoque transdisciplinario
+documentos:
+  - titulo: Cédula de identificación de la entidad (UNAM, Campus Yucatán)
+    descripcion: Sede, oferta académica, comunidad, proyectos vigentes, servicios, antecedentes y organigrama.
+    archivo: /docs/unidad/cedula-identificacion_IE-Unidad-Merida.pdf
+  - titulo: Acuerdo de creación de la Unidad Mérida (CTIC)
+    descripcion: Documento histórico de la aprobación formal de la Unidad por el Consejo Técnico de la Investigación Científica.
+    archivo: /docs/unidad/acuerdo-creacion-unidad-merida.pdf     # pendiente
+# --- Para el personal (revisar antes de publicar datos reales: quizá conviene que sea una página con contraseña) ---
+emergencias:
+  - nombre: Emergencias (nacional)
+    telefono: "911"
+  - nombre: Vigilancia del campus Ucú
+    telefono: ""                  # pendiente
+  - nombre: Protección Civil UNAM / brigada interna
+    telefono: ""                  # pendiente
+  - nombre: Servicio médico más cercano
+    telefono: ""                  # pendiente
+proveedores:
+  - servicio: Aires acondicionados (mantenimiento)
+    contacto: ""                  # pendiente
+  - servicio: Mantenimiento eléctrico
+    contacto: ""
+  - servicio: Fumigación
+    contacto: ""
+  - servicio: Garrafones de agua
+    contacto: ""
+mapa_aires:
+  imagen: ""                      # p. ej. /img/unidad/mapa-aires.png (pendiente)
+  nota: Plano del edificio con la ubicación y número de inventario de cada equipo de aire acondicionado.
+
+# Protocolos de la Unidad. archivo: PDF oficial en public/docs/unidad/protocolos/ (vacío = pendiente).
+# pasos: guía rápida PROVISIONAL mientras llega el documento oficial; borrar cuando exista el PDF si se prefiere.
+protocolos:
+  - id: sismo
+    titulo: Sismo
+    archivo: /docs/unidad/protocolos/protocolo-sismo.pdf
+    pasos:
+      - "Mantén la calma y aléjate de ventanas y anaqueles."
+      - "Si puedes salir con seguridad, usa la ruta de evacuación; si no, repliégate en una zona de menor riesgo."
+      - "Reúnete en el punto de encuentro y repórtate con la brigada."
+  - id: huracan
+    titulo: Huracán y tormenta tropical
+    archivo: /docs/unidad/protocolos/protocolo-huracan.pdf
+    pasos:
+      - "Atiende los avisos oficiales de Protección Civil de Yucatán y de la UNAM."
+      - "Antes del cierre: respalda datos, desconecta equipos y asegura muestras y material de campo."
+      - "No acudas a la Unidad hasta que se anuncie la reapertura."
+  - id: incendio
+    titulo: Incendio y evacuación
+    archivo: /docs/unidad/protocolos/protocolo-incendio-evacuacion.pdf
+    pasos:
+      - "Da aviso de inmediato y activa la alarma si la hay."
+      - "Usa el extintor solo si sabes hacerlo y el fuego es pequeño."
+      - "Evacúa sin correr por la ruta señalada y no regreses por tus cosas."
+  - id: laboratorio
+    titulo: Seguridad en laboratorio
+    archivo: /docs/unidad/protocolos/protocolo-laboratorio.pdf
+    pasos:
+      - "Usa bata, lentes y guantes según la actividad."
+      - "Consulta la hoja de seguridad de cada sustancia antes de usarla."
+      - "Reporta derrames, accidentes y fallas de equipo al responsable del laboratorio."
+  - id: campo
+    titulo: Salidas de campo
+    archivo: /docs/unidad/protocolos/protocolo-campo.pdf
+    pasos:
+      - "Registra tu salida: quién va, a dónde, cuándo regresas y un contacto."
+      - "Lleva botiquín, agua, protección solar y un medio de comunicación."
+      - "Tramita a tiempo el seguro y los permisos que correspondan."
+  - id: primeros-auxilios
+    titulo: Primeros auxilios y emergencia médica
+    archivo: /docs/unidad/protocolos/protocolo-primeros-auxilios.pdf
+    pasos:
+      - "Llama al 911 si hay riesgo para la vida."
+      - "Avisa a la brigada interna y localiza el botiquín."
+      - "No muevas a la persona lesionada salvo que haya peligro inmediato."
+  - id: violencia-genero
+    titulo: Atención a la violencia de género
+    archivo: ""
+    enlace: https://www.abogadogeneral.unam.mx/
+    pasos:
+      - "La UNAM tiene un protocolo para la atención de casos de violencia por razones de género."
+      - "Puedes acudir a la Defensoría de los Derechos Universitarios, Igualdad y Atención de la Violencia de Género, o a la persona orientadora de tu entidad."

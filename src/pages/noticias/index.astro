@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Vacio from '../../components/Vacio.astro';
+import { noticiasOrdenadas, fecha, resumir, aFecha } from '../../lib/util';
+const noticias = await noticiasOrdenadas();
+// Agrupadas por año, del más reciente al más antiguo
+const porAnio = new Map<number, typeof noticias>();
+for (const n of noticias) {
+  const a = aFecha(n.data.fecha)?.getUTCFullYear() ?? 0;
+  porAnio.set(a, [...(porAnio.get(a) ?? []), n]);
+}
+const anios = [...porAnio.keys()].sort((a, b) => b - a);
+---
+<Base titulo="Noticias">
+  <Cabecera titulo="Noticias" migas={[{ href: '/novedades/', texto: 'Novedades' }]}><p>Agrupadas por año, de la más reciente a la más antigua.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    {noticias.length === 0 ? <Vacio texto="Todavía no hay noticias publicadas." /> : (
+      <>
+        {anios.length > 1 && <nav class="anios" aria-label="Ir al año"><span class="suave pequeno">Ir a:</span>{anios.map((a) => <a href={`#anio-${a}`}>{a || 'Sin fecha'}</a>)}</nav>}
+        {anios.map((a) => (
+          <section aria-labelledby={`anio-${a}`} class="bloque-anio">
+            <h2 id={`anio-${a}`}>{a || 'Sin fecha'}</h2>
+            <div class="rejilla rejilla--3">
+              {porAnio.get(a)!.map((n) => (
+                <article class="tarjeta">
+                  {n.data.imagen && <img src={n.data.imagen} alt={n.data.imagen_alt ?? ''} loading="lazy" style="border-radius: 4px; aspect-ratio: 3/2; object-fit: cover; width: 100%;" />}
+                  <h3><a href={`/noticias/${n.id}/`}>{n.data.titulo}</a></h3>
+                  <p class="suave pequeno">{fecha(n.data.fecha)}</p>
+                  <p>{n.data.resumen || resumir(n.body)}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </>
+    )}
+  </div></section>
+</Base>
+
+<style>
+  .anios { display: flex; flex-wrap: wrap; gap: var(--esp-3); align-items: center; margin-bottom: var(--esp-5); }
+  .bloque-anio + .bloque-anio { margin-top: var(--esp-7); }
+  .bloque-anio h2 { border-bottom: 2px solid var(--naranja-300); padding-bottom: var(--esp-2); }
+</style>

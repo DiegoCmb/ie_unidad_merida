@@ -1,0 +1,57 @@
+# Destacados de la portada: noticias cortas, fotos de eventos, avisos, opiniones o enlaces.
+# - El PRIMERO de la lista sale grande (ideal con foto). Los siguientes 3 salen en la columna lateral.
+# - imagen: ruta en public/ (opcional). enlace: interno (/…) o externo (https://…), opcional.
+# - hasta: fecha en que deja de mostrarse (opcional). Así no hay que acordarse de borrarlo.
+# - tipo: Noticia | Evento | Aviso | Opinión | Convocatoria | Recurso (texto libre)
+# Para publicar algo nuevo basta con agregarlo ARRIBA de la lista.
+- tipo: Publicación
+  fecha: 2026-12-11
+  titulo: "Catálogo de vegetación de la duna costera de la península de Yucatán"
+  texto: >-
+    Más de 130 especies de la duna costera, con fotografías, nombres comunes, mapas de distribución e
+    información ecológica y de conservación. Encabezado por Gabriela Mendoza-González, con Pavel Popoca
+    entre sus autores. Libro de descarga libre.
+  imagen: /img/divulgacion/catalogo-duna-costera.webp
+  portada: true            # imagen vertical (portada de libro): se muestra completa a un lado
+  imagen_alt: Portada del Catálogo de vegetación de la duna costera de la península de Yucatán, con una duna con vegetación y una flor morada
+  enlace: https://doi.org/10.5281/zenodo.15756437
+  enlace_texto: Descargar el catálogo (PDF)
+- tipo: Publicación
+  fecha: 2026-12-11
+  titulo: "Nuevo catálogo: árboles y otras plantas para uso urbano en la península de Yucatán"
+  texto: >-
+    404 especies evaluadas para banquetas, camellones, parques y jardines: 380 recomendadas y 24 que
+    conviene evitar por raíces invasivas, toxicidad o alergias. Cada ficha trae nombre científico,
+    común y maya, tipo de raíz, tamaño de copa, distancia a construcciones, compatibilidad con cables
+    y viveros donde conseguirla. Datos abiertos para descargar.
+  imagen: /img/divulgacion/plantas-urbanas-yucatan.webp
+  imagen_alt: Portada del catálogo de plantas para uso urbano en la península de Yucatán
+  enlace: https://plantasurbanasyucatan.org/
+  enlace_texto: Explorar el catálogo
+- tipo: Noticia
+  fecha: 2026-12-11
+  titulo: Estrenamos el sitio de la Unidad Mérida
+  texto: Una casa en línea para conocer quiénes somos, qué investigamos en la península de Yucatán y cómo colaborar con nosotros. Está en versión de propuesta y lo seguimos mejorando.
+  imagen: /img/fotos/selva-maya.webp
+  imagen_alt: Vista aérea de la selva maya
+  enlace: /la-unidad/
+  enlace_texto: Conoce la Unidad
+  hasta: 2027-03-31
+- tipo: Convocatoria
+  fecha: 2026-12-11
+  titulo: Buscamos estudiantes
+  texto: Tesis de licenciatura, maestría y doctorado, servicio social y estancias. Mira quién busca estudiantes y escríbele.
+  enlace: /personal/
+  enlace_texto: Ver al personal
+- tipo: Recurso
+  fecha: 2026-12-11
+  titulo: Hoja de ruta para estudiantes
+  texto: Del primer correo al SNII, quién hace qué en tu posgrado y guías breves.
+  enlace: /recursos/mentoria/
+  enlace_texto: Ver la guía
+- tipo: Aviso
+  fecha: 2026-12-11
+  titulo: Apoyo psicológico gratuito
+  texto: La comunidad del IE tiene acceso a ESPORA Psicológica de la UNAM.
+  enlace: /ayuda/
+  enlace_texto: Emergencias y apoyo emocional

@@ -1,0 +1,58 @@
+# Mapa administrativo · se muestra en /recursos/mapa-administrativo
+# PROVISIONAL: estructura, responsables, pasos y plazos de ejemplo. Completar con la administración de la Unidad.
+estructura:
+  raiz:
+    titulo: Dirección del Instituto de Ecología
+    nota: Ciudad Universitaria, CDMX
+  unidad:
+    titulo: Coordinación de la Unidad Mérida
+    responsable: Por definir
+  areas:
+    - id: academica
+      titulo: Personal académico y laboratorios
+      responsable: Responsables de cada laboratorio
+      atiende: [Proyectos de investigación, Estudiantes y tesis, Solicitudes de compra y viaje]
+    - id: administracion
+      titulo: Administración
+      responsable: Por definir
+      atiende: [Viáticos y comprobaciones, Compras y facturas, "Recursos de proyectos (PAPIIT, SECIHTI)"]
+    - id: servicios
+      titulo: Servicios generales y vehículos
+      responsable: Por definir
+      atiende: [Préstamo de vehículos, Salidas de campo, Mantenimiento]
+    - id: computo
+      titulo: Cómputo
+      responsable: Por definir
+      atiende: [Cuentas y correo, Red e impresoras, Sitio web]
+    - id: cu
+      titulo: Oficinas centrales (CU)
+      responsable: Secretaría Administrativa del IE
+      atiende: [Autorizaciones finales, Pagos, Convenios]
+# Cada proceso es una línea de tiempo: cada paso dice quién lo hace (area) y cuándo (plazo)
+procesos:
+  - id: viaticos
+    titulo: Solicitar viáticos
+    duracion: ~3 semanas en total
+    pasos:
+      - { area: academica, accion: "Llena la solicitud con fechas, destino y proyecto que paga", plazo: "Día 0 (≥10 días hábiles antes)" }
+      - { area: administracion, accion: "Revisa suficiencia del proyecto y captura la solicitud", plazo: "Días 1–3" }
+      - { area: cu, accion: "Autoriza y deposita el anticipo", plazo: "Días 4–8" }
+      - { area: academica, accion: "Realiza el viaje y guarda facturas a nombre de la UNAM", plazo: Viaje }
+      - { area: administracion, accion: "Recibe la comprobación de gastos", plazo: "≤5 días hábiles después" }
+  - id: vehiculo
+    titulo: Usar un vehículo para salida de campo
+    duracion: ~1 semana
+    pasos:
+      - { area: academica, accion: "Revisa disponibilidad en el calendario de la Unidad", plazo: "Día 0" }
+      - { area: servicios, accion: "Recibe la solicitud con conductor, ruta y fechas", plazo: "≥5 días hábiles antes" }
+      - { area: unidad, accion: "Autoriza la salida", plazo: "1–2 días" }
+      - { area: servicios, accion: "Entrega el vehículo con bitácora", plazo: Día de salida }
+      - { area: academica, accion: "Devuelve el vehículo con la bitácora llena", plazo: Al regresar }
+  - id: compras
+    titulo: Comprar con recursos de proyecto
+    duracion: 2–4 semanas
+    pasos:
+      - { area: academica, accion: "Pide cotización y verifica que el gasto está permitido", plazo: "Día 0" }
+      - { area: administracion, accion: "Revisa la partida y tramita la orden de compra", plazo: "Días 1–5" }
+      - { area: cu, accion: "Autoriza y paga al proveedor", plazo: "Días 5–15" }
+      - { area: administracion, accion: "Recibe la factura y da de alta el bien (si aplica)", plazo: Al recibir }

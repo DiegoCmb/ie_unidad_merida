@@ -1,0 +1,138 @@
+---
+import Cifras from '../../components/Cifras.astro';
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Pastel from '../../components/Pastel.astro';
+import { leerYaml, existeEnPublic, fecha } from '../../lib/util';
+const u = leerYaml('unidad.yml');
+const l = leerYaml('la-unidad.yml');
+const d = u.direccion;
+const M = l.comunidad.reduce((s: number, g: any) => s + g.mujeres, 0);
+const H = l.comunidad.reduce((s: number, g: any) => s + g.hombres, 0);
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Instituto de Ecología UNAM Unidad Mérida, Ucú, Yucatán')}`;
+const tel = `tel:${u.telefono.replace(/[^+\d]/g, '')},${u.extension}`;
+---
+<Base titulo="La Unidad" descripcion="Historia, datos de contacto, comunidad y documentos del Instituto de Ecología, Unidad Mérida, UNAM.">
+  <Cabecera titulo="La Unidad"><p>Quiénes somos, hacia dónde vamos, cómo llegamos aquí y quiénes formamos la comunidad de la Unidad Mérida.</p></Cabecera>
+
+  <section class="seccion" aria-labelledby="comunidad-t"><div class="contenedor">
+    <Cifras />
+  </div></section>
+
+  <section class="seccion seccion--blanca" id="vision" aria-labelledby="vision-t"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="vision-t">Hacia dónde vamos</h2><span class="suave pequeno">Visión a 15 años</span></div>
+    <p class="vision__lema">{l.vision.lema}</p>
+    <div class="rejilla rejilla--3">
+      {l.vision.ejes.map((e: any, i: number) => (
+        <section class="tarjeta eje" aria-labelledby={`eje-${i}`}>
+          <span class="eje__num" aria-hidden="true">{i + 1}</span>
+          <h3 id={`eje-${i}`}>{e.titulo}</h3>
+          <p>{e.texto}</p>
+        </section>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="seccion" aria-labelledby="contacto"><div class="contenedor">
+    <div class="rejilla">
+      <section class="tarjeta" aria-labelledby="contacto">
+        <h2 id="contacto" style="font-size: var(--texto-lg); margin: 0">Dirección y teléfono oficiales</h2>
+        <address style="font-style: normal">
+          <strong>{u.nombre}</strong><br />{d.calle}<br />C.P. {d.cp}, {d.municipio}, {d.estado}, {d.pais}
+        </address>
+        <p>Tel. <a href={tel}>{u.telefono}</a>, ext. {u.extension}</p>
+        <p><a href={mapa}>Ver en Google Maps</a> · <a href={u.sitio_ie}>Sitio del Instituto de Ecología</a></p>
+      </section>
+      <section class="tarjeta" aria-labelledby="sede">
+        <h2 id="sede" style="font-size: var(--texto-lg); margin: 0">Sede e instalaciones</h2>
+        <p>{l.sede}.</p>
+        <p>{l.instalaciones}</p>
+      </section>
+    </div>
+  </div></section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="historia"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="historia">Historia</h2></div>
+    <ol class="linea-tiempo hitos">
+      {l.hitos.map((h: any) => <li class="area--academica"><span class="lt__plazo">{h.anio}</span><span class="lt__accion">{h.texto}</span></li>)}
+    </ol>
+    <details class="historia__mas">
+      <summary>Leer la historia completa</summary>
+      <div class="prosa">{l.historia.map((p: string) => <p>{p}</p>)}</div>
+    </details>
+  </div></section>
+
+  <section class="seccion" aria-labelledby="comunidad"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="comunidad">Comunidad</h2><span class="suave pequeno">Datos de la cédula de la entidad</span></div>
+    <div class="comunidad">
+      <Pastel titulo="Mujeres y hombres en la Unidad (personal académico y estudiantes)" datos={[
+        { etiqueta: 'Mujeres', valor: M, color: 'var(--naranja-700)' },
+        { etiqueta: 'Hombres', valor: H, color: 'var(--teal-ie)' },
+      ]} />
+      <table class="tabla">
+        <caption class="suave pequeno" style="text-align: left; caption-side: bottom; padding-top: var(--esp-2)">Personal académico incluye investigadores, técnicos académicos y posdoctorantes.</caption>
+        <thead><tr><th scope="col">Grupo</th><th scope="col">Mujeres</th><th scope="col">Hombres</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          {l.comunidad.map((g: any) => <tr><th scope="row">{g.grupo}</th><td>{g.mujeres}</td><td>{g.hombres}</td><td>{g.mujeres + g.hombres}</td></tr>)}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>{M}</td><td>{H}</td><td>{M + H}</td></tr></tfoot>
+      </table>
+    </div>
+  </div></section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="servicios"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="servicios">Servicios que ofrecemos</h2></div>
+    <ul class="lista-lineas">{l.servicios.map((s: string) => <li>{s}</li>)}</ul>
+  </div></section>
+
+  <section class="seccion" aria-labelledby="documentos"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="documentos">Documentos</h2></div>
+    <ul class="recursos">
+      {l.documentos.map((x: any) => (
+        <li>
+          <strong>{existeEnPublic(x.archivo) ? <a href={x.archivo}>{x.titulo}</a> : x.titulo}</strong>
+          {!existeEnPublic(x.archivo) && <span class="etiqueta etiqueta--gris" style="margin-left: var(--esp-2)">Pendiente</span>}
+          <p>{x.descripcion}</p>
+          {existeEnPublic(x.archivo) && <p class="pequeno"><a href={x.archivo} download>Descargar (PDF)</a></p>}
+        </li>
+      ))}
+    </ul>
+  </div></section>
+
+  <section class="seccion" aria-labelledby="protocolos"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="protocolos">Protocolos de seguridad</h2><a href="/ayuda/">Emergencias y apoyo emocional</a></div>
+    <p class="aviso">Guías rápidas <strong>provisionales</strong>: cada protocolo tendrá su documento oficial descargable. Mientras tanto, sigue siempre las indicaciones de la brigada interna y de Protección Civil.</p>
+    <div class="rejilla rejilla--3" style="margin-top: var(--esp-5)">
+      {(l.protocolos ?? []).map((x: any) => (
+        <section class="tarjeta" id={`protocolo-${x.id}`}>
+          <h3>{x.titulo}</h3>
+          <ol class="pequeno" style="padding-left: 1.2rem; margin: 0">{x.pasos.map((p: string) => <li>{p}</li>)}</ol>
+          {x.archivo && existeEnPublic(x.archivo)
+            ? <p class="pequeno"><a href={x.archivo} download>Descargar protocolo (PDF)</a></p>
+            : x.enlace ? <p class="pequeno"><a href={x.enlace}>Más información</a></p>
+            : <span class="etiqueta etiqueta--gris">Documento oficial pendiente</span>}
+        </section>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="personal-interno"><div class="contenedor">
+    <div class="seccion__cabeza"><h2 id="personal-interno">Para el personal de la Unidad</h2></div>
+    <div class="rejilla rejilla--3">
+      <section class="tarjeta" aria-labelledby="emerg">
+        <h3 id="emerg">Teléfonos de emergencia</h3>
+        <ul class="lista-simple">{l.emergencias.map((e: any) => <li>{e.nombre}: {e.telefono ? <a href={`tel:${e.telefono}`}><strong>{e.telefono}</strong></a> : <span class="suave">pendiente</span>}</li>)}</ul>
+      </section>
+      <section class="tarjeta" aria-labelledby="prov">
+        <h3 id="prov">Prestadores de servicio</h3>
+        <ul class="lista-simple">{l.proveedores.map((p: any) => <li>{p.servicio}: {p.contacto || <span class="suave">pendiente</span>}</li>)}</ul>
+      </section>
+      <section class="tarjeta" aria-labelledby="aires">
+        <h3 id="aires">Mapa de aires acondicionados</h3>
+        {l.mapa_aires.imagen && existeEnPublic(l.mapa_aires.imagen) ? <a href={l.mapa_aires.imagen}><img src={l.mapa_aires.imagen} alt="Plano con la ubicación de los aires acondicionados" /></a> : <p class="suave">Plano pendiente.</p>}
+        <p class="pequeno">{l.mapa_aires.nota}</p>
+      </section>
+    </div>
+    <div class="aviso" style="margin-top: var(--esp-6)"><p>Contenido provisional. Antes de publicar teléfonos internos y proveedores conviene decidir si esta parte va en una página con contraseña.</p></div>
+  </div></section>
+</Base>

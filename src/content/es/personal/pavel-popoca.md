@@ -4,7 +4,8 @@ grado: M. en C.           # verificar
 categoria: tecnico-academico
 nombramiento: Técnico Académico Titular de Tiempo Completo
 sni: ""                   # pendiente
-laboratorio: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
+departamento: Laboratorio Nacional de Ciencias de la Sostenibilidad (LANCIS)
+laboratorio: ""                # pertenece al LANCIS (departamento); sin laboratorio propio
 lineas_investigacion:
   - Geomática y Sistemas de Información Geográfica
   - Modelado del territorio para el desarrollo sostenible
@@ -17,13 +18,14 @@ email: pepopoca [at] iecologia [dot] unam [dot] mx
 orcid: ""                 # pendiente
 perfiles_academicos:      # URL completa de cada perfil; "" si no tiene
   google_scholar: ""
-  researchgate: ""
+  researchgate: "https://www.researchgate.net/profile/Pavel-Popoca-Cruz"
   scopus_author_id: ""
   web_of_science_researcherid: ""
 sitio_web: ""
 foto: /img/personal/pavel-popoca.jpg
 foto_alt: Pavel Popoca
-orden: 40
+orden: 30
+estudiantes: buscando         # buscando | aceptando | sin-lugar (confirmado por Diego, dic 2026)
 activo: true
 ---
 

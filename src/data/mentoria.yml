@@ -1,0 +1,215 @@
+# Mentoría: hoja de ruta de la carrera académica y guías breves para estudiantes.
+# BORRADOR para revisión de Diego. Verificar cada dato con la fuente citada antes de publicar oficialmente.
+# accesorio: ninguno | sobre | lupa | libro | birrete | maleta | medalla | lentes | cafe | mapa
+# brote: 1, 2 o 3 hojas (la semillita crece a lo largo de la ruta)
+# gesto: feliz | pensando | sorpresa | cansado
+
+intro: >-
+  Nadie nace sabiendo cómo funciona un posgrado. Aquí juntamos lo que nos hubiera gustado
+  que alguien nos contara: quién hace qué, quién paga qué y qué sigue después. Sin
+  tecnicismos (o casi).
+
+ruta:
+  - id: explorar
+    etapa: "Antes de entrar"
+    titulo: "Explora y elige laboratorio"
+    accesorio: lupa
+    brote: 1
+    gesto: pensando
+    texto: >-
+      Lee artículos recientes del grupo, ve a sus seminarios y escríbele a quien te
+      interese. Pregunta a estudiantes actuales cómo es el día a día: es la mejor
+      reseña que vas a conseguir.
+    chiste: "Tip: «me apasiona la ecología» no es un proyecto. Todavía."
+  - id: correo
+    etapa: "Antes de entrar"
+    titulo: "Escribe un buen correo"
+    accesorio: sobre
+    brote: 1
+    gesto: feliz
+    texto: >-
+      Corto, específico y con un CV adjunto. Abajo tienes una guía y una plantilla.
+    enlace: "#guia-correo"
+  - id: ingreso
+    etapa: "Ingreso"
+    titulo: "Entra al posgrado con un proyecto de tesis"
+    accesorio: libro
+    brote: 1
+    gesto: sorpresa
+    texto: >-
+      Cada programa tiene su convocatoria y su examen o entrevista. Normalmente necesitas
+      un anteproyecto y la carta de aceptación de quien será tu tutor o tutora. Al
+      ingresar, el comité académico del programa te asigna tutor principal y comité tutor.
+    fuentes: [lgfp]
+  - id: beca
+    etapa: "¿Y quién paga?"
+    titulo: "La beca de posgrado"
+    accesorio: cafe
+    brote: 1
+    gesto: feliz
+    texto: >-
+      Si tu programa está en el Sistema Nacional de Posgrados (SNP), puedes pedir la Beca
+      Nacional de Posgrado de la SECIHTI (antes CONAHCYT). La solicitas tú, en la
+      plataforma Rizoma, con tu Perfil Único (lo que antes se llamaba CVU) al día. Si te la
+      dan, firmas un convenio de asignación y recibes un pago mensual. La UNAM no te paga
+      el posgrado como salario: la beca es un apoyo para que te dediques a estudiar.
+    chiste: "Diciembre y enero se pagan… con calma. Ahorra un poquito."
+    fuentes: [secihti-becas]
+  - id: roles
+    etapa: "Durante el posgrado"
+    titulo: "Cada quien su papel"
+    accesorio: mapa
+    brote: 2
+    gesto: pensando
+    texto: >-
+      Cuatro actores, cuatro responsabilidades. Mira el cuadro de abajo: saber a quién
+      acudir ahorra semanas.
+    enlace: "#roles"
+  - id: doctorado
+    etapa: "Doctorado"
+    titulo: "Candidatura, artículos y examen de grado"
+    accesorio: lentes
+    brote: 2
+    gesto: cansado
+    texto: >-
+      En el doctorado, el comité tutor decide cuándo estás lista o listo para el examen de
+      candidatura y propone el jurado. Publicar durante el doctorado ayuda muchísimo para
+      lo que sigue. Para presentar el examen de grado necesitas al menos cuatro votos
+      aprobatorios del jurado.
+    chiste: "Es normal que a la mitad del doctorado todo parezca imposible. Spoiler: no lo es."
+    fuentes: [lgfp]
+  - id: posdoc
+    etapa: "Después del doctorado"
+    titulo: "El posdoctorado"
+    accesorio: maleta
+    brote: 2
+    gesto: feliz
+    texto: >-
+      Una estancia de uno o dos años para ganar independencia. En el programa de becas
+      posdoctorales de la UNAM, el proyecto debe ser distinto al de tu tesis, con un
+      asesor distinto y en una entidad distinta a donde hiciste el doctorado. Busca un
+      grupo que te enseñe algo nuevo (método, sistema de estudio, país).
+    chiste: "Cambiar de aires también cuenta como experimento."
+    fuentes: [posdoc-unam]
+  - id: snii
+    etapa: "Reconocimiento"
+    titulo: "Llegar al SNII"
+    accesorio: medalla
+    brote: 3
+    gesto: feliz
+    texto: >-
+      El Sistema Nacional de Investigadoras e Investigadores (antes SNI) reconoce tu
+      trayectoria. Con el doctorado puedes solicitar la categoría de Candidata o Candidato
+      (dura 4 años y se obtiene una sola vez); después vienen los niveles 1, 2 y 3 (5 años
+      cada uno) y, al final, la distinción de Emérito. La solicitud también se hace con tu
+      Perfil Único en Rizoma, en la convocatoria anual.
+    fuentes: [snii-reglamento]
+  - id: plaza
+    etapa: "Y luego…"
+    titulo: "Una plaza académica"
+    accesorio: birrete
+    brote: 3
+    gesto: sorpresa
+    texto: >-
+      En la UNAM las plazas de investigación y de técnico académico se abren por concurso.
+      No hay un solo camino: hay quien llega por un posdoc, por un proyecto o por una
+      estancia. Lo que más pesa es una línea de investigación propia y clara.
+    chiste: "Nadie tiene la ruta completa en la cabeza. Por eso hicimos este mapa."
+
+roles:
+  - quien: "Tú (estudiante)"
+    color: "#F9B26B"
+    accesorio: libro
+    puntos:
+      - "Acuerdas con tu tutor o tutora tu plan individual de actividades."
+      - "Avanzas en tu proyecto y entregas tu informe cada semestre."
+      - "Si tienes beca, cumples el convenio que firmaste con la SECIHTI."
+      - "Avisas a tiempo cuando algo no va bien: es tu derecho pedir ayuda."
+  - quien: "Tutor o tutora principal"
+    color: "#FDE3C4"
+    accesorio: lentes
+    puntos:
+      - "Establece contigo el plan de trabajo y dirige tu tesis."
+      - "Se reúne contigo al menos cuatro veces por semestre."
+      - "Da una opinión razonada de tu avance cada semestre."
+  - quien: "Comité tutor"
+    color: "#CFE3CD"
+    accesorio: lupa
+    puntos:
+      - "Aprueba tu plan de trabajo y evalúa tu avance cada semestre, en colegiado."
+      - "Se reúne contigo al menos una vez por semestre y te asesora."
+      - "En doctorado, decide cuándo vas a candidatura y propone jurados."
+  - quien: "El posgrado (comité académico)"
+    color: "#DCEFF7"
+    accesorio: mapa
+    puntos:
+      - "Decide ingreso, permanencia y egreso."
+      - "Asigna tutor principal y comité tutor, y resuelve cambios."
+      - "Nombra jurados y atiende, en primera instancia, conflictos entre tutores y estudiantes."
+
+guias:
+  - id: guia-correo
+    titulo: "Cómo escribirle a un posible tutor o tutora"
+    accesorio: sobre
+    pasos:
+      - "Asunto claro: «Interés en doctorado: urbanización y plantas» le gana a «Hola»."
+      - "Primer párrafo: quién eres y qué estudiaste, en dos líneas."
+      - "Segundo párrafo: qué trabajo suyo leíste y qué te interesó (sé concreto, nombra el artículo)."
+      - "Tercer párrafo: qué te gustaría hacer y para qué convocatoria."
+      - "Adjunta CV de una página y, si tienes, tu tesis o un artículo."
+      - "Si no responde en dos semanas, un recordatorio amable está bien. Dos, ya no."
+    plantilla: |-
+      Asunto: Interés en el doctorado en [programa] – [tema]
+
+      Estimada Dra. / Estimado Dr. [Apellido]:
+
+      Soy [nombre], egresada/o de [licenciatura/maestría] en [institución], donde trabajé en [tema en una línea].
+
+      Leí su artículo «[título]» y me interesó especialmente [algo concreto]. Me gustaría desarrollar en su laboratorio un proyecto sobre [idea breve] y aplicar a la convocatoria de [programa] de [semestre].
+
+      Adjunto mi CV. ¿Tendría disponibilidad para una breve llamada en las próximas semanas?
+
+      Saludos cordiales,
+      [nombre] · [correo] · [ORCID, si tienes]
+  - id: guia-cvu
+    titulo: "Cómo armar tu Perfil Único (antes CVU)"
+    accesorio: libro
+    pasos:
+      - "Entra a Rizoma de la SECIHTI y crea tu cuenta con tu CURP."
+      - "Llena formación académica, experiencia, idiomas y producción (artículos, congresos, tesis)."
+      - "Ten a la mano los PDF de tus títulos y constancias: te los pedirán para becas."
+      - "Saca tu ORCID y enlázalo: te ahorra capturar publicaciones."
+      - "Actualízalo cada semestre. Tu yo del futuro (el del SNII) te lo va a agradecer."
+    fuentes: [secihti-becas]
+  - id: guia-laboratorio
+    titulo: "Cómo escoger laboratorio"
+    accesorio: lupa
+    pasos:
+      - "El tema importa, pero la persona que te dirige importa igual o más."
+      - "Pregunta: ¿cada cuánto se reúnen?, ¿cuánto tardan en graduarse?, ¿publican sus estudiantes?"
+      - "Habla con dos o tres estudiantes actuales o recientes, sin el tutor presente."
+      - "Revisa que haya recursos para tu proyecto (campo, equipo, financiamiento)."
+      - "Confía en tu intuición sobre el ambiente: vas a pasar ahí varios años."
+  - id: guia-carrera
+    titulo: "Cómo es la carrera académica"
+    accesorio: mapa
+    pasos:
+      - "Licenciatura → maestría → doctorado → uno o más posdocs → plaza. Los tiempos varían mucho y está bien."
+      - "Hay más caminos que la investigación: técnico académico, gestión, divulgación, consultoría, gobierno, ONG."
+      - "Publicar, dar clases, formar estudiantes y conseguir financiamiento son las piezas que se evalúan."
+      - "La red de colegas que construyes en el camino vale tanto como el currículum."
+      - "Cuida tu salud mental. Pedir ayuda es parte del oficio, no una falla."
+
+fuentes:
+  lgfp:
+    nombre: "Lineamientos Generales para el Funcionamiento del Posgrado, UNAM (modificación de mayo de 2024)"
+    url: "https://historiarte.esteticas.unam.mx/sites/default/files/2025-04/LGFP2024.pdf"
+  secihti-becas:
+    nombre: "SECIHTI, Convocatoria de Becas Nacionales para Estudios de Posgrado 2026"
+    url: "https://secihti.mx/wp-content/uploads/2026/02/CBNP_2026-20260703T190250.pdf"
+  posdoc-unam:
+    nombre: "Programa de Becas Posdoctorales en la UNAM 2026 (resumen de requisitos, IE)"
+    url: "https://www.ecologia.unam.mx/web2/images/sacademica/trabajo/RESUMEN_DOCTOS_PROG_BECAS_POSDOC_UNAM_2026.pdf"
+  snii-reglamento:
+    nombre: "Reglamento del Sistema Nacional de Investigadoras e Investigadores (febrero de 2025)"
+    url: "https://pagina.fciencias.unam.mx/sites/default/files/2025-03/Reglamento_del_SNII_compressed.pdf"

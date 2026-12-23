@@ -1,0 +1,113 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { leerYaml } from '../lib/util';
+
+interface Props { titulo?: string; descripcion?: string }
+const { titulo, descripcion = 'Instituto de Ecología, Unidad Mérida, UNAM: quiénes somos, qué investigamos, novedades, proyectos, divulgación y recursos.' } = Astro.props;
+const unidad = leerYaml('unidad.yml');
+const d = unidad.direccion;
+const tituloCompleto = titulo ? `${titulo} · IE Unidad Mérida, UNAM` : 'Instituto de Ecología, Unidad Mérida · UNAM';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ruta = Astro.url.pathname.slice(base.length) || '/';
+const activo = (prefijos: string[]) => prefijos.some((p) => ruta.startsWith(p)) ? 'page' : undefined;
+const anio = new Date().getFullYear();
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Instituto de Ecología UNAM Unidad Mérida, Ucú, Yucatán')}`;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tituloCompleto}</title>
+  <meta name="description" content={descripcion} />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content={tituloCompleto} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:image" content="/favicon/icon-512.png" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="/" aria-label="Inicio · Instituto de Ecología, Unidad Mérida, UNAM">
+        <img class="marca__escudo" src="/img/institucional/escudo-unam.svg" alt="Escudo de la UNAM" width="50" height="56" />
+        <span class="marca__linea" aria-hidden="true"></span>
+        <img class="marca__isotipo" src="/img/institucional/ie-isotipo-color.png" srcset="/img/institucional/ie-isotipo-color.png 1x, /img/institucional/ie-isotipo-color@2x.png 2x" alt="Isotipo del Instituto de Ecología" width="47" height="56" />
+        <span class="marca__texto">
+          <strong>Instituto de Ecología</strong>
+          <span>Unidad Mérida · UNAM</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="/la-unidad/" aria-current={activo(['/la-unidad'])}>La Unidad</a></li>
+          <li><a href="/personal/" aria-current={activo(['/personal'])}>Personal</a></li>
+          <li class="menu__grupo">
+            <a href="/novedades/" aria-current={activo(['/novedades', '/noticias', '/eventos', '/convocatorias', '/galeria'])}>Novedades</a>
+            <ul class="menu__sub">
+              <li><a href="/noticias/">Noticias</a></li>
+              <li><a href="/eventos/">Eventos</a></li>
+              <li><a href="/convocatorias/">Convocatorias</a></li>
+              <li><a href="/galeria/">Galería</a></li>
+            </ul>
+          </li>
+          <li><a href="/proyectos/" aria-current={activo(['/proyectos'])}>Proyectos</a></li>
+          <li><a href="/divulgacion/" aria-current={activo(['/divulgacion'])}>Divulgación</a></li>
+          <li><a href="/posgrados/" aria-current={activo(['/posgrados'])}>Posgrados</a></li>
+          <li class="menu__grupo">
+            <a href="/recursos/" aria-current={activo(['/recursos'])}>Recursos</a>
+            <ul class="menu__sub">
+              <li><a href="/recursos-administrativos/">Administrativos</a></li>
+              <li><a href="/recursos-ciencia/">Para la ciencia</a></li>
+              <li><a href="/recursos/financiamiento/">Financiamiento</a></li>
+              <li><a href="/recursos/mapa-administrativo/">Mapa administrativo</a></li>
+              <li><a href="/recursos/mentoria/">Mentoría para estudiantes</a></li>
+              <li><a href="/recursos/enlaces/">Links de interés</a></li>
+              <li><a href="/recursos/proveedores/">Proveedores y compras</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <slot />
+  </main>
+
+  <a class="boton-ayuda" href="/ayuda/"><svg class="boton-ayuda__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.5 1.2 4.4 2.5h2C13.9 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/><path d="M12 9.5v6M9 12.5h6" stroke="#FFD95A" stroke-width="2.2" stroke-linecap="round"/></svg>Emergencias y apoyo emocional</a>
+
+  <footer class="pie">
+    <div class="contenedor pie__rejilla">
+      <div class="pie__logos">
+        <img src="/img/institucional/escudo-unam-blanco.svg" alt="Escudo de la UNAM" width="64" height="72" />
+        <img src="/img/institucional/ie-logo-blanco.png" srcset="/img/institucional/ie-logo-blanco.png 1x, /img/institucional/ie-logo-blanco@2x.png 2x" alt="Logo del Instituto de Ecología, UNAM" width="68" height="72" />
+      </div>
+      <address class="pie__direccion">
+        <strong>{unidad.nombre}</strong><br />
+        {d.calle}<br />
+        C.P. {d.cp}, {d.municipio}, {d.estado}, {d.pais}<br />
+        Tel. {unidad.telefono}, ext. {unidad.extension}<br />
+        <a href={mapa}>Ver en Google Maps</a>
+      </address>
+      <ul class="pie__enlaces">
+        <li><a href="/la-unidad/">La Unidad</a></li>
+        <li><a href="https://www.unam.mx/">UNAM</a></li>
+        <li><a href="https://www.ecologia.unam.mx/">Instituto de Ecología</a></li>
+        <li><a href="/recursos/">Recursos</a></li>
+        <li><a href="/divulgacion/">Divulgación</a></li>
+        <li><a href="/ayuda/"><strong>Emergencias y apoyo emocional</strong></a></li>
+      </ul>
+    </div>
+    <div class="contenedor pie__legal">
+      <p>Hecho en México, Universidad Nacional Autónoma de México (UNAM), todos los derechos reservados {anio}. Esta página puede ser reproducida con fines no lucrativos, siempre y cuando no se mutile, se cite la fuente completa y su dirección electrónica. De otra forma, requiere permiso previo por escrito de la institución.</p>
+      <p>Sitio del Instituto de Ecología, Unidad Mérida. <strong>Versión de propuesta</strong>: contenidos en revisión.</p>
+    </div>
+  </footer>
+</body>
+</html>

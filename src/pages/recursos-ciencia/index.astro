@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { leerYaml, existeEnPublic } from '../../lib/util';
+const r = leerYaml('recursos-ciencia.yml');
+const enlace = (i: any) => i.url || (existeEnPublic(i.archivo) ? i.archivo : '');
+---
+<Base titulo="Recursos para la ciencia">
+  <Cabecera titulo="Recursos para la ciencia" migas={[{ href: '/recursos/', texto: 'Recursos' }]}><p>Materiales y apoyos para quien hace ciencia: estudiantes, técnicos, investigadores y visitantes.</p></Cabecera>
+  <section class="seccion"><div class="contenedor">
+    <div class="rejilla">
+      {(r.categorias ?? []).map((c: any) => (
+        <section class="tarjeta" aria-labelledby={c.id} style="gap: var(--esp-3)">
+          <h2 id={c.id} style="font-size: var(--texto-lg); margin: 0">{c.titulo}</h2>
+          {(c.items ?? []).length === 0 ? <p class="suave">Próximamente.</p> : (
+            <ul style="margin: 0; padding-left: 1.2em">
+              {c.items.map((i: any) => <li>{enlace(i) ? <a href={enlace(i)}>{i.titulo}</a> : i.titulo}{i.descripcion && <span class="suave"> · {i.descripcion}</span>}</li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+  </div></section>
+</Base>

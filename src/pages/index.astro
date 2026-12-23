@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaPersona from '../components/TarjetaPersona.astro';
+import FiguraRelleno from '../components/FiguraRelleno.astro';
+import Nervadura from '../components/Nervadura.astro';
+import { getCollection } from 'astro:content';
+import { leerYaml, personalActivo, noticiasOrdenadas, eventosSeparados, convocatoriasSeparadas, divulgacionOrdenada, fecha, resumir, TIPOS_DIVULGACION, autores } from '../lib/util';
+
+const personal = await personalActivo();
+const fotos = leerYaml('fotos.yml') ?? [];
+const lu = leerYaml('la-unidad.yml');
+const proyectos = (await getCollection('proyectos')).filter((p) => p.data.titulo).sort((a, b) => (b.data.fecha_fin ?? 0) - (a.data.fecha_fin ?? 0)).slice(0, 3);
+const noticias = await noticiasOrdenadas();
+const destacadas = [...noticias.filter((n) => n.data.destacada), ...noticias.filter((n) => !n.data.destacada)].slice(0, 3);
+const { proximos } = await eventosSeparados();
+const { abiertas } = await convocatoriasSeparadas();
+const hayNovedades = destacadas.length + proximos.length + abiertas.length > 0;
+const divulgacion = (await divulgacionOrdenada()).slice(0, 3);
+const autoresDiv = await Promise.all(divulgacion.map((d) => autores(d.data.autores)));
+
+// Temas: líneas de investigación más representativas del personal
+const temas = [...new Set(personal.flatMap((p) => (p.data.lineas_investigacion ?? []).slice(0, 1)))];
+import Destacados from '../components/Destacados.astro';
+import Cifras from '../components/Cifras.astro';
+---
+<Base>
+  <section class="hero">
+    <Nervadura clase="hero__hoja" />
+    <div class="contenedor hero__grid">
+      <div>
+        <h1>Instituto de Ecología <span>Unidad Mérida · UNAM</span></h1>
+        <p class="hero__lema">Estudiamos la biodiversidad, las ciudades, las costas y los socioecosistemas de la península de Yucatán, y compartimos lo que aprendemos.</p>
+        <div class="hero__acciones">
+          <a class="boton" href="#personal">Conoce al personal</a>
+          <a class="boton boton--sec" href="/divulgacion/">Divulgación</a>
+        </div>
+      </div>
+      <aside class="hero__temas" aria-labelledby="temas-titulo">
+        <h2 id="temas-titulo">Algunos temas que trabajamos</h2>
+        <ul>{temas.map((t) => <li>{t}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <Destacados />
+
+
+  <section class="seccion seccion--fotos" aria-label="Nuestro territorio">
+    <div class="contenedor fotos">
+      {fotos.map((f: any) => (
+        <figure class="foto">
+          <img src={f.archivo} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" decoding="async" />
+          <figcaption>{f.pie} · <span class="suave">Foto: <a href={f.fuente}>{f.autor}</a>, <a href={f.licencia_url}>{f.licencia}</a></span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="vision-t">
+    <div class="contenedor vision-portada">
+      <div>
+        <h2 id="vision-t">Hacia dónde vamos</h2>
+        <p class="vision__lema">{lu.vision.lema}</p>
+        <a class="ver-todo" href="/la-unidad/#vision">Nuestra visión a 15 años</a>
+      </div>
+      <ol class="vision__ejes">{lu.vision.ejes.map((e: any) => <li><strong>{e.titulo}.</strong> {e.texto.split(', con')[0].split(', que')[0]}.</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="comunidad-t">
+    <div class="contenedor"><Cifras /></div>
+  </section>
+
+  <section class="seccion" id="personal" aria-labelledby="personal-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="personal-titulo">Personal</h2>
+        <a class="ver-todo" href="/personal/">Ver directorio</a>
+      </div>
+      <div class="rejilla rejilla--3">
+        {personal.map((p) => <TarjetaPersona persona={p} />)}<FiguraRelleno total={personal.length} />
+      </div>
+    </div>
+  </section>
+
+
+  <section class="seccion" aria-labelledby="proyectos-t">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="proyectos-t">Proyectos vigentes</h2>
+        <a class="ver-todo" href="/proyectos/">Ver todos los proyectos</a>
+      </div>
+      <div class="rejilla rejilla--3">
+        {proyectos.map((p) => (
+          <article class="tarjeta">
+            <span class="etiqueta">Hasta {p.data.fecha_fin}</span>
+            <h3><a href={`/proyectos/#${p.id}`}>{p.data.titulo}</a></h3>
+            {p.data.financiamiento && <p class="suave pequeno">{p.data.financiamiento}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {hayNovedades && (
+    <section class="seccion seccion--blanca" aria-labelledby="novedades-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabeza">
+          <h2 id="novedades-titulo">Novedades</h2>
+          <a class="ver-todo" href="/novedades/">Ver todas</a>
+        </div>
+        <div class="rejilla rejilla--3">
+          {destacadas.map((n) => (
+            <article class="tarjeta">
+              <span class="etiqueta">Noticia</span>
+              <h3><a href={`/noticias/${n.id}/`}>{n.data.titulo}</a></h3>
+              <p class="suave pequeno">{fecha(n.data.fecha)}</p>
+              <p>{n.data.resumen || resumir(n.body)}</p>
+            </article>
+          ))}
+          {proximos.slice(0, 3).map((e) => (
+            <article class="tarjeta">
+              <span class="etiqueta">Evento</span>
+              <h3><a href="/eventos/">{e.data.titulo}</a></h3>
+              <p class="suave pequeno">{fecha(e.data.fecha_inicio)}{e.data.lugar && ` · ${e.data.lugar}`}</p>
+            </article>
+          ))}
+          {abiertas.slice(0, 3).map((c) => (
+            <article class="tarjeta">
+              <span class="etiqueta">Convocatoria abierta</span>
+              <h3><a href="/convocatorias/">{c.data.titulo}</a></h3>
+              <p class="suave pequeno">Cierra el {fecha(c.data.fecha_cierre)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {divulgacion.length > 0 && (
+    <section class="seccion" aria-labelledby="divulgacion-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabeza">
+          <h2 id="divulgacion-titulo">Divulgación</h2>
+          <a class="ver-todo" href="/divulgacion/">Ver todos los materiales</a>
+        </div>
+        <div class="rejilla rejilla--3">
+          {divulgacion.map((d, i) => (
+            <article class="tarjeta">
+              <span class="etiqueta">{TIPOS_DIVULGACION[d.data.tipo] ?? d.data.tipo}</span>
+              <h3><a href={d.data.enlace || `/divulgacion/#${d.id}`}>{d.data.titulo}</a></h3>
+              <p class="suave pequeno">{autoresDiv[i].slice(0, 3).map((a) => a.nombre).join(', ')}{autoresDiv[i].length > 3 && ' y otros'}</p>
+              <p>{d.data.resumen}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="seccion seccion--blanca" aria-labelledby="recursos-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza"><h2 id="recursos-titulo">Recursos</h2></div>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3><a href="/recursos-administrativos/">Recursos administrativos</a></h3>
+          <p>Calendario, organigrama, infografías «¿Cómo se hace…?», formatos y normativa de la Unidad.</p>
+        </article>
+        <article class="tarjeta">
+          <h3><a href="/recursos-ciencia/">Recursos para la ciencia</a></h3>
+          <p>Convocatorias, escritura y publicación, datos y programación, permisos de campo, divulgación y plantillas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

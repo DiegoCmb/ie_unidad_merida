@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import { noticiasOrdenadas, eventosSeparados, convocatoriasSeparadas, leerYaml } from '../../lib/util';
+const n = (await noticiasOrdenadas()).length;
+const { proximos } = await eventosSeparados();
+const { abiertas } = await convocatoriasSeparadas();
+const albumes = (leerYaml('galeria.yml')?.albumes ?? []).filter((a: any) => a.titulo).length;
+const secciones = [
+  { href: '/noticias/', titulo: 'Noticias', texto: 'Lo que pasa en la Unidad: publicaciones, premios, visitas y logros.', dato: n ? `${n} publicadas` : 'Próximamente' },
+  { href: '/eventos/', titulo: 'Eventos', texto: 'Seminarios, talleres, cursos y congresos.', dato: proximos.length ? `${proximos.length} próximos` : 'Sin eventos próximos' },
+  { href: '/convocatorias/', titulo: 'Convocatorias', texto: 'Estudiantes, servicio social, tesis, posdoc y becas.', dato: abiertas.length ? `${abiertas.length} abiertas` : 'Sin convocatorias abiertas' },
+  { href: '/galeria/', titulo: 'Galería', texto: 'Fotos de campo, eventos e instalaciones.', dato: albumes ? `${albumes} álbumes` : 'Próximamente' },
+];
+---
+<Base titulo="Novedades">
+  <Cabecera titulo="Novedades"><p>Noticias, eventos, convocatorias y fotos de la Unidad Mérida.</p></Cabecera>
+  <section class="seccion"><div class="contenedor"><div class="rejilla">
+    {secciones.map((s) => (
+      <article class="tarjeta">
+        <h3><a href={s.href}>{s.titulo}</a></h3>
+        <p>{s.texto}</p>
+        <p class="suave pequeno">{s.dato}</p>
+      </article>
+    ))}
+  </div></div></section>
+</Base>
