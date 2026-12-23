@@ -48,6 +48,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
     </div>
     <nav class="menu" aria-label="Principal"><div class="contenedor">
         <ul>
+          <li><a href="/" aria-current={ruta === '/' ? 'page' : undefined}>Inicio</a></li>
           <li><a href="/la-unidad/" aria-current={activo(['/la-unidad'])}>La Unidad</a></li>
           <li><a href="/personal/" aria-current={activo(['/personal'])}>Personal</a></li>
           <li class="menu__grupo">
