@@ -109,3 +109,14 @@ export async function autores(lista: string[] = []) {
     return p ? { nombre: p.data.nombre, href: `/personal/${p.id}/` } : { nombre: a };
   });
 }
+
+/** Avisos breves vigentes de la portada (src/data/avisos.yml), del más próximo al más lejano. */
+export function avisosVigentes(): any[] {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const iso = (d: any) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? '').slice(0, 10));
+  return ((leerYaml('avisos.yml')?.avisos) ?? [])
+    .filter((a: any) => a?.titulo && a?.fecha)
+    .map((a: any) => ({ ...a, f: iso(a.fecha), h: iso(a.hasta || a.fecha) }))
+    .filter((a: any) => new Date(a.h + 'T23:59:59') >= hoy)
+    .sort((a: any, b: any) => a.f.localeCompare(b.f));
+}

@@ -339,3 +339,14 @@ a:hover { color: var(--color-enlace-hover); }
   .encabezado .menu > .contenedor > ul > li > a { white-space: nowrap; padding: .75rem .65rem; }
 }
 .encabezado .menu li:last-child > .menu__sub { left: auto; right: 0; }
+
+/* Avisos breves de la portada (recuadro junto al título, como en el sitio del laboratorio) */
+.avisos { background: var(--naranja-100); border: 1px solid var(--naranja-300); border-radius: var(--radio); padding: var(--esp-4) var(--esp-5); align-self: stretch; display: flex; flex-direction: column; max-height: 24rem; }
+.avisos h2 { font-size: var(--texto-sm); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--naranja-900); margin: 0 0 var(--esp-2); }
+.avisos ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; border-top: 1px solid var(--naranja-300); }
+.avisos li { padding: var(--esp-3) 0; border-bottom: 1px solid var(--naranja-300); }
+.avisos li:last-child { border-bottom: 0; }
+.avisos time { display: block; font-size: var(--texto-sm); font-weight: 600; color: var(--naranja-900); }
+.avisos__titulo { margin: .1rem 0 0; font-weight: 600; line-height: 1.35; }
+.avisos__texto { margin: .2rem 0 0; font-size: var(--texto-sm); color: var(--tinta-suave); }
+.hero__temas[hidden] { display: none; }
